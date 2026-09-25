@@ -1,0 +1,114 @@
+# ==============================================================================
+# Byte-compiled / optimized / ambient Python artifacts
+# ==============================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.pytype/
+.pyre/
+
+# ==============================================================================
+# Virtual Environments
+# ==============================================================================
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# ==============================================================================
+# Secrets & Credentials
+# ==============================================================================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials/
+credentials.json
+
+# ==============================================================================
+# Jupyter Notebooks
+# ==============================================================================
+.ipynb_checkpoints/
+
+# ==============================================================================
+# Database / Local Analytics
+# ==============================================================================
+*.duckdb
+*.duckdb.wal
+*.db
+*.sqlite
+*.sqlite3
+
+# ==============================================================================
+# Temporary / Log files / Caches
+# ==============================================================================
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*.log
+tmp/
+temp/
+cache/
+.cache/
+
+# ==============================================================================
+# Operating System files
+# ==============================================================================
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# ==============================================================================
+# IDE Configuration
+# ==============================================================================
+.idea/
+*.iml
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# ==============================================================================
+# Raw Competition Datasets & Data Artifacts
+# ==============================================================================
+train_source1.tsv
+train_source2.tsv
+train_source3.tsv
+train_ground_truth.tsv
+test_source1.tsv
+test_source2.tsv
+test_source3.tsv
+dataset/
+data/*
+!data/.gitkeep
+output/
+*.tsv
+*.csv
+*.parquet
+*.feather
+*.arrow
+*.h5
+*.pkl
+*.pickle
+*.joblib
+*.zip
+*.tar.gz
