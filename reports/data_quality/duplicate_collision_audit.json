@@ -1,0 +1,1381 @@
+{
+  "project": "Amazon ML Challenge 2026 \u2014 Business Entity Resolution",
+  "phase": "1.3 \u2014 Duplicate & Entity-Collision Audit",
+  "timestamp_utc": "2026-09-26T08:47:55Z",
+  "raw_file_inventory": {
+    "train_source1.tsv": {
+      "size_bytes": 210069713,
+      "size_mb": 200.34,
+      "sha256_pre": "591AF0E1DFEB65CAB71EA6EE8CB69DF00F92D6BA6FA79E05746C938775D14973"
+    },
+    "train_source2.tsv": {
+      "size_bytes": 489301488,
+      "size_mb": 466.63,
+      "sha256_pre": "6336C1A055EEC79CF8A6D99FDC8D32A2E4D9DC2662E00963CB35D66B89ED09ED"
+    },
+    "train_source3.tsv": {
+      "size_bytes": 503705637,
+      "size_mb": 480.37,
+      "sha256_pre": "67DA22F5151898FF3006FEBD836C1A159E97AE95EFA7257A5AFF4FDA685E58E9"
+    },
+    "train_ground_truth.tsv": {
+      "size_bytes": 127015583,
+      "size_mb": 121.13,
+      "sha256_pre": "70BC1D8A16C667E0155C2105D0AB2EBE41D7E7A85D8A529E3CA81C6C3A5AF037"
+    }
+  },
+  "exact_row_duplication": {
+    "s1": {
+      "total_rows": 2206821,
+      "distinct_rows": 2206821,
+      "duplicate_rows": 0,
+      "duplicate_pct": 0.0,
+      "top_duplicate_patterns": []
+    },
+    "s2": {
+      "total_rows": 5034616,
+      "distinct_rows": 5034616,
+      "duplicate_rows": 0,
+      "duplicate_pct": 0.0,
+      "top_duplicate_patterns": []
+    },
+    "s3": {
+      "total_rows": 5285603,
+      "distinct_rows": 5285603,
+      "duplicate_rows": 0,
+      "duplicate_pct": 0.0,
+      "top_duplicate_patterns": []
+    },
+    "gt": {
+      "total_rows": 2206821,
+      "distinct_rows": 2206821,
+      "duplicate_rows": 0,
+      "duplicate_pct": 0.0,
+      "top_duplicate_patterns": []
+    }
+  },
+  "entity_id_duplication": {
+    "s1": {
+      "total_rows": 2206821,
+      "distinct_entity_ids": 2206821,
+      "duplicate_entity_ids": 0,
+      "duplicate_id_pct": 0.0,
+      "duplicate_id_row_instances": 0,
+      "frequency_histogram": {
+        "1x": 2206821,
+        "2x": 0,
+        "3x": 0,
+        "4x": 0,
+        "5plus": 0,
+        "max_frequency": 1
+      },
+      "attribute_consistency": {
+        "duplicate_id_identical_attributes_ids": 0,
+        "duplicate_id_identical_attributes_rows": 0,
+        "duplicate_id_conflicting_attributes_ids": 0,
+        "duplicate_id_conflicting_attributes_rows": 0,
+        "conflicting_names_ids": 0,
+        "conflicting_addresses_ids": 0,
+        "conflicting_country_ids": 0
+      },
+      "top_duplicated_ids": []
+    },
+    "s2": {
+      "total_rows": 5034616,
+      "distinct_entity_ids": 5034616,
+      "duplicate_entity_ids": 0,
+      "duplicate_id_pct": 0.0,
+      "duplicate_id_row_instances": 0,
+      "frequency_histogram": {
+        "1x": 5034616,
+        "2x": 0,
+        "3x": 0,
+        "4x": 0,
+        "5plus": 0,
+        "max_frequency": 1
+      },
+      "attribute_consistency": {
+        "duplicate_id_identical_attributes_ids": 0,
+        "duplicate_id_identical_attributes_rows": 0,
+        "duplicate_id_conflicting_attributes_ids": 0,
+        "duplicate_id_conflicting_attributes_rows": 0,
+        "conflicting_names_ids": 0,
+        "conflicting_addresses_ids": 0,
+        "conflicting_country_ids": 0
+      },
+      "top_duplicated_ids": []
+    },
+    "s3": {
+      "total_rows": 5285603,
+      "distinct_entity_ids": 5285603,
+      "duplicate_entity_ids": 0,
+      "duplicate_id_pct": 0.0,
+      "duplicate_id_row_instances": 0,
+      "frequency_histogram": {
+        "1x": 5285603,
+        "2x": 0,
+        "3x": 0,
+        "4x": 0,
+        "5plus": 0,
+        "max_frequency": 1
+      },
+      "attribute_consistency": {
+        "duplicate_id_identical_attributes_ids": 0,
+        "duplicate_id_identical_attributes_rows": 0,
+        "duplicate_id_conflicting_attributes_ids": 0,
+        "duplicate_id_conflicting_attributes_rows": 0,
+        "conflicting_names_ids": 0,
+        "conflicting_addresses_ids": 0,
+        "conflicting_country_ids": 0
+      },
+      "top_duplicated_ids": []
+    }
+  },
+  "business_name_collision_audit": {
+    "s1": {
+      "total_rows": 2206821,
+      "distinct_names": 1539229,
+      "name_uniqueness_pct": 69.7487,
+      "frequency_buckets": {
+        "1x": 1361436,
+        "2plus": 177793,
+        "5plus": 33256,
+        "10plus": 11970,
+        "100plus": 84,
+        "max_frequency": 253
+      },
+      "percentiles": {
+        "p50": 1.0,
+        "p90": 2.0,
+        "p95": 3.0,
+        "p99": 8.0,
+        "p99_9": 46.0,
+        "max": 253,
+        "mean": 1.4337184395564273,
+        "std": 3.1652413704113402
+      },
+      "top_frequent_names": [
+        {
+          "business_name": "Primary Care Group",
+          "frequency": 253,
+          "distinct_addresses": 253,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 253
+        },
+        {
+          "business_name": "Ear Nose & Throat Group",
+          "frequency": 251,
+          "distinct_addresses": 251,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 251
+        },
+        {
+          "business_name": "Pediatric Group",
+          "frequency": 222,
+          "distinct_addresses": 222,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 222
+        },
+        {
+          "business_name": "Womens Health Group",
+          "frequency": 220,
+          "distinct_addresses": 220,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 220
+        },
+        {
+          "business_name": "Physical Therapy Group",
+          "frequency": 218,
+          "distinct_addresses": 218,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 218
+        },
+        {
+          "business_name": "Pediatric Dental Group",
+          "frequency": 216,
+          "distinct_addresses": 216,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 216
+        },
+        {
+          "business_name": "Behavioral Health Group",
+          "frequency": 215,
+          "distinct_addresses": 215,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 215
+        },
+        {
+          "business_name": "Chiropractic Group",
+          "frequency": 209,
+          "distinct_addresses": 209,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 209
+        },
+        {
+          "business_name": "Orthopedic Group",
+          "frequency": 208,
+          "distinct_addresses": 208,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 208
+        },
+        {
+          "business_name": "Eye Group",
+          "frequency": 207,
+          "distinct_addresses": 207,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 207
+        }
+      ]
+    },
+    "s2": {
+      "total_rows": 5034616,
+      "distinct_names": 4402009,
+      "name_uniqueness_pct": 87.4349,
+      "frequency_buckets": {
+        "1x": 4162230,
+        "2plus": 239779,
+        "5plus": 38505,
+        "10plus": 11838,
+        "100plus": 32,
+        "max_frequency": 320
+      },
+      "percentiles": {
+        "p50": 1.0,
+        "p90": 1.0,
+        "p95": 2.0,
+        "p99": 4.0,
+        "p99_9": 20.0,
+        "max": 320,
+        "mean": 1.1437087020948844,
+        "std": 1.300588090590361
+      },
+      "top_frequent_names": [
+        {
+          "business_name": "Primary Care",
+          "frequency": 320,
+          "distinct_addresses": 317,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 320
+        },
+        {
+          "business_name": "Physical Therapy",
+          "frequency": 307,
+          "distinct_addresses": 304,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 307
+        },
+        {
+          "business_name": "Urgent Care",
+          "frequency": 297,
+          "distinct_addresses": 294,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 297
+        },
+        {
+          "business_name": "Womens Health",
+          "frequency": 297,
+          "distinct_addresses": 296,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 297
+        },
+        {
+          "business_name": "Behavioral Health",
+          "frequency": 296,
+          "distinct_addresses": 293,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 296
+        },
+        {
+          "business_name": "Internal Medicine",
+          "frequency": 288,
+          "distinct_addresses": 284,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 288
+        },
+        {
+          "business_name": "Pediatric Dentistry",
+          "frequency": 274,
+          "distinct_addresses": 270,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 274
+        },
+        {
+          "business_name": "earnosethroat.com",
+          "frequency": 269,
+          "distinct_addresses": 268,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 269
+        },
+        {
+          "business_name": "Pediatric Dental",
+          "frequency": 268,
+          "distinct_addresses": 262,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 268
+        },
+        {
+          "business_name": "Ear Nose & Throat",
+          "frequency": 220,
+          "distinct_addresses": 217,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 220
+        }
+      ]
+    },
+    "s3": {
+      "total_rows": 5285603,
+      "distinct_names": 4651609,
+      "name_uniqueness_pct": 88.0053,
+      "frequency_buckets": {
+        "1x": 4393333,
+        "2plus": 258276,
+        "5plus": 34348,
+        "10plus": 11453,
+        "100plus": 101,
+        "max_frequency": 421
+      },
+      "percentiles": {
+        "p50": 1.0,
+        "p90": 1.0,
+        "p95": 2.0,
+        "p99": 4.0,
+        "p99_9": 19.0,
+        "max": 421,
+        "mean": 1.1362956344783064,
+        "std": 1.3963322306739119
+      },
+      "top_frequent_names": [
+        {
+          "business_name": "Primary Care",
+          "frequency": 421,
+          "distinct_addresses": 413,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 421
+        },
+        {
+          "business_name": "Physical Therapy",
+          "frequency": 399,
+          "distinct_addresses": 394,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 399
+        },
+        {
+          "business_name": "Pediatric Dental",
+          "frequency": 393,
+          "distinct_addresses": 385,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 393
+        },
+        {
+          "business_name": "Womens Health",
+          "frequency": 379,
+          "distinct_addresses": 373,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 379
+        },
+        {
+          "business_name": "Urgent Care",
+          "frequency": 377,
+          "distinct_addresses": 373,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 377
+        },
+        {
+          "business_name": "Pediatric Dentistry",
+          "frequency": 361,
+          "distinct_addresses": 355,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 361
+        },
+        {
+          "business_name": "Behavioral Health",
+          "frequency": 330,
+          "distinct_addresses": 326,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 330
+        },
+        {
+          "business_name": "Pediatric",
+          "frequency": 321,
+          "distinct_addresses": 320,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 321
+        },
+        {
+          "business_name": "Internal Medicine",
+          "frequency": 319,
+          "distinct_addresses": 314,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 319
+        },
+        {
+          "business_name": "The Dent",
+          "frequency": 254,
+          "distinct_addresses": 251,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 254
+        }
+      ]
+    }
+  },
+  "business_address_collision_audit": {
+    "s1": {
+      "total_rows": 2206821,
+      "null_address_count": 0,
+      "non_null_rows": 2206821,
+      "distinct_non_null_addresses": 2130606,
+      "address_uniqueness_pct": 96.5464,
+      "frequency_buckets": {
+        "1x": 2090517,
+        "2plus": 40089,
+        "5plus": 5500,
+        "10plus": 92,
+        "100plus": 0,
+        "max_frequency": 14
+      },
+      "percentiles": {
+        "p50": 1.0,
+        "p90": 1.0,
+        "p95": 1.0,
+        "p99": 2.0,
+        "p99_9": 6.0,
+        "max": 14,
+        "mean": 1.0357715128935148,
+        "std": 0.3265239965608293
+      },
+      "top_frequent_addresses": [
+        {
+          "business_address": "108 Norle Street, College Twp, PA",
+          "frequency": 14,
+          "distinct_names": 14,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 14
+        },
+        {
+          "business_address": "104 Roadrunner Circle, Elephant Butte, NM",
+          "frequency": 13,
+          "distinct_names": 13,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 13
+        },
+        {
+          "business_address": "1921 Willow Park Drive, Fort Worth, TX",
+          "frequency": 13,
+          "distinct_names": 13,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 13
+        },
+        {
+          "business_address": "218 Phillips Street, Storm Lake, IA",
+          "frequency": 13,
+          "distinct_names": 13,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 13
+        },
+        {
+          "business_address": "43 Franklin Street, Delaware, OH",
+          "frequency": 13,
+          "distinct_names": 13,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 13
+        },
+        {
+          "business_address": "55, Lavkush Vihar, Singhpur, Kachhar Bithoor Road, Kalyanpur, Kanpur Nagar, Uttar Pradesh",
+          "frequency": 13,
+          "distinct_names": 13,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 13
+        },
+        {
+          "business_address": "1948 Weaver Forest Way, Morrisville, NC",
+          "frequency": 12,
+          "distinct_names": 12,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 12
+        },
+        {
+          "business_address": "3276 Rosedale Drive, Arnold, MO",
+          "frequency": 12,
+          "distinct_names": 12,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 12
+        },
+        {
+          "business_address": "333 Court Avenue, Selmer, TN",
+          "frequency": 12,
+          "distinct_names": 12,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 12
+        },
+        {
+          "business_address": "4024 High Creek Road, Bismarck, ND",
+          "frequency": 12,
+          "distinct_names": 12,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 12
+        }
+      ]
+    },
+    "s2": {
+      "total_rows": 5034616,
+      "null_address_count": 168967,
+      "non_null_rows": 4865649,
+      "distinct_non_null_addresses": 4337261,
+      "address_uniqueness_pct": 89.1404,
+      "frequency_buckets": {
+        "1x": 3915789,
+        "2plus": 421472,
+        "5plus": 5774,
+        "10plus": 224,
+        "100plus": 0,
+        "max_frequency": 18
+      },
+      "percentiles": {
+        "p50": 1.0,
+        "p90": 1.0,
+        "p95": 2.0,
+        "p99": 3.0,
+        "p99_9": 5.0,
+        "max": 18,
+        "mean": 1.1218252717556079,
+        "std": 0.4250426924188003
+      },
+      "top_frequent_addresses": [
+        {
+          "business_address": "1948 WEAVER FOREST WAY, MORRISVILLE, NC",
+          "frequency": 18,
+          "distinct_names": 17,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 18
+        },
+        {
+          "business_address": "842 38, CALEDONAI TOWNSHIP, WI",
+          "frequency": 18,
+          "distinct_names": 17,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 18
+        },
+        {
+          "business_address": "66 FRANK EDGE, ALTO, TX",
+          "frequency": 17,
+          "distinct_names": 17,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 17
+        },
+        {
+          "business_address": "##1105 M, NULL, BIRMINGHAM, AL",
+          "frequency": 16,
+          "distinct_names": 16,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 16
+        },
+        {
+          "business_address": "302 REGENCY CT, AMES, IA",
+          "frequency": 16,
+          "distinct_names": 16,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 16
+        },
+        {
+          "business_address": "55 500, SALT LAKE CITY, UT",
+          "frequency": 16,
+          "distinct_names": 16,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 16
+        },
+        {
+          "business_address": "G-58/1, BENSON CROSS ROAD, BANGALORE., Karnataka",
+          "frequency": 16,
+          "distinct_names": 16,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 16
+        },
+        {
+          "business_address": "06252 TALIAFERRO WAY, ALEANDRIA, VA",
+          "frequency": 15,
+          "distinct_names": 15,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 15
+        },
+        {
+          "business_address": "17200 BELL RD, SURPRISE, AZ",
+          "frequency": 15,
+          "distinct_names": 15,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 15
+        },
+        {
+          "business_address": "2782 330, BURNET, TX",
+          "frequency": 15,
+          "distinct_names": 15,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 15
+        }
+      ]
+    },
+    "s3": {
+      "total_rows": 5285603,
+      "null_address_count": 175916,
+      "non_null_rows": 5109687,
+      "distinct_non_null_addresses": 4632764,
+      "address_uniqueness_pct": 90.6663,
+      "frequency_buckets": {
+        "1x": 4249874,
+        "2plus": 382890,
+        "5plus": 5527,
+        "10plus": 367,
+        "100plus": 0,
+        "max_frequency": 29
+      },
+      "percentiles": {
+        "p50": 1.0,
+        "p90": 1.0,
+        "p95": 2.0,
+        "p99": 3.0,
+        "p99_9": 5.0,
+        "max": 29,
+        "mean": 1.1029456713098271,
+        "std": 0.39920750640956837
+      },
+      "top_frequent_addresses": [
+        {
+          "business_address": "Ground Floor, Bangalore, KA",
+          "frequency": 29,
+          "distinct_names": 29,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 29
+        },
+        {
+          "business_address": "18, Kolkata, Howrah, WB",
+          "frequency": 26,
+          "distinct_names": 26,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 26
+        },
+        {
+          "business_address": "Floor, Mumbai, MH",
+          "frequency": 26,
+          "distinct_names": 25,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 26
+        },
+        {
+          "business_address": "303, Mumbai, MH",
+          "frequency": 25,
+          "distinct_names": 25,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 25
+        },
+        {
+          "business_address": "101, Mumbai, Mumbai City, MH",
+          "frequency": 23,
+          "distinct_names": 23,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 23
+        },
+        {
+          "business_address": "12, Ahmedabad, GJ",
+          "frequency": 23,
+          "distinct_names": 23,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 23
+        },
+        {
+          "business_address": "4, Mumbai, MH",
+          "frequency": 23,
+          "distinct_names": 23,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 23
+        },
+        {
+          "business_address": "Floor, Bangalore, KA",
+          "frequency": 22,
+          "distinct_names": 22,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 22
+        },
+        {
+          "business_address": "1, Kolkata, Howrah, WB",
+          "frequency": 21,
+          "distinct_names": 20,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 21
+        },
+        {
+          "business_address": "3, Ahmedabad, GJ",
+          "frequency": 21,
+          "distinct_names": 21,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 21
+        }
+      ]
+    }
+  },
+  "composite_collision_audit": {
+    "s1": {
+      "non_null_address_rows": 2206821,
+      "null_address_rows": 0,
+      "distinct_name_address_pairs": 2206821,
+      "name_addr_frequency_buckets": {
+        "1x": 2206821,
+        "2plus": 0,
+        "5plus": 0,
+        "10plus": 0,
+        "100plus": 0,
+        "max_frequency": 1
+      },
+      "name_addr_percentiles": {
+        "p50": 1.0,
+        "p90": 1.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "p99_9": 1.0,
+        "max": 1,
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "top_name_address_pairs": [
+        {
+          "business_name": "# 1 AB Distribution",
+          "business_address": "1 Newton Street, Manchester, NY",
+          "frequency": 1,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 1
+        },
+        {
+          "business_name": "# 1 AK Open",
+          "business_address": "754 Roseland Avenue, Abington Township, PA",
+          "frequency": 1,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 1
+        },
+        {
+          "business_name": "# 1 AN Renatus",
+          "business_address": "739 8th Street, Washington, DC",
+          "frequency": 1,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 1
+        },
+        {
+          "business_name": "# 1 BH Kimco Center",
+          "business_address": "2977 120th St NE, Cedar Rapids, IA",
+          "frequency": 1,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 1
+        },
+        {
+          "business_name": "# 1 BH Kimco LLC",
+          "business_address": "45 Main St(central Village), Unit Unit 409, Plainfield, CT",
+          "frequency": 1,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 1
+        },
+        {
+          "business_name": "# 1 BP Alternative",
+          "business_address": "Danville City, VA, 211 Ashlyn Drive",
+          "frequency": 1,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 1
+        },
+        {
+          "business_name": "# 1 BP Metro Inc",
+          "business_address": "4000 Aspen Grove Drive, Unit 453, Franklin, TN",
+          "frequency": 1,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 1
+        },
+        {
+          "business_name": "# 1 CL Evolution",
+          "business_address": "712 Calhoun Road, AR, Magnolia",
+          "frequency": 1,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 1
+        },
+        {
+          "business_name": "# 1 CL Evolution Clinic",
+          "business_address": "10838 Clapsaddle Avenue, Alliance, OH",
+          "frequency": 1,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 1
+        },
+        {
+          "business_name": "# 1 CL Evolution LLC",
+          "business_address": "1925 Central Avenue, Unit 208, Charlotte, NC",
+          "frequency": 1,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 1
+        }
+      ],
+      "distinct_name_addr_country_triples": 2206821,
+      "name_addr_country_percentiles": {
+        "p50": 1.0,
+        "p90": 1.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "p99_9": 1.0,
+        "max": 1,
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "null_address_name_diversity": {
+        "null_address_rows": 0,
+        "distinct_names_with_null_addr": 0
+      }
+    },
+    "s2": {
+      "non_null_address_rows": 4865649,
+      "null_address_rows": 168967,
+      "distinct_name_address_pairs": 4839961,
+      "name_addr_frequency_buckets": {
+        "1x": 4815086,
+        "2plus": 24875,
+        "5plus": 2,
+        "10plus": 0,
+        "100plus": 0,
+        "max_frequency": 5
+      },
+      "name_addr_percentiles": {
+        "p50": 1.0,
+        "p90": 1.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "p99_9": 2.0,
+        "max": 5,
+        "mean": 1.0053074807834195,
+        "std": 0.07500397573138881
+      },
+      "top_name_address_pairs": [
+        {
+          "business_name": "\u0936\u093f\u0935 \u0938\u0941\u092a\u0930 \u092e\u0940\u0921\u093f\u092f\u093e \u092a\u094d\u0930\u093e\u0907\u0935\u0947\u091f \u0932\u093f\u092e\u093f\u091f\u0947\u0921",
+          "business_address": "C/O NABILA ARSHAD R/O A-44 THIRD FLOOR SHAHEEN BAGH ABUL FAZAL ENCLAVE PART II, NEW DELHI, Delhi",
+          "frequency": 5,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 5
+        },
+        {
+          "business_name": "\u0c30\u0c46\u0c21\u0c4d \u0c07\u0c02\u0c2a\u0c46\u0c15\u0c4d\u0c38\u0c4d \u0c32\u0c3f\u0c2e\u0c3f\u0c1f\u0c46\u0c21\u0c4d",
+          "business_address": "6-118(UPSTAIRS) CHERUVU BAZAR, BHADRADRI KOTHAGUDEM, KHAMMAM, Telangana",
+          "frequency": 5,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 5
+        },
+        {
+          "business_name": "Supreme Independence,",
+          "business_address": "3831 8, BELCOURT, ND",
+          "frequency": 4,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 4
+        },
+        {
+          "business_name": "\u0906\u0926\u093f\u0924\u094d\u092f \u0907\u0902\u091f\u0930\u0928\u0947\u0936\u0928\u0932 \u092a\u094d\u0930\u093e\u0907\u0935\u0947\u091f \u0932\u093f\u092e\u093f\u091f\u0947\u0921",
+          "business_address": "H.NO C-78 GALI NO 5, KAMAL PUR HARIT VIHAR, DIVREPORTINGCIRCLE, NORTH, Delhi",
+          "frequency": 4,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 4
+        },
+        {
+          "business_name": "\u0917\u0941\u0930\u0941 \u0915\u0902\u0938\u094d\u091f\u094d\u0930\u0915\u094d\u0936\u0928 \u092a\u094d\u0930\u093e\u0907\u0935\u0947\u091f \u0932\u093f\u092e\u093f\u091f\u0947\u0921",
+          "business_address": "SHRI SUKH RESIDENCY, NEAR GURUNANAK FARM HOUSE SUKHRALI ENCLAVE, ATUL KATARI CHOWK, OLD, DELHI RD, GURGAON, Haryana",
+          "frequency": 4,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 4
+        },
+        {
+          "business_name": "\u0917\u094b\u0932\u094d\u0921\u0928 \u0906\u0908\u091f\u0940 \u092a\u094d\u0930\u093e\u0907\u0935\u0947\u091f \u0932\u093f\u092e\u093f\u091f\u0947\u0921",
+          "business_address": "E14C, JAIPUR, Rajasthan",
+          "frequency": 4,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 4
+        },
+        {
+          "business_name": "\u0917\u094b\u0932\u094d\u0921\u0928 \u0907\u0902\u091c\u0940\u0928\u093f\u092f\u0930\u093f\u0902\u0917 \u092a\u094d\u0930\u093e\u0907\u0935\u0947\u091f \u0932\u093f\u092e\u093f\u091f\u0947\u0921",
+          "business_address": "SEEMA GAUR W/O SH. SARVESH GAUR FLAT NO/C-210  11ND FLOOR BLOCK -C, JAIPUR, Rajasthan",
+          "frequency": 4,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 4
+        },
+        {
+          "business_name": "\u0917\u094d\u0930\u0940\u0928 \u092c\u093f\u091c\u0928\u0947\u0938 \u0932\u093f\u092e\u093f\u091f\u0947\u0921",
+          "business_address": "HN 679 3970, JAIPUR, Rajasthan",
+          "frequency": 4,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 4
+        },
+        {
+          "business_name": "\u092a\u094d\u0930\u0940\u092e\u093f\u092f\u0930 \u092a\u093e\u0935\u0930 \u092a\u094d\u0930\u093e\u0907\u0935\u0947\u091f \u0932\u093f\u092e\u093f\u091f\u0947\u0921",
+          "business_address": "H.NO .1113, KESHAV COMPLEX, DHANAKWADI, PUNE, Maharashtra",
+          "frequency": 4,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 4
+        },
+        {
+          "business_name": "\u092f\u0942\u0928\u093e\u0907\u091f\u0947\u0921 \u091f\u0947\u0915 \u092a\u094d\u0930\u093e\u0907\u0935\u0947\u091f \u0932\u093f\u092e\u093f\u091f\u0947\u0921",
+          "business_address": "AT POST MAHASANGAVI, PATODA, BEED, Maharashtra",
+          "frequency": 4,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 4
+        }
+      ],
+      "distinct_name_addr_country_triples": 4839961,
+      "name_addr_country_percentiles": {
+        "p50": 1.0,
+        "p90": 1.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "p99_9": 2.0,
+        "max": 5,
+        "mean": 1.0053074807834195,
+        "std": 0.07500397573138652
+      },
+      "null_address_name_diversity": {
+        "null_address_rows": 168967,
+        "distinct_names_with_null_addr": 168764
+      }
+    },
+    "s3": {
+      "non_null_address_rows": 5109687,
+      "null_address_rows": 175916,
+      "distinct_name_address_pairs": 5091046,
+      "name_addr_frequency_buckets": {
+        "1x": 5072884,
+        "2plus": 18162,
+        "5plus": 0,
+        "10plus": 0,
+        "100plus": 0,
+        "max_frequency": 4
+      },
+      "name_addr_percentiles": {
+        "p50": 1.0,
+        "p90": 1.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "p99_9": 2.0,
+        "max": 4,
+        "mean": 1.00366152653109,
+        "std": 0.061991712447182996
+      },
+      "top_name_address_pairs": [
+        {
+          "business_name": "Daskroi Good Private Ltd",
+          "business_address": "B-310, Daskroi, Maninagar, GJ",
+          "frequency": 4,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 4
+        },
+        {
+          "business_name": "Design",
+          "business_address": "3981 Moss Creek Rd, Danville, Arkansas",
+          "frequency": 4,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 4
+        },
+        {
+          "business_name": "Highland Dynamix,",
+          "business_address": "175 2146, Poteet, Texas",
+          "frequency": 4,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 4
+        },
+        {
+          "business_name": "Mount  Emanuel",
+          "business_address": "3387. 121, Richmond, Indiana",
+          "frequency": 4,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 4
+        },
+        {
+          "business_name": "\u0915\u094d\u0930\u093f\u090f\u091f\u093f\u0935 \u092b\u093e\u0909\u0902\u0921\u0947\u0936\u0928 \u092a\u094d\u0930\u093e\u0907\u0935\u0947\u091f \u0932\u093f\u092e\u093f\u091f\u0947\u0921",
+          "business_address": "B-157, Vikas Vihar Vikas Nagar, Uttam Nagar, New Delhi, DL",
+          "frequency": 4,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 4
+        },
+        {
+          "business_name": "\u0921\u093e\u092f\u0928\u093e\u092e\u093f\u0915 \u092e\u093e\u0930\u094d\u0915\u0947\u091f\u093f\u0902\u0917 \u092a\u094d\u0930\u093e. \u0932\u093f.",
+          "business_address": "D - 69. Okhla Industrial Area Phase - 1, New Delhi, South Delhi, DL",
+          "frequency": 4,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 4
+        },
+        {
+          "business_name": "\u0921\u093f\u091c\u093f\u091f\u0932 \u0915\u094d\u0930\u093f\u090f\u091f\u093f\u0935 \u0938\u093f\u0938\u094d\u091f\u092e\u094d\u0938",
+          "business_address": "K-##18/1/a, A Block Raja Ji Puram, Lucknow, UP",
+          "frequency": 4,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 4
+        },
+        {
+          "business_name": "\u0932\u0915\u094d\u0937\u094d\u092e\u0940 \u0938\u0947\u0935\u0928 \u0915\u0902\u0938\u094d\u091f\u094d\u0930\u0915\u094d\u0936\u0928 \u092a\u094d\u0930\u093e\u0907\u0935\u0947\u091f \u0932\u093f\u092e\u093f\u091f\u0947\u0921",
+          "business_address": "Jatan Todarmal Marg, Ajmer, RJ",
+          "frequency": 4,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 4
+        },
+        {
+          "business_name": "\u0935\u093f\u091c\u092f \u092e\u0948\u0928\u0947\u091c\u092e\u0947\u0902\u091f \u0932\u093f\u092e\u093f\u091f\u0947\u0921",
+          "business_address": "House No. 75, Azamgarh, UP",
+          "frequency": 4,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 4
+        },
+        {
+          "business_name": "\u0938\u093f\u091f\u0940 \u0939\u0947\u0932\u094d\u0925\u0915\u0947\u092f\u0930 \u092a\u094d\u0930\u093e\u0907\u0935\u0947\u091f \u0932\u093f\u092e\u093f\u091f\u0947\u0921",
+          "business_address": "D-78 East Paramount Tulip, Saharanpur, Sarsawa, UP",
+          "frequency": 4,
+          "distinct_countries": 1,
+          "distinct_entity_ids": 4
+        }
+      ],
+      "distinct_name_addr_country_triples": 5091046,
+      "name_addr_country_percentiles": {
+        "p50": 1.0,
+        "p90": 1.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "p99_9": 2.0,
+        "max": 4,
+        "mean": 1.00366152653109,
+        "std": 0.06199171244718296
+      },
+      "null_address_name_diversity": {
+        "null_address_rows": 175916,
+        "distinct_names_with_null_addr": 175676
+      }
+    }
+  },
+  "collision_taxonomy": {
+    "s1": {
+      "A_exact_row_duplicate": {
+        "duplicate_rows": 0
+      },
+      "B_same_id_identical_attributes": {
+        "distinct_ids": 0,
+        "total_rows": 0
+      },
+      "C_same_id_conflicting_attributes": {
+        "distinct_ids": 0,
+        "total_rows": 0
+      },
+      "D_same_name_different_addresses": {
+        "distinct_names": 177793,
+        "total_rows": 845385
+      },
+      "E_same_address_different_names": {
+        "distinct_addresses": 40089,
+        "total_rows": 116304
+      },
+      "F_same_name_same_address": {
+        "distinct_pairs": 0,
+        "total_rows": 0
+      },
+      "G_same_name_same_address_same_country": {
+        "distinct_triples": 0,
+        "total_rows": 0
+      }
+    },
+    "s2": {
+      "A_exact_row_duplicate": {
+        "duplicate_rows": 0
+      },
+      "B_same_id_identical_attributes": {
+        "distinct_ids": 0,
+        "total_rows": 0
+      },
+      "C_same_id_conflicting_attributes": {
+        "distinct_ids": 0,
+        "total_rows": 0
+      },
+      "D_same_name_different_addresses": {
+        "distinct_names": 218975,
+        "total_rows": 830415
+      },
+      "E_same_address_different_names": {
+        "distinct_addresses": 402784,
+        "total_rows": 911836
+      },
+      "F_same_name_same_address": {
+        "distinct_pairs": 24875,
+        "total_rows": 50563
+      },
+      "G_same_name_same_address_same_country": {
+        "distinct_triples": 24875,
+        "total_rows": 50563
+      }
+    },
+    "s3": {
+      "A_exact_row_duplicate": {
+        "duplicate_rows": 0
+      },
+      "B_same_id_identical_attributes": {
+        "distinct_ids": 0,
+        "total_rows": 0
+      },
+      "C_same_id_conflicting_attributes": {
+        "distinct_ids": 0,
+        "total_rows": 0
+      },
+      "D_same_name_different_addresses": {
+        "distinct_names": 237519,
+        "total_rows": 850456
+      },
+      "E_same_address_different_names": {
+        "distinct_addresses": 370538,
+        "total_rows": 834774
+      },
+      "F_same_name_same_address": {
+        "distinct_pairs": 18162,
+        "total_rows": 36803
+      },
+      "G_same_name_same_address_same_country": {
+        "distinct_triples": 18162,
+        "total_rows": 36803
+      }
+    }
+  },
+  "country_interaction": {
+    "s1": {
+      "repeated_names": {
+        "total_repeated_names": 177793,
+        "single_country_count": 177137,
+        "single_country_pct": 99.63,
+        "multi_country_count": 656,
+        "multi_country_pct": 0.37
+      },
+      "repeated_addresses": {
+        "total_repeated_addresses": 40089,
+        "single_country_count": 40089,
+        "single_country_pct": 100.0,
+        "multi_country_count": 0,
+        "multi_country_pct": 0.0
+      },
+      "repeated_name_address_pairs": {
+        "total_repeated_pairs": 0,
+        "single_country_count": 0,
+        "single_country_pct": 0.0,
+        "multi_country_count": 0,
+        "multi_country_pct": 0.0
+      }
+    },
+    "s2": {
+      "repeated_names": {
+        "total_repeated_names": 239779,
+        "single_country_count": 234815,
+        "single_country_pct": 97.93,
+        "multi_country_count": 4964,
+        "multi_country_pct": 2.07
+      },
+      "repeated_addresses": {
+        "total_repeated_addresses": 421472,
+        "single_country_count": 421472,
+        "single_country_pct": 100.0,
+        "multi_country_count": 0,
+        "multi_country_pct": 0.0
+      },
+      "repeated_name_address_pairs": {
+        "total_repeated_pairs": 24875,
+        "single_country_count": 24875,
+        "single_country_pct": 100.0,
+        "multi_country_count": 0,
+        "multi_country_pct": 0.0
+      }
+    },
+    "s3": {
+      "repeated_names": {
+        "total_repeated_names": 258276,
+        "single_country_count": 251829,
+        "single_country_pct": 97.5,
+        "multi_country_count": 6447,
+        "multi_country_pct": 2.5
+      },
+      "repeated_addresses": {
+        "total_repeated_addresses": 382890,
+        "single_country_count": 382890,
+        "single_country_pct": 100.0,
+        "multi_country_count": 0,
+        "multi_country_pct": 0.0
+      },
+      "repeated_name_address_pairs": {
+        "total_repeated_pairs": 18162,
+        "single_country_count": 18162,
+        "single_country_pct": 100.0,
+        "multi_country_count": 0,
+        "multi_country_pct": 0.0
+      }
+    }
+  },
+  "ground_truth_duplicate_audit": {
+    "total_gt_rows": 2206821,
+    "distinct_gt_rows": 2206821,
+    "duplicate_gt_rows": 0,
+    "distinct_source1_entity_ids": 2206821,
+    "source1_id_frequency_histogram": {
+      "1x": 2206821,
+      "2plus": 0,
+      "max_frequency": 1
+    },
+    "source1_id_percentiles": {
+      "p50": 1.0,
+      "p90": 1.0,
+      "p95": 1.0,
+      "p99": 1.0,
+      "p99_9": 1.0,
+      "max": 1,
+      "mean": 1.0,
+      "std": 0.0
+    },
+    "distinct_matched_strings": 2083574,
+    "null_or_empty_matched_strings": 123247,
+    "repeated_matched_strings_count": 1,
+    "top_repeated_matched_strings": [
+      {
+        "matched_entity_ids": null,
+        "frequency": 123247,
+        "distinct_source1_entity_ids": 123247
+      },
+      {
+        "matched_entity_ids": "S2-100000087,S3-474188191,S3-704652424,S3-506768735,S3-552530177",
+        "frequency": 1,
+        "distinct_source1_entity_ids": 1
+      },
+      {
+        "matched_entity_ids": "S2-100000115,S2-611307695,S3-547046193,S3-924804725",
+        "frequency": 1,
+        "distinct_source1_entity_ids": 1
+      },
+      {
+        "matched_entity_ids": "S2-100000211,S2-967714806,S3-457194522",
+        "frequency": 1,
+        "distinct_source1_entity_ids": 1
+      },
+      {
+        "matched_entity_ids": "S2-100000220,S2-399868363,S2-813940593,S3-756546406",
+        "frequency": 1,
+        "distinct_source1_entity_ids": 1
+      }
+    ]
+  },
+  "cross_source_raw_overlap": {
+    "raw_business_name_overlap": {
+      "s1_distinct": 1539229,
+      "s2_distinct": 4402009,
+      "s3_distinct": 4651609,
+      "s1_intersect_s2": 168382,
+      "s1_intersect_s3": 176687,
+      "s2_intersect_s3": 371391,
+      "s1_intersect_s2_intersect_s3": 59336,
+      "all_union_distinct": 9935723
+    },
+    "raw_business_address_overlap": {
+      "s1_distinct_non_null": 2130606,
+      "s2_distinct_non_null": 4337261,
+      "s3_distinct_non_null": 4632764,
+      "s1_intersect_s2": 4,
+      "s1_intersect_s3": 170701,
+      "s2_intersect_s3": 0,
+      "s1_intersect_s2_intersect_s3": 0,
+      "all_union_distinct": 10929926
+    },
+    "raw_name_address_composite_overlap": {
+      "s1_intersect_s2": 1,
+      "s1_intersect_s3": 17,
+      "s2_intersect_s3": 0,
+      "s1_intersect_s2_intersect_s3": 0
+    }
+  },
+  "representative_examples": {
+    "repeated_name_multiple_addresses": {
+      "source": "s1",
+      "business_name": "Primary Care Group",
+      "frequency": 253,
+      "distinct_addresses": 253,
+      "distinct_countries": 1,
+      "sample_records": [
+        {
+          "entity_id": "S1-162593001",
+          "business_address": "8190 Tr 73, Old Fort, OH",
+          "country": "US"
+        },
+        {
+          "entity_id": "S1-754988004",
+          "business_address": "NY, 277 Whitehall Road, Hempstead",
+          "country": "US"
+        },
+        {
+          "entity_id": "S1-389422044",
+          "business_address": "142 Autumn Ridge Drive, Daniels, WV",
+          "country": "US"
+        }
+      ]
+    },
+    "repeated_address_multiple_names": {
+      "source": "s2",
+      "business_address": "842 38, CALEDONAI TOWNSHIP, WI",
+      "frequency": 18,
+      "distinct_names": 17,
+      "distinct_countries": 1,
+      "sample_records": [
+        {
+          "entity_id": "S2-982464510",
+          "business_name": "Cornerstone Evolution, Inc. #5318",
+          "country": "US"
+        },
+        {
+          "entity_id": "S2-473796235",
+          "business_name": "Inc Cornerstone Evolution,",
+          "country": "US"
+        },
+        {
+          "entity_id": "S2-212096116",
+          "business_name": "FEDERALWHOLESALEWORLDWIDECOM",
+          "country": "US"
+        }
+      ]
+    },
+    "repeated_name_address_composite": {
+      "source": "s3",
+      "business_name": "\u0d2e\u0d4b\u0d21\u0d47\u0d7a \u0d0e\u0d7b\u0d1c\u0d3f\u0d28\u0d40\u0d2f\u0d31\u0d3f\u0d02\u0d17\u0d4d \u0d2a\u0d4d\u0d30\u0d48\u0d35\u0d31\u0d4d\u0d31\u0d4d \u0d32\u0d3f\u0d2e\u0d3f\u0d31\u0d4d\u0d31\u0d21\u0d4d",
+      "business_address": "4B, Ernakulam, Keralam",
+      "frequency": 4,
+      "distinct_countries": 1,
+      "distinct_entity_ids": 4,
+      "sample_records": [
+        {
+          "entity_id": "S3-472492207",
+          "country": "India"
+        },
+        {
+          "entity_id": "S3-743054342",
+          "country": "India"
+        },
+        {
+          "entity_id": "S3-141276442",
+          "country": "India"
+        }
+      ]
+    },
+    "s1_duplicate_entity_id_example": null,
+    "s2_duplicate_entity_id_example": null,
+    "s3_duplicate_entity_id_example": null,
+    "ground_truth_repeated_matched_string": {
+      "matched_entity_ids": null,
+      "frequency": 123247,
+      "distinct_source1_entity_ids": 123247,
+      "sample_rows": []
+    }
+  },
+  "quality_gate_results": {
+    "PASS_1_raw_sha256_pre_verified": true,
+    "PASS_2_row_counts_verified": true,
+    "PASS_3_exact_duplicate_arithmetic": true,
+    "PASS_4_distinct_ids_le_total_rows": true,
+    "PASS_5_entity_id_frequency_reconciliation": true,
+    "PASS_6_name_frequency_reconciliation": true,
+    "PASS_7_address_frequency_and_null_reconciliation": true,
+    "PASS_8_composite_frequency_reconciliation": true,
+    "PASS_9_taxonomy_internal_consistency": true,
+    "PASS_10_ground_truth_reconciliation": true,
+    "PASS_11_representative_samples_valid": true,
+    "PASS_12_raw_sha256_post_verified": true
+  },
+  "execution_time_seconds": 174.41
+}
