@@ -1,0 +1,2986 @@
+{
+  "project": "Amazon ML Challenge 2026 \u2014 Business Entity Resolution",
+  "phase": "1.6 \u2014 Address Representation Audit",
+  "timestamp_utc": "2026-09-26T13:20:34Z",
+  "scope_clarifications": {
+    "audit_philosophy": "Audit-only measurement of diagnostic address representations on known GT positive links and source populations. No cleaning, no permanent columns, no candidate generation, no geocoding, no ML."
+  },
+  "raw_file_inventory": {
+    "train_source1.tsv": {
+      "size_bytes": 210069713,
+      "size_mb": 200.34,
+      "sha256_pre": "591AF0E1DFEB65CAB71EA6EE8CB69DF00F92D6BA6FA79E05746C938775D14973"
+    },
+    "train_source2.tsv": {
+      "size_bytes": 489301488,
+      "size_mb": 466.63,
+      "sha256_pre": "6336C1A055EEC79CF8A6D99FDC8D32A2E4D9DC2662E00963CB35D66B89ED09ED"
+    },
+    "train_source3.tsv": {
+      "size_bytes": 503705637,
+      "size_mb": 480.37,
+      "sha256_pre": "67DA22F5151898FF3006FEBD836C1A159E97AE95EFA7257A5AFF4FDA685E58E9"
+    },
+    "train_ground_truth.tsv": {
+      "size_bytes": 127015583,
+      "size_mb": 121.13,
+      "sha256_pre": "70BC1D8A16C667E0155C2105D0AB2EBE41D7E7A85D8A529E3CA81C6C3A5AF037"
+    }
+  },
+  "schema_inventory": {
+    "train_source1.tsv": [
+      "entity_id",
+      "business_name",
+      "business_address",
+      "country"
+    ],
+    "train_source2.tsv": [
+      "entity_id",
+      "business_name",
+      "business_address",
+      "country"
+    ],
+    "train_source3.tsv": [
+      "entity_id",
+      "business_name",
+      "business_address",
+      "country"
+    ],
+    "train_ground_truth.tsv": [
+      "source1_entity_id",
+      "matched_entity_ids"
+    ]
+  },
+  "row_counts": {
+    "train_source1.tsv": 2206821,
+    "train_source2.tsv": 5034616,
+    "train_source3.tsv": 5285603,
+    "train_ground_truth.tsv": 2206821
+  },
+  "baseline_address_statistics": {
+    "s1": {
+      "total_records": 2206821,
+      "non_null_records": 2206821,
+      "null_records": 0,
+      "null_pct": 0.0,
+      "empty_records": 0,
+      "empty_pct": 0.0,
+      "whitespace_only_records": 0,
+      "whitespace_only_pct": 0.0,
+      "total_missing_records": 0,
+      "total_missing_pct": 0.0,
+      "non_missing_records": 2206821,
+      "non_missing_pct": 100.0,
+      "distinct_raw_addresses": 2130606,
+      "singleton_addresses": 2090517,
+      "repeated_addresses": 40089,
+      "max_raw_freq": 14,
+      "length_distribution": {
+        "min": 11,
+        "mean": 52.07,
+        "p01": 22.0,
+        "p05": 27.0,
+        "p10": 29.0,
+        "p25": 33.0,
+        "median": 41.0,
+        "p75": 70.0,
+        "p90": 90.0,
+        "p95": 103.0,
+        "p99": 124.0,
+        "p99.9": 149.0,
+        "max": 256
+      }
+    },
+    "s2": {
+      "total_records": 5034616,
+      "non_null_records": 4865649,
+      "null_records": 168967,
+      "null_pct": 3.3561,
+      "empty_records": 0,
+      "empty_pct": 0.0,
+      "whitespace_only_records": 0,
+      "whitespace_only_pct": 0.0,
+      "total_missing_records": 168967,
+      "total_missing_pct": 3.3561,
+      "non_missing_records": 4865649,
+      "non_missing_pct": 96.6439,
+      "distinct_raw_addresses": 4337261,
+      "singleton_addresses": 3915789,
+      "repeated_addresses": 421472,
+      "max_raw_freq": 18,
+      "length_distribution": {
+        "min": 8,
+        "mean": 47.83,
+        "p01": 21.0,
+        "p05": 25.0,
+        "p10": 27.0,
+        "p25": 31.0,
+        "median": 37.0,
+        "p75": 63.0,
+        "p90": 84.0,
+        "p95": 97.0,
+        "p99": 118.0,
+        "p99.9": 144.0,
+        "max": 249
+      }
+    },
+    "s3": {
+      "total_records": 5285603,
+      "non_null_records": 5109687,
+      "null_records": 175916,
+      "null_pct": 3.3282,
+      "empty_records": 0,
+      "empty_pct": 0.0,
+      "whitespace_only_records": 0,
+      "whitespace_only_pct": 0.0,
+      "total_missing_records": 175916,
+      "total_missing_pct": 3.3282,
+      "non_missing_records": 5109687,
+      "non_missing_pct": 96.6718,
+      "distinct_raw_addresses": 4632764,
+      "singleton_addresses": 4249874,
+      "repeated_addresses": 382890,
+      "max_raw_freq": 29,
+      "length_distribution": {
+        "min": 2,
+        "mean": 48.32,
+        "p01": 19.0,
+        "p05": 27.0,
+        "p10": 30.0,
+        "p25": 35.0,
+        "median": 42.0,
+        "p75": 55.0,
+        "p90": 78.0,
+        "p95": 92.0,
+        "p99": 116.0,
+        "p99.9": 141.0,
+        "max": 240
+      }
+    }
+  },
+  "raw_address_structure": {
+    "s1": {
+      "ascii_only": {
+        "records": 2206267,
+        "pct": 99.9749
+      },
+      "non_ascii": {
+        "records": 554,
+        "pct": 0.0251
+      },
+      "contains_letters": {
+        "records": 2206821,
+        "pct": 100.0
+      },
+      "contains_digits": {
+        "records": 2129784,
+        "pct": 96.5091
+      },
+      "alphanumeric": {
+        "records": 2129784,
+        "pct": 96.5091
+      },
+      "contains_whitespace": {
+        "records": 2206821,
+        "pct": 100.0
+      },
+      "contains_punctuation": {
+        "records": 2206821,
+        "pct": 100.0
+      },
+      "contains_combining_marks": {
+        "records": 0,
+        "pct": 0.0
+      },
+      "contains_format_chars": {
+        "records": 0,
+        "pct": 0.0
+      },
+      "punctuation_inventory": {
+        ",": {
+          "records": 2206821,
+          "percentage": 100.0
+        },
+        ".": {
+          "records": 325257,
+          "percentage": 14.7387
+        },
+        "-": {
+          "records": 355662,
+          "percentage": 16.1165
+        },
+        "\u2013": {
+          "records": 0,
+          "percentage": 0.0
+        },
+        "\u2014": {
+          "records": 0,
+          "percentage": 0.0
+        },
+        "/": {
+          "records": 303305,
+          "percentage": 13.744
+        },
+        "\\": {
+          "records": 3,
+          "percentage": 0.0001
+        },
+        "#": {
+          "records": 16641,
+          "percentage": 0.7541
+        },
+        "(": {
+          "records": 47165,
+          "percentage": 2.1372
+        },
+        ")": {
+          "records": 46897,
+          "percentage": 2.1251
+        },
+        "'": {
+          "records": 5365,
+          "percentage": 0.2431
+        },
+        "&": {
+          "records": 19414,
+          "percentage": 0.8797
+        },
+        ":": {
+          "records": 13804,
+          "percentage": 0.6255
+        },
+        ";": {
+          "records": 792,
+          "percentage": 0.0359
+        },
+        "[": {
+          "records": 169,
+          "percentage": 0.0077
+        },
+        "]": {
+          "records": 184,
+          "percentage": 0.0083
+        },
+        "+": {
+          "records": 254,
+          "percentage": 0.0115
+        },
+        "@": {
+          "records": 35,
+          "percentage": 0.0016
+        }
+      }
+    },
+    "s2": {
+      "ascii_only": {
+        "records": 4387196,
+        "pct": 87.1406
+      },
+      "non_ascii": {
+        "records": 478453,
+        "pct": 9.5033
+      },
+      "contains_letters": {
+        "records": 4865649,
+        "pct": 96.6439
+      },
+      "contains_digits": {
+        "records": 4563675,
+        "pct": 90.6459
+      },
+      "alphanumeric": {
+        "records": 4563675,
+        "pct": 90.6459
+      },
+      "contains_whitespace": {
+        "records": 4865649,
+        "pct": 96.6439
+      },
+      "contains_punctuation": {
+        "records": 4865649,
+        "pct": 96.6439
+      },
+      "contains_combining_marks": {
+        "records": 477521,
+        "pct": 9.4848
+      },
+      "contains_format_chars": {
+        "records": 0,
+        "pct": 0.0
+      },
+      "punctuation_inventory": {
+        ",": {
+          "records": 4865649,
+          "percentage": 96.6439
+        },
+        ".": {
+          "records": 781126,
+          "percentage": 15.5151
+        },
+        "-": {
+          "records": 1066839,
+          "percentage": 21.1901
+        },
+        "\u2013": {
+          "records": 0,
+          "percentage": 0.0
+        },
+        "\u2014": {
+          "records": 0,
+          "percentage": 0.0
+        },
+        "/": {
+          "records": 806978,
+          "percentage": 16.0286
+        },
+        "\\": {
+          "records": 9,
+          "percentage": 0.0002
+        },
+        "#": {
+          "records": 381737,
+          "percentage": 7.5822
+        },
+        "(": {
+          "records": 93190,
+          "percentage": 1.851
+        },
+        ")": {
+          "records": 92710,
+          "percentage": 1.8415
+        },
+        "'": {
+          "records": 10884,
+          "percentage": 0.2162
+        },
+        "&": {
+          "records": 40662,
+          "percentage": 0.8076
+        },
+        ":": {
+          "records": 29396,
+          "percentage": 0.5839
+        },
+        ";": {
+          "records": 1646,
+          "percentage": 0.0327
+        },
+        "[": {
+          "records": 355,
+          "percentage": 0.0071
+        },
+        "]": {
+          "records": 392,
+          "percentage": 0.0078
+        },
+        "+": {
+          "records": 530,
+          "percentage": 0.0105
+        },
+        "@": {
+          "records": 67,
+          "percentage": 0.0013
+        }
+      }
+    },
+    "s3": {
+      "ascii_only": {
+        "records": 4633099,
+        "pct": 87.6551
+      },
+      "non_ascii": {
+        "records": 476588,
+        "pct": 9.0167
+      },
+      "contains_letters": {
+        "records": 5109687,
+        "pct": 96.6718
+      },
+      "contains_digits": {
+        "records": 4799297,
+        "pct": 90.7994
+      },
+      "alphanumeric": {
+        "records": 4799297,
+        "pct": 90.7994
+      },
+      "contains_whitespace": {
+        "records": 5109686,
+        "pct": 96.6718
+      },
+      "contains_punctuation": {
+        "records": 5109686,
+        "pct": 96.6718
+      },
+      "contains_combining_marks": {
+        "records": 475778,
+        "pct": 9.0014
+      },
+      "contains_format_chars": {
+        "records": 0,
+        "pct": 0.0
+      },
+      "punctuation_inventory": {
+        ",": {
+          "records": 5109686,
+          "percentage": 96.6718
+        },
+        ".": {
+          "records": 763693,
+          "percentage": 14.4486
+        },
+        "-": {
+          "records": 1051317,
+          "percentage": 19.8902
+        },
+        "\u2013": {
+          "records": 0,
+          "percentage": 0.0
+        },
+        "\u2014": {
+          "records": 0,
+          "percentage": 0.0
+        },
+        "/": {
+          "records": 809924,
+          "percentage": 15.3232
+        },
+        "\\": {
+          "records": 8,
+          "percentage": 0.0002
+        },
+        "#": {
+          "records": 543041,
+          "percentage": 10.274
+        },
+        "(": {
+          "records": 86221,
+          "percentage": 1.6312
+        },
+        ")": {
+          "records": 85816,
+          "percentage": 1.6236
+        },
+        "'": {
+          "records": 9676,
+          "percentage": 0.1831
+        },
+        "&": {
+          "records": 36643,
+          "percentage": 0.6933
+        },
+        ":": {
+          "records": 28248,
+          "percentage": 0.5344
+        },
+        ";": {
+          "records": 1629,
+          "percentage": 0.0308
+        },
+        "[": {
+          "records": 292,
+          "percentage": 0.0055
+        },
+        "]": {
+          "records": 326,
+          "percentage": 0.0062
+        },
+        "+": {
+          "records": 439,
+          "percentage": 0.0083
+        },
+        "@": {
+          "records": 62,
+          "percentage": 0.0012
+        }
+      }
+    }
+  },
+  "numeric_structure": {
+    "s1": {
+      "has_digit_records": 2129784,
+      "has_digit_pct": 96.5091,
+      "avg_digit_count": 4.04,
+      "avg_digit_ratio": 0.0938,
+      "diagnostic_patterns": {
+        "leading_house_number": {
+          "records": 1180807,
+          "pct": 53.5071
+        },
+        "unit_suite_pattern": {
+          "records": 542556,
+          "pct": 24.5854
+        },
+        "postal_code_pattern": {
+          "records": 147257,
+          "pct": 6.6728
+        },
+        "hyphenated_numeric": {
+          "records": 67975,
+          "pct": 3.0802
+        },
+        "slash_numeric": {
+          "records": 186235,
+          "pct": 8.4391
+        }
+      }
+    },
+    "s2": {
+      "has_digit_records": 4563675,
+      "has_digit_pct": 90.6459,
+      "avg_digit_count": 4.02,
+      "avg_digit_ratio": 0.0971,
+      "diagnostic_patterns": {
+        "leading_house_number": {
+          "records": 2032204,
+          "pct": 40.3646
+        },
+        "unit_suite_pattern": {
+          "records": 993397,
+          "pct": 19.7313
+        },
+        "postal_code_pattern": {
+          "records": 369140,
+          "pct": 7.332
+        },
+        "hyphenated_numeric": {
+          "records": 274965,
+          "pct": 5.4615
+        },
+        "slash_numeric": {
+          "records": 496479,
+          "pct": 9.8613
+        }
+      }
+    },
+    "s3": {
+      "has_digit_records": 4799297,
+      "has_digit_pct": 90.7994,
+      "avg_digit_count": 4.03,
+      "avg_digit_ratio": 0.0917,
+      "diagnostic_patterns": {
+        "leading_house_number": {
+          "records": 2146993,
+          "pct": 40.6196
+        },
+        "unit_suite_pattern": {
+          "records": 1289217,
+          "pct": 24.3911
+        },
+        "postal_code_pattern": {
+          "records": 385727,
+          "pct": 7.2977
+        },
+        "hyphenated_numeric": {
+          "records": 277039,
+          "pct": 5.2414
+        },
+        "slash_numeric": {
+          "records": 496991,
+          "pct": 9.4027
+        }
+      }
+    }
+  },
+  "token_structure": {
+    "s1": {
+      "avg_token_count": 8.03,
+      "median_token_count": 7.0,
+      "p90_token_count": 13.0,
+      "p99_token_count": 19.0,
+      "max_token_count": 43
+    },
+    "s2": {
+      "avg_token_count": 7.56,
+      "median_token_count": 6.0,
+      "p90_token_count": 13.0,
+      "p99_token_count": 18.0,
+      "max_token_count": 46
+    },
+    "s3": {
+      "avg_token_count": 7.42,
+      "median_token_count": 6.0,
+      "p90_token_count": 12.0,
+      "p99_token_count": 18.0,
+      "max_token_count": 43
+    }
+  },
+  "representation_definitions": {
+    "R0": {
+      "name": "RAW",
+      "description": "Exact raw business_address string without any modification",
+      "expression": "business_address"
+    },
+    "R1": {
+      "name": "TRIM",
+      "description": "Strip leading and trailing whitespace characters",
+      "expression": "trim(business_address)"
+    },
+    "R2": {
+      "name": "CASEFOLD",
+      "description": "Unicode-aware lowercase transformation",
+      "expression": "lower(business_address)"
+    },
+    "R3": {
+      "name": "NFC",
+      "description": "Unicode Canonical Composition (NFC)",
+      "expression": "unicodedata.normalize('NFC', business_address)"
+    },
+    "R4": {
+      "name": "NFKC",
+      "description": "Unicode Compatibility Composition (NFKC)",
+      "expression": "unicodedata.normalize('NFKC', business_address)"
+    },
+    "R5": {
+      "name": "TRIM + CASEFOLD",
+      "description": "Trim leading/trailing whitespace followed by Unicode lowercase",
+      "expression": "lower(trim(business_address))"
+    },
+    "R6": {
+      "name": "R5 + NFC",
+      "description": "Trim and lowercase followed by Unicode Canonical Composition (NFC)",
+      "expression": "unicodedata.normalize('NFC', lower(trim(business_address)))"
+    },
+    "R7": {
+      "name": "R5 + NFKC",
+      "description": "Trim and lowercase followed by Unicode Compatibility Composition (NFKC)",
+      "expression": "unicodedata.normalize('NFKC', lower(trim(business_address)))"
+    },
+    "R8": {
+      "name": "R5 + WHITESPACE COLLAPSE",
+      "description": "Trim, lowercase, and collapse multiple consecutive whitespace to single space",
+      "expression": "regexp_replace(lower(trim(business_address)), '\\s+', ' ', 'g')"
+    },
+    "R9": {
+      "name": "PUNCTUATION-INSENSITIVE",
+      "description": "Trim, lowercase, remove Unicode punctuation/symbols while preserving letters, digits, marks, whitespace",
+      "expression": "regexp_replace(regexp_replace(lower(trim(business_address)), '[^\\p{L}\\p{N}\\p{M}\\s]', '', 'g'), '\\s+', ' ', 'g')"
+    },
+    "R10": {
+      "name": "COMPACT",
+      "description": "Applies lowercase normalization, then removes whitespace and punctuation while preserving Unicode letters, Unicode numbers, and Unicode combining marks; digits are preserved.",
+      "expression": "regexp_replace(lower(business_address), '[^\\p{L}\\p{N}\\p{M}]', '', 'g')"
+    },
+    "R11": {
+      "name": "DIACRITIC DIAGNOSTIC",
+      "description": "Strip combining marks and diacritical accents via NFD decomposition",
+      "expression": "strip_combining_marks(unicodedata.normalize('NFD', business_address))"
+    },
+    "R12": {
+      "name": "SEPARATOR-CANONICAL",
+      "description": "Canonicalize common address separators ([,;/|]+ -> ', ') while preserving alphanumeric tokens",
+      "expression": "regexp_replace(regexp_replace(lower(trim(business_address)), '[,;/\\\\|]+', ', ', 'g'), '\\s+', ' ', 'g')"
+    },
+    "R13": {
+      "name": "SEPARATOR-NORMALIZED",
+      "description": "Normalize common separator variants (hyphens, slashes, commas, periods) into single spaces while preserving digit sequences",
+      "expression": "regexp_replace(regexp_replace(lower(trim(business_address)), '[-\u2013\u2014/,.]+', ' ', 'g'), '\\s+', ' ', 'g')"
+    }
+  },
+  "representation_effects": {
+    "s1": {
+      "R0": {
+        "records_evaluated": 2206821,
+        "records_changed": 0,
+        "records_changed_pct": 0.0,
+        "distinct_representations": 2130606,
+        "distinct_reduction_count": 0,
+        "distinct_reduction_pct": 0.0,
+        "singleton_representations": 2090517,
+        "singleton_pct": 98.1184,
+        "repeated_representations": 40089,
+        "repeated_pct": 1.8816,
+        "max_frequency": 14,
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p75": 1.0,
+          "p90": 1.0,
+          "p95": 1.0,
+          "p99": 2.0,
+          "p99.9": 6.0,
+          "max": 14
+        }
+      },
+      "R1": {
+        "records_evaluated": 2206821,
+        "records_changed": 0,
+        "records_changed_pct": 0.0,
+        "distinct_representations": 2130606,
+        "distinct_reduction_count": 0,
+        "distinct_reduction_pct": 0.0,
+        "singleton_representations": 2090517,
+        "singleton_pct": 98.1184,
+        "repeated_representations": 40089,
+        "repeated_pct": 1.8816,
+        "max_frequency": 14,
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p75": 1.0,
+          "p90": 1.0,
+          "p95": 1.0,
+          "p99": 2.0,
+          "p99.9": 6.0,
+          "max": 14
+        }
+      },
+      "R2": {
+        "records_evaluated": 2206821,
+        "records_changed": 2206821,
+        "records_changed_pct": 100.0,
+        "distinct_representations": 2130606,
+        "distinct_reduction_count": 0,
+        "distinct_reduction_pct": 0.0,
+        "singleton_representations": 2090517,
+        "singleton_pct": 98.1184,
+        "repeated_representations": 40089,
+        "repeated_pct": 1.8816,
+        "max_frequency": 14,
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p75": 1.0,
+          "p90": 1.0,
+          "p95": 1.0,
+          "p99": 2.0,
+          "p99.9": 6.0,
+          "max": 14
+        }
+      },
+      "R3": {
+        "records_evaluated": 2206821,
+        "records_changed": 0,
+        "records_changed_pct": 0.0,
+        "distinct_representations": 2130606,
+        "distinct_reduction_count": 0,
+        "distinct_reduction_pct": 0.0,
+        "singleton_representations": 2090517,
+        "singleton_pct": 98.1184,
+        "repeated_representations": 40089,
+        "repeated_pct": 1.8816,
+        "max_frequency": 14,
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p75": 1.0,
+          "p90": 1.0,
+          "p95": 1.0,
+          "p99": 2.0,
+          "p99.9": 6.0,
+          "max": 14
+        }
+      },
+      "R4": {
+        "records_evaluated": 2206821,
+        "records_changed": 14,
+        "records_changed_pct": 0.0006,
+        "distinct_representations": 2130606,
+        "distinct_reduction_count": 0,
+        "distinct_reduction_pct": 0.0,
+        "singleton_representations": 2090517,
+        "singleton_pct": 98.1184,
+        "repeated_representations": 40089,
+        "repeated_pct": 1.8816,
+        "max_frequency": 14,
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p75": 1.0,
+          "p90": 1.0,
+          "p95": 1.0,
+          "p99": 2.0,
+          "p99.9": 6.0,
+          "max": 14
+        }
+      },
+      "R5": {
+        "records_evaluated": 2206821,
+        "records_changed": 2206821,
+        "records_changed_pct": 100.0,
+        "distinct_representations": 2130606,
+        "distinct_reduction_count": 0,
+        "distinct_reduction_pct": 0.0,
+        "singleton_representations": 2090517,
+        "singleton_pct": 98.1184,
+        "repeated_representations": 40089,
+        "repeated_pct": 1.8816,
+        "max_frequency": 14,
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p75": 1.0,
+          "p90": 1.0,
+          "p95": 1.0,
+          "p99": 2.0,
+          "p99.9": 6.0,
+          "max": 14
+        }
+      },
+      "R6": {
+        "records_evaluated": 2206821,
+        "records_changed": 2206821,
+        "records_changed_pct": 100.0,
+        "distinct_representations": 2130606,
+        "distinct_reduction_count": 0,
+        "distinct_reduction_pct": 0.0,
+        "singleton_representations": 2090517,
+        "singleton_pct": 98.1184,
+        "repeated_representations": 40089,
+        "repeated_pct": 1.8816,
+        "max_frequency": 14,
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p75": 1.0,
+          "p90": 1.0,
+          "p95": 1.0,
+          "p99": 2.0,
+          "p99.9": 6.0,
+          "max": 14
+        }
+      },
+      "R7": {
+        "records_evaluated": 2206821,
+        "records_changed": 2206821,
+        "records_changed_pct": 100.0,
+        "distinct_representations": 2130606,
+        "distinct_reduction_count": 0,
+        "distinct_reduction_pct": 0.0,
+        "singleton_representations": 2090517,
+        "singleton_pct": 98.1184,
+        "repeated_representations": 40089,
+        "repeated_pct": 1.8816,
+        "max_frequency": 14,
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p75": 1.0,
+          "p90": 1.0,
+          "p95": 1.0,
+          "p99": 2.0,
+          "p99.9": 6.0,
+          "max": 14
+        }
+      },
+      "R8": {
+        "records_evaluated": 2206821,
+        "records_changed": 2206821,
+        "records_changed_pct": 100.0,
+        "distinct_representations": 2130606,
+        "distinct_reduction_count": 0,
+        "distinct_reduction_pct": 0.0,
+        "singleton_representations": 2090517,
+        "singleton_pct": 98.1184,
+        "repeated_representations": 40089,
+        "repeated_pct": 1.8816,
+        "max_frequency": 14,
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p75": 1.0,
+          "p90": 1.0,
+          "p95": 1.0,
+          "p99": 2.0,
+          "p99.9": 6.0,
+          "max": 14
+        }
+      },
+      "R9": {
+        "records_evaluated": 2206821,
+        "records_changed": 2206821,
+        "records_changed_pct": 100.0,
+        "distinct_representations": 2130101,
+        "distinct_reduction_count": 505,
+        "distinct_reduction_pct": 0.0237,
+        "singleton_representations": 2089524,
+        "singleton_pct": 98.0951,
+        "repeated_representations": 40577,
+        "repeated_pct": 1.9049,
+        "max_frequency": 14,
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p75": 1.0,
+          "p90": 1.0,
+          "p95": 1.0,
+          "p99": 2.0,
+          "p99.9": 6.0,
+          "max": 14
+        }
+      },
+      "R10": {
+        "records_evaluated": 2206821,
+        "records_changed": 2206821,
+        "records_changed_pct": 100.0,
+        "distinct_representations": 2128444,
+        "distinct_reduction_count": 2162,
+        "distinct_reduction_pct": 0.1015,
+        "singleton_representations": 2086335,
+        "singleton_pct": 98.0216,
+        "repeated_representations": 42109,
+        "repeated_pct": 1.9784,
+        "max_frequency": 14,
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p75": 1.0,
+          "p90": 1.0,
+          "p95": 1.0,
+          "p99": 2.0,
+          "p99.9": 6.0,
+          "max": 14
+        }
+      },
+      "R11": {
+        "records_evaluated": 2206821,
+        "records_changed": 554,
+        "records_changed_pct": 0.0251,
+        "distinct_representations": 2130606,
+        "distinct_reduction_count": 0,
+        "distinct_reduction_pct": 0.0,
+        "singleton_representations": 2090517,
+        "singleton_pct": 98.1184,
+        "repeated_representations": 40089,
+        "repeated_pct": 1.8816,
+        "max_frequency": 14,
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p75": 1.0,
+          "p90": 1.0,
+          "p95": 1.0,
+          "p99": 2.0,
+          "p99.9": 6.0,
+          "max": 14
+        }
+      },
+      "R12": {
+        "records_evaluated": 2206821,
+        "records_changed": 2206821,
+        "records_changed_pct": 100.0,
+        "distinct_representations": 2130606,
+        "distinct_reduction_count": 0,
+        "distinct_reduction_pct": 0.0,
+        "singleton_representations": 2090517,
+        "singleton_pct": 98.1184,
+        "repeated_representations": 40089,
+        "repeated_pct": 1.8816,
+        "max_frequency": 14,
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p75": 1.0,
+          "p90": 1.0,
+          "p95": 1.0,
+          "p99": 2.0,
+          "p99.9": 6.0,
+          "max": 14
+        }
+      },
+      "R13": {
+        "records_evaluated": 2206821,
+        "records_changed": 2206821,
+        "records_changed_pct": 100.0,
+        "distinct_representations": 2130199,
+        "distinct_reduction_count": 407,
+        "distinct_reduction_pct": 0.0191,
+        "singleton_representations": 2089715,
+        "singleton_pct": 98.0995,
+        "repeated_representations": 40484,
+        "repeated_pct": 1.9005,
+        "max_frequency": 14,
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p75": 1.0,
+          "p90": 1.0,
+          "p95": 1.0,
+          "p99": 2.0,
+          "p99.9": 6.0,
+          "max": 14
+        }
+      }
+    },
+    "s2": {
+      "R0": {
+        "records_evaluated": 5034616,
+        "records_changed": 0,
+        "records_changed_pct": 0.0,
+        "distinct_representations": 4337261,
+        "distinct_reduction_count": 0,
+        "distinct_reduction_pct": 0.0,
+        "singleton_representations": 3915789,
+        "singleton_pct": 90.2825,
+        "repeated_representations": 421472,
+        "repeated_pct": 9.7175,
+        "max_frequency": 18,
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p75": 1.0,
+          "p90": 1.0,
+          "p95": 2.0,
+          "p99": 3.0,
+          "p99.9": 5.0,
+          "max": 18
+        }
+      },
+      "R1": {
+        "records_evaluated": 5034616,
+        "records_changed": 0,
+        "records_changed_pct": 0.0,
+        "distinct_representations": 4337261,
+        "distinct_reduction_count": 0,
+        "distinct_reduction_pct": 0.0,
+        "singleton_representations": 3915789,
+        "singleton_pct": 90.2825,
+        "repeated_representations": 421472,
+        "repeated_pct": 9.7175,
+        "max_frequency": 18,
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p75": 1.0,
+          "p90": 1.0,
+          "p95": 2.0,
+          "p99": 3.0,
+          "p99.9": 5.0,
+          "max": 18
+        }
+      },
+      "R2": {
+        "records_evaluated": 5034616,
+        "records_changed": 4865649,
+        "records_changed_pct": 96.6439,
+        "distinct_representations": 4300742,
+        "distinct_reduction_count": 36519,
+        "distinct_reduction_pct": 0.842,
+        "singleton_representations": 3853187,
+        "singleton_pct": 89.5935,
+        "repeated_representations": 447555,
+        "repeated_pct": 10.4065,
+        "max_frequency": 19,
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p75": 1.0,
+          "p90": 2.0,
+          "p95": 2.0,
+          "p99": 3.0,
+          "p99.9": 5.0,
+          "max": 19
+        }
+      },
+      "R3": {
+        "records_evaluated": 5034616,
+        "records_changed": 0,
+        "records_changed_pct": 0.0,
+        "distinct_representations": 4337261,
+        "distinct_reduction_count": 0,
+        "distinct_reduction_pct": 0.0,
+        "singleton_representations": 3915789,
+        "singleton_pct": 90.2825,
+        "repeated_representations": 421472,
+        "repeated_pct": 9.7175,
+        "max_frequency": 18,
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p75": 1.0,
+          "p90": 1.0,
+          "p95": 2.0,
+          "p99": 3.0,
+          "p99.9": 5.0,
+          "max": 18
+        }
+      },
+      "R4": {
+        "records_evaluated": 5034616,
+        "records_changed": 27,
+        "records_changed_pct": 0.0005,
+        "distinct_representations": 4337261,
+        "distinct_reduction_count": 0,
+        "distinct_reduction_pct": 0.0,
+        "singleton_representations": 3915789,
+        "singleton_pct": 90.2825,
+        "repeated_representations": 421472,
+        "repeated_pct": 9.7175,
+        "max_frequency": 18,
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p75": 1.0,
+          "p90": 1.0,
+          "p95": 2.0,
+          "p99": 3.0,
+          "p99.9": 5.0,
+          "max": 18
+        }
+      },
+      "R5": {
+        "records_evaluated": 5034616,
+        "records_changed": 4865649,
+        "records_changed_pct": 96.6439,
+        "distinct_representations": 4300742,
+        "distinct_reduction_count": 36519,
+        "distinct_reduction_pct": 0.842,
+        "singleton_representations": 3853187,
+        "singleton_pct": 89.5935,
+        "repeated_representations": 447555,
+        "repeated_pct": 10.4065,
+        "max_frequency": 19,
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p75": 1.0,
+          "p90": 2.0,
+          "p95": 2.0,
+          "p99": 3.0,
+          "p99.9": 5.0,
+          "max": 19
+        }
+      },
+      "R6": {
+        "records_evaluated": 5034616,
+        "records_changed": 4865649,
+        "records_changed_pct": 96.6439,
+        "distinct_representations": 4300742,
+        "distinct_reduction_count": 36519,
+        "distinct_reduction_pct": 0.842,
+        "singleton_representations": 3853187,
+        "singleton_pct": 89.5935,
+        "repeated_representations": 447555,
+        "repeated_pct": 10.4065,
+        "max_frequency": 19,
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p75": 1.0,
+          "p90": 2.0,
+          "p95": 2.0,
+          "p99": 3.0,
+          "p99.9": 5.0,
+          "max": 19
+        }
+      },
+      "R7": {
+        "records_evaluated": 5034616,
+        "records_changed": 4865649,
+        "records_changed_pct": 96.6439,
+        "distinct_representations": 4300742,
+        "distinct_reduction_count": 36519,
+        "distinct_reduction_pct": 0.842,
+        "singleton_representations": 3853187,
+        "singleton_pct": 89.5935,
+        "repeated_representations": 447555,
+        "repeated_pct": 10.4065,
+        "max_frequency": 19,
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p75": 1.0,
+          "p90": 2.0,
+          "p95": 2.0,
+          "p99": 3.0,
+          "p99.9": 5.0,
+          "max": 19
+        }
+      },
+      "R8": {
+        "records_evaluated": 5034616,
+        "records_changed": 4865649,
+        "records_changed_pct": 96.6439,
+        "distinct_representations": 4300098,
+        "distinct_reduction_count": 37163,
+        "distinct_reduction_pct": 0.8568,
+        "singleton_representations": 3852305,
+        "singleton_pct": 89.5864,
+        "repeated_representations": 447793,
+        "repeated_pct": 10.4136,
+        "max_frequency": 19,
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p75": 1.0,
+          "p90": 2.0,
+          "p95": 2.0,
+          "p99": 3.0,
+          "p99.9": 5.0,
+          "max": 19
+        }
+      },
+      "R9": {
+        "records_evaluated": 5034616,
+        "records_changed": 4865649,
+        "records_changed_pct": 96.6439,
+        "distinct_representations": 4286675,
+        "distinct_reduction_count": 50586,
+        "distinct_reduction_pct": 1.1663,
+        "singleton_representations": 3829855,
+        "singleton_pct": 89.3433,
+        "repeated_representations": 456820,
+        "repeated_pct": 10.6567,
+        "max_frequency": 19,
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p75": 1.0,
+          "p90": 2.0,
+          "p95": 2.0,
+          "p99": 3.0,
+          "p99.9": 5.0,
+          "max": 19
+        }
+      },
+      "R10": {
+        "records_evaluated": 5034616,
+        "records_changed": 4865649,
+        "records_changed_pct": 96.6439,
+        "distinct_representations": 4284097,
+        "distinct_reduction_count": 53164,
+        "distinct_reduction_pct": 1.2258,
+        "singleton_representations": 3825587,
+        "singleton_pct": 89.2974,
+        "repeated_representations": 458510,
+        "repeated_pct": 10.7026,
+        "max_frequency": 19,
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p75": 1.0,
+          "p90": 2.0,
+          "p95": 2.0,
+          "p99": 3.0,
+          "p99.9": 5.0,
+          "max": 19
+        }
+      },
+      "R11": {
+        "records_evaluated": 5034616,
+        "records_changed": 430453,
+        "records_changed_pct": 8.5499,
+        "distinct_representations": 4337252,
+        "distinct_reduction_count": 9,
+        "distinct_reduction_pct": 0.0002,
+        "singleton_representations": 3915774,
+        "singleton_pct": 90.2824,
+        "repeated_representations": 421478,
+        "repeated_pct": 9.7176,
+        "max_frequency": 18,
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p75": 1.0,
+          "p90": 1.0,
+          "p95": 2.0,
+          "p99": 3.0,
+          "p99.9": 5.0,
+          "max": 18
+        }
+      },
+      "R12": {
+        "records_evaluated": 5034616,
+        "records_changed": 4865649,
+        "records_changed_pct": 96.6439,
+        "distinct_representations": 4300069,
+        "distinct_reduction_count": 37192,
+        "distinct_reduction_pct": 0.8575,
+        "singleton_representations": 3852252,
+        "singleton_pct": 89.5858,
+        "repeated_representations": 447817,
+        "repeated_pct": 10.4142,
+        "max_frequency": 19,
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p75": 1.0,
+          "p90": 2.0,
+          "p95": 2.0,
+          "p99": 3.0,
+          "p99.9": 5.0,
+          "max": 19
+        }
+      },
+      "R13": {
+        "records_evaluated": 5034616,
+        "records_changed": 4865649,
+        "records_changed_pct": 96.6439,
+        "distinct_representations": 4295010,
+        "distinct_reduction_count": 42251,
+        "distinct_reduction_pct": 0.9741,
+        "singleton_representations": 3843884,
+        "singleton_pct": 89.4965,
+        "repeated_representations": 451126,
+        "repeated_pct": 10.5035,
+        "max_frequency": 19,
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p75": 1.0,
+          "p90": 2.0,
+          "p95": 2.0,
+          "p99": 3.0,
+          "p99.9": 5.0,
+          "max": 19
+        }
+      }
+    },
+    "s3": {
+      "R0": {
+        "records_evaluated": 5285603,
+        "records_changed": 0,
+        "records_changed_pct": 0.0,
+        "distinct_representations": 4632764,
+        "distinct_reduction_count": 0,
+        "distinct_reduction_pct": 0.0,
+        "singleton_representations": 4249874,
+        "singleton_pct": 91.7352,
+        "repeated_representations": 382890,
+        "repeated_pct": 8.2648,
+        "max_frequency": 29,
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p75": 1.0,
+          "p90": 1.0,
+          "p95": 2.0,
+          "p99": 3.0,
+          "p99.9": 5.0,
+          "max": 29
+        }
+      },
+      "R1": {
+        "records_evaluated": 5285603,
+        "records_changed": 0,
+        "records_changed_pct": 0.0,
+        "distinct_representations": 4632764,
+        "distinct_reduction_count": 0,
+        "distinct_reduction_pct": 0.0,
+        "singleton_representations": 4249874,
+        "singleton_pct": 91.7352,
+        "repeated_representations": 382890,
+        "repeated_pct": 8.2648,
+        "max_frequency": 29,
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p75": 1.0,
+          "p90": 1.0,
+          "p95": 2.0,
+          "p99": 3.0,
+          "p99.9": 5.0,
+          "max": 29
+        }
+      },
+      "R2": {
+        "records_evaluated": 5285603,
+        "records_changed": 5109592,
+        "records_changed_pct": 96.67,
+        "distinct_representations": 4632184,
+        "distinct_reduction_count": 580,
+        "distinct_reduction_pct": 0.0125,
+        "singleton_representations": 4248877,
+        "singleton_pct": 91.7251,
+        "repeated_representations": 383307,
+        "repeated_pct": 8.2749,
+        "max_frequency": 29,
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p75": 1.0,
+          "p90": 1.0,
+          "p95": 2.0,
+          "p99": 3.0,
+          "p99.9": 5.0,
+          "max": 29
+        }
+      },
+      "R3": {
+        "records_evaluated": 5285603,
+        "records_changed": 0,
+        "records_changed_pct": 0.0,
+        "distinct_representations": 4632764,
+        "distinct_reduction_count": 0,
+        "distinct_reduction_pct": 0.0,
+        "singleton_representations": 4249874,
+        "singleton_pct": 91.7352,
+        "repeated_representations": 382890,
+        "repeated_pct": 8.2648,
+        "max_frequency": 29,
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p75": 1.0,
+          "p90": 1.0,
+          "p95": 2.0,
+          "p99": 3.0,
+          "p99.9": 5.0,
+          "max": 29
+        }
+      },
+      "R4": {
+        "records_evaluated": 5285603,
+        "records_changed": 18,
+        "records_changed_pct": 0.0003,
+        "distinct_representations": 4632764,
+        "distinct_reduction_count": 0,
+        "distinct_reduction_pct": 0.0,
+        "singleton_representations": 4249874,
+        "singleton_pct": 91.7352,
+        "repeated_representations": 382890,
+        "repeated_pct": 8.2648,
+        "max_frequency": 29,
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p75": 1.0,
+          "p90": 1.0,
+          "p95": 2.0,
+          "p99": 3.0,
+          "p99.9": 5.0,
+          "max": 29
+        }
+      },
+      "R5": {
+        "records_evaluated": 5285603,
+        "records_changed": 5109592,
+        "records_changed_pct": 96.67,
+        "distinct_representations": 4632184,
+        "distinct_reduction_count": 580,
+        "distinct_reduction_pct": 0.0125,
+        "singleton_representations": 4248877,
+        "singleton_pct": 91.7251,
+        "repeated_representations": 383307,
+        "repeated_pct": 8.2749,
+        "max_frequency": 29,
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p75": 1.0,
+          "p90": 1.0,
+          "p95": 2.0,
+          "p99": 3.0,
+          "p99.9": 5.0,
+          "max": 29
+        }
+      },
+      "R6": {
+        "records_evaluated": 5285603,
+        "records_changed": 5109592,
+        "records_changed_pct": 96.67,
+        "distinct_representations": 4632184,
+        "distinct_reduction_count": 580,
+        "distinct_reduction_pct": 0.0125,
+        "singleton_representations": 4248877,
+        "singleton_pct": 91.7251,
+        "repeated_representations": 383307,
+        "repeated_pct": 8.2749,
+        "max_frequency": 29,
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p75": 1.0,
+          "p90": 1.0,
+          "p95": 2.0,
+          "p99": 3.0,
+          "p99.9": 5.0,
+          "max": 29
+        }
+      },
+      "R7": {
+        "records_evaluated": 5285603,
+        "records_changed": 5109592,
+        "records_changed_pct": 96.67,
+        "distinct_representations": 4632184,
+        "distinct_reduction_count": 580,
+        "distinct_reduction_pct": 0.0125,
+        "singleton_representations": 4248877,
+        "singleton_pct": 91.7251,
+        "repeated_representations": 383307,
+        "repeated_pct": 8.2749,
+        "max_frequency": 29,
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p75": 1.0,
+          "p90": 1.0,
+          "p95": 2.0,
+          "p99": 3.0,
+          "p99.9": 5.0,
+          "max": 29
+        }
+      },
+      "R8": {
+        "records_evaluated": 5285603,
+        "records_changed": 5109592,
+        "records_changed_pct": 96.67,
+        "distinct_representations": 4631187,
+        "distinct_reduction_count": 1577,
+        "distinct_reduction_pct": 0.034,
+        "singleton_representations": 4247182,
+        "singleton_pct": 91.7083,
+        "repeated_representations": 384005,
+        "repeated_pct": 8.2917,
+        "max_frequency": 29,
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p75": 1.0,
+          "p90": 1.0,
+          "p95": 2.0,
+          "p99": 3.0,
+          "p99.9": 5.0,
+          "max": 29
+        }
+      },
+      "R9": {
+        "records_evaluated": 5285603,
+        "records_changed": 5109687,
+        "records_changed_pct": 96.6718,
+        "distinct_representations": 4616962,
+        "distinct_reduction_count": 15802,
+        "distinct_reduction_pct": 0.3411,
+        "singleton_representations": 4224877,
+        "singleton_pct": 91.5077,
+        "repeated_representations": 392085,
+        "repeated_pct": 8.4923,
+        "max_frequency": 34,
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p75": 1.0,
+          "p90": 1.0,
+          "p95": 2.0,
+          "p99": 3.0,
+          "p99.9": 5.0,
+          "max": 34
+        }
+      },
+      "R10": {
+        "records_evaluated": 5285603,
+        "records_changed": 5109687,
+        "records_changed_pct": 96.6718,
+        "distinct_representations": 4612778,
+        "distinct_reduction_count": 19986,
+        "distinct_reduction_pct": 0.4314,
+        "singleton_representations": 4218596,
+        "singleton_pct": 91.4546,
+        "repeated_representations": 394182,
+        "repeated_pct": 8.5454,
+        "max_frequency": 35,
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p75": 1.0,
+          "p90": 1.0,
+          "p95": 2.0,
+          "p99": 3.0,
+          "p99.9": 5.0,
+          "max": 35
+        }
+      },
+      "R11": {
+        "records_evaluated": 5285603,
+        "records_changed": 429054,
+        "records_changed_pct": 8.1174,
+        "distinct_representations": 4632756,
+        "distinct_reduction_count": 8,
+        "distinct_reduction_pct": 0.0002,
+        "singleton_representations": 4249867,
+        "singleton_pct": 91.7352,
+        "repeated_representations": 382889,
+        "repeated_pct": 8.2648,
+        "max_frequency": 29,
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p75": 1.0,
+          "p90": 1.0,
+          "p95": 2.0,
+          "p99": 3.0,
+          "p99.9": 5.0,
+          "max": 29
+        }
+      },
+      "R12": {
+        "records_evaluated": 5285603,
+        "records_changed": 5109617,
+        "records_changed_pct": 96.6705,
+        "distinct_representations": 4631183,
+        "distinct_reduction_count": 1581,
+        "distinct_reduction_pct": 0.0341,
+        "singleton_representations": 4247176,
+        "singleton_pct": 91.7082,
+        "repeated_representations": 384007,
+        "repeated_pct": 8.2918,
+        "max_frequency": 29,
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p75": 1.0,
+          "p90": 1.0,
+          "p95": 2.0,
+          "p99": 3.0,
+          "p99.9": 5.0,
+          "max": 29
+        }
+      },
+      "R13": {
+        "records_evaluated": 5285603,
+        "records_changed": 5109687,
+        "records_changed_pct": 96.6718,
+        "distinct_representations": 4624769,
+        "distinct_reduction_count": 7995,
+        "distinct_reduction_pct": 0.1726,
+        "singleton_representations": 4237044,
+        "singleton_pct": 91.6163,
+        "repeated_representations": 387725,
+        "repeated_pct": 8.3837,
+        "max_frequency": 31,
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p75": 1.0,
+          "p90": 1.0,
+          "p95": 2.0,
+          "p99": 3.0,
+          "p99.9": 5.0,
+          "max": 31
+        }
+      }
+    }
+  },
+  "ground_truth_positive_link_agreement": {
+    "S1_to_S2": {
+      "total_links_evaluated": 3693619,
+      "representations": {
+        "R0": {
+          "agreement_count": 5,
+          "agreement_pct": 0.0001,
+          "disagreement_count": 3693614,
+          "disagreement_pct": 99.9999,
+          "absolute_diff_vs_R0_pp": -0.0,
+          "relative_diff_vs_R0_pct": 0.0
+        },
+        "R1": {
+          "agreement_count": 5,
+          "agreement_pct": 0.0001,
+          "disagreement_count": 3693614,
+          "disagreement_pct": 99.9999,
+          "absolute_diff_vs_R0_pp": -0.0,
+          "relative_diff_vs_R0_pct": 0.0
+        },
+        "R2": {
+          "agreement_count": 382899,
+          "agreement_pct": 10.3665,
+          "disagreement_count": 3310720,
+          "disagreement_pct": 89.6335,
+          "absolute_diff_vs_R0_pp": 10.3664,
+          "relative_diff_vs_R0_pct": 7657880.0
+        },
+        "R3": {
+          "agreement_count": 5,
+          "agreement_pct": 0.0001,
+          "disagreement_count": 3693614,
+          "disagreement_pct": 99.9999,
+          "absolute_diff_vs_R0_pp": -0.0,
+          "relative_diff_vs_R0_pct": 0.0
+        },
+        "R4": {
+          "agreement_count": 5,
+          "agreement_pct": 0.0001,
+          "disagreement_count": 3693614,
+          "disagreement_pct": 99.9999,
+          "absolute_diff_vs_R0_pp": -0.0,
+          "relative_diff_vs_R0_pct": 0.0
+        },
+        "R5": {
+          "agreement_count": 382899,
+          "agreement_pct": 10.3665,
+          "disagreement_count": 3310720,
+          "disagreement_pct": 89.6335,
+          "absolute_diff_vs_R0_pp": 10.3664,
+          "relative_diff_vs_R0_pct": 7657880.0
+        },
+        "R6": {
+          "agreement_count": 382899,
+          "agreement_pct": 10.3665,
+          "disagreement_count": 3310720,
+          "disagreement_pct": 89.6335,
+          "absolute_diff_vs_R0_pp": 10.3664,
+          "relative_diff_vs_R0_pct": 7657880.0
+        },
+        "R7": {
+          "agreement_count": 382899,
+          "agreement_pct": 10.3665,
+          "disagreement_count": 3310720,
+          "disagreement_pct": 89.6335,
+          "absolute_diff_vs_R0_pp": 10.3664,
+          "relative_diff_vs_R0_pct": 7657880.0
+        },
+        "R8": {
+          "agreement_count": 395877,
+          "agreement_pct": 10.7179,
+          "disagreement_count": 3297742,
+          "disagreement_pct": 89.2821,
+          "absolute_diff_vs_R0_pp": 10.7178,
+          "relative_diff_vs_R0_pct": 7917440.0
+        },
+        "R9": {
+          "agreement_count": 462682,
+          "agreement_pct": 12.5265,
+          "disagreement_count": 3230937,
+          "disagreement_pct": 87.4735,
+          "absolute_diff_vs_R0_pp": 12.5264,
+          "relative_diff_vs_R0_pct": 9253540.0
+        },
+        "R10": {
+          "agreement_count": 464639,
+          "agreement_pct": 12.5795,
+          "disagreement_count": 3228980,
+          "disagreement_pct": 87.4205,
+          "absolute_diff_vs_R0_pp": 12.5794,
+          "relative_diff_vs_R0_pct": 9292680.0
+        },
+        "R11": {
+          "agreement_count": 5,
+          "agreement_pct": 0.0001,
+          "disagreement_count": 3693614,
+          "disagreement_pct": 99.9999,
+          "absolute_diff_vs_R0_pp": -0.0,
+          "relative_diff_vs_R0_pct": 0.0
+        },
+        "R12": {
+          "agreement_count": 395903,
+          "agreement_pct": 10.7186,
+          "disagreement_count": 3297716,
+          "disagreement_pct": 89.2814,
+          "absolute_diff_vs_R0_pp": 10.7185,
+          "relative_diff_vs_R0_pct": 7917960.0
+        },
+        "R13": {
+          "agreement_count": 423145,
+          "agreement_pct": 11.4561,
+          "disagreement_count": 3270474,
+          "disagreement_pct": 88.5439,
+          "absolute_diff_vs_R0_pp": 11.456,
+          "relative_diff_vs_R0_pct": 8462800.0
+        }
+      }
+    },
+    "S1_to_S3": {
+      "total_links_evaluated": 3944746,
+      "representations": {
+        "R0": {
+          "agreement_count": 170069,
+          "agreement_pct": 4.3113,
+          "disagreement_count": 3774677,
+          "disagreement_pct": 95.6887,
+          "absolute_diff_vs_R0_pp": 0.0,
+          "relative_diff_vs_R0_pct": 0.0
+        },
+        "R1": {
+          "agreement_count": 170069,
+          "agreement_pct": 4.3113,
+          "disagreement_count": 3774677,
+          "disagreement_pct": 95.6887,
+          "absolute_diff_vs_R0_pp": 0.0,
+          "relative_diff_vs_R0_pct": 0.0
+        },
+        "R2": {
+          "agreement_count": 170383,
+          "agreement_pct": 4.3192,
+          "disagreement_count": 3774363,
+          "disagreement_pct": 95.6808,
+          "absolute_diff_vs_R0_pp": 0.0079,
+          "relative_diff_vs_R0_pct": 0.1846
+        },
+        "R3": {
+          "agreement_count": 170069,
+          "agreement_pct": 4.3113,
+          "disagreement_count": 3774677,
+          "disagreement_pct": 95.6887,
+          "absolute_diff_vs_R0_pp": 0.0,
+          "relative_diff_vs_R0_pct": 0.0
+        },
+        "R4": {
+          "agreement_count": 170069,
+          "agreement_pct": 4.3113,
+          "disagreement_count": 3774677,
+          "disagreement_pct": 95.6887,
+          "absolute_diff_vs_R0_pp": 0.0,
+          "relative_diff_vs_R0_pct": 0.0
+        },
+        "R5": {
+          "agreement_count": 170383,
+          "agreement_pct": 4.3192,
+          "disagreement_count": 3774363,
+          "disagreement_pct": 95.6808,
+          "absolute_diff_vs_R0_pp": 0.0079,
+          "relative_diff_vs_R0_pct": 0.1846
+        },
+        "R6": {
+          "agreement_count": 170383,
+          "agreement_pct": 4.3192,
+          "disagreement_count": 3774363,
+          "disagreement_pct": 95.6808,
+          "absolute_diff_vs_R0_pp": 0.0079,
+          "relative_diff_vs_R0_pct": 0.1846
+        },
+        "R7": {
+          "agreement_count": 170383,
+          "agreement_pct": 4.3192,
+          "disagreement_count": 3774363,
+          "disagreement_pct": 95.6808,
+          "absolute_diff_vs_R0_pp": 0.0079,
+          "relative_diff_vs_R0_pct": 0.1846
+        },
+        "R8": {
+          "agreement_count": 170383,
+          "agreement_pct": 4.3192,
+          "disagreement_count": 3774363,
+          "disagreement_pct": 95.6808,
+          "absolute_diff_vs_R0_pp": 0.0079,
+          "relative_diff_vs_R0_pct": 0.1846
+        },
+        "R9": {
+          "agreement_count": 170443,
+          "agreement_pct": 4.3208,
+          "disagreement_count": 3774303,
+          "disagreement_pct": 95.6792,
+          "absolute_diff_vs_R0_pp": 0.0095,
+          "relative_diff_vs_R0_pct": 0.2199
+        },
+        "R10": {
+          "agreement_count": 170449,
+          "agreement_pct": 4.3209,
+          "disagreement_count": 3774297,
+          "disagreement_pct": 95.6791,
+          "absolute_diff_vs_R0_pp": 0.0096,
+          "relative_diff_vs_R0_pct": 0.2234
+        },
+        "R11": {
+          "agreement_count": 170069,
+          "agreement_pct": 4.3113,
+          "disagreement_count": 3774677,
+          "disagreement_pct": 95.6887,
+          "absolute_diff_vs_R0_pp": 0.0,
+          "relative_diff_vs_R0_pct": 0.0
+        },
+        "R12": {
+          "agreement_count": 170383,
+          "agreement_pct": 4.3192,
+          "disagreement_count": 3774363,
+          "disagreement_pct": 95.6808,
+          "absolute_diff_vs_R0_pp": 0.0079,
+          "relative_diff_vs_R0_pct": 0.1846
+        },
+        "R13": {
+          "agreement_count": 170402,
+          "agreement_pct": 4.3197,
+          "disagreement_count": 3774344,
+          "disagreement_pct": 95.6803,
+          "absolute_diff_vs_R0_pp": 0.0084,
+          "relative_diff_vs_R0_pct": 0.1958
+        }
+      }
+    }
+  },
+  "transformation_recovery": {
+    "S1_to_S2": {
+      "still_unequal": {
+        "link_count": 3063796,
+        "percentage": 82.9483
+      },
+      "R2_casefold": {
+        "link_count": 382894,
+        "percentage": 10.3664
+      },
+      "missing_address": {
+        "link_count": 165184,
+        "percentage": 4.4721
+      },
+      "R9_punctuation_insensitive": {
+        "link_count": 40539,
+        "percentage": 1.0975
+      },
+      "R13_separator_normalized": {
+        "link_count": 27247,
+        "percentage": 0.7377
+      },
+      "R8_whitespace_collapse": {
+        "link_count": 12978,
+        "percentage": 0.3514
+      },
+      "R10_compact": {
+        "link_count": 950,
+        "percentage": 0.0257
+      },
+      "R12_separator_canonical": {
+        "link_count": 26,
+        "percentage": 0.0007
+      },
+      "R0_raw_equal": {
+        "link_count": 5,
+        "percentage": 0.0001
+      }
+    },
+    "S1_to_S3": {
+      "still_unequal": {
+        "link_count": 3602463,
+        "percentage": 91.3231
+      },
+      "missing_address": {
+        "link_count": 171834,
+        "percentage": 4.356
+      },
+      "R0_raw_equal": {
+        "link_count": 170069,
+        "percentage": 4.3113
+      },
+      "R2_casefold": {
+        "link_count": 314,
+        "percentage": 0.008
+      },
+      "R9_punctuation_insensitive": {
+        "link_count": 41,
+        "percentage": 0.001
+      },
+      "R13_separator_normalized": {
+        "link_count": 19,
+        "percentage": 0.0005
+      },
+      "R10_compact": {
+        "link_count": 6,
+        "percentage": 0.0002
+      }
+    }
+  },
+  "missing_address_gt": {
+    "S1_to_S2": {
+      "total_links": 3693619,
+      "both_present": {
+        "count": 3528435,
+        "pct": 95.5279
+      },
+      "s1_present_target_missing": {
+        "count": 165184,
+        "pct": 4.4721
+      },
+      "s1_missing_target_present": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "both_missing": {
+        "count": 0,
+        "pct": 0.0
+      }
+    },
+    "S1_to_S3": {
+      "total_links": 3944746,
+      "both_present": {
+        "count": 3772912,
+        "pct": 95.644
+      },
+      "s1_present_target_missing": {
+        "count": 171834,
+        "pct": 4.356
+      },
+      "s1_missing_target_present": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "both_missing": {
+        "count": 0,
+        "pct": 0.0
+      }
+    }
+  },
+  "country_agreement": {
+    "S1_to_S2": {
+      "US": {
+        "total_links": 2213074,
+        "R0_agree": 5,
+        "R0_pct": 0.0002,
+        "R5_agree": 241928,
+        "R5_pct": 10.9318,
+        "R8_agree": 253444,
+        "R8_pct": 11.4521,
+        "R9_agree": 294212,
+        "R9_pct": 13.2943,
+        "R10_agree": 294854,
+        "R10_pct": 13.3233,
+        "R13_agree": 271024,
+        "R13_pct": 12.2465
+      },
+      "India": {
+        "total_links": 1480545,
+        "R0_agree": 0,
+        "R0_pct": 0.0,
+        "R5_agree": 140971,
+        "R5_pct": 9.5216,
+        "R8_agree": 142433,
+        "R8_pct": 9.6203,
+        "R9_agree": 168470,
+        "R9_pct": 11.3789,
+        "R10_agree": 169785,
+        "R10_pct": 11.4677,
+        "R13_agree": 152121,
+        "R13_pct": 10.2747
+      }
+    },
+    "S1_to_S3": {
+      "US": {
+        "total_links": 2365448,
+        "R0_agree": 104692,
+        "R0_pct": 4.4259,
+        "R5_agree": 104692,
+        "R5_pct": 4.4259,
+        "R8_agree": 104692,
+        "R8_pct": 4.4259,
+        "R9_agree": 104692,
+        "R9_pct": 4.4259,
+        "R10_agree": 104692,
+        "R10_pct": 4.4259,
+        "R13_agree": 104692,
+        "R13_pct": 4.4259
+      },
+      "India": {
+        "total_links": 1579298,
+        "R0_agree": 65377,
+        "R0_pct": 4.1396,
+        "R5_agree": 65691,
+        "R5_pct": 4.1595,
+        "R8_agree": 65691,
+        "R8_pct": 4.1595,
+        "R9_agree": 65751,
+        "R9_pct": 4.1633,
+        "R10_agree": 65757,
+        "R10_pct": 4.1637,
+        "R13_agree": 65710,
+        "R13_pct": 4.1607
+      }
+    }
+  },
+  "script_agreement": {
+    "S1_to_S2": {
+      "Latin": {
+        "total_links": 3693619,
+        "R0_agree": 5,
+        "R0_pct": 0.0001,
+        "R5_agree": 382899,
+        "R5_pct": 10.3665,
+        "R8_agree": 395877,
+        "R8_pct": 10.7179,
+        "R9_agree": 462682,
+        "R9_pct": 12.5265,
+        "R10_agree": 464639,
+        "R10_pct": 12.5795,
+        "R13_agree": 423145,
+        "R13_pct": 11.4561
+      }
+    },
+    "S1_to_S3": {
+      "Latin": {
+        "total_links": 3944746,
+        "R0_agree": 170069,
+        "R0_pct": 4.3113,
+        "R5_agree": 170383,
+        "R5_pct": 4.3192,
+        "R8_agree": 170383,
+        "R8_pct": 4.3192,
+        "R9_agree": 170443,
+        "R9_pct": 4.3208,
+        "R10_agree": 170449,
+        "R10_pct": 4.3209,
+        "R13_agree": 170402,
+        "R13_pct": 4.3197
+      }
+    }
+  },
+  "length_analysis": {
+    "S1_to_S2": {
+      "11-20": {
+        "total_links": 20411,
+        "R0_agree": 4,
+        "R0_pct": 0.0196,
+        "R5_agree": 5420,
+        "R5_pct": 26.5543,
+        "R8_agree": 5695,
+        "R8_pct": 27.9016,
+        "R9_agree": 6551,
+        "R9_pct": 32.0954,
+        "R10_agree": 6552,
+        "R10_pct": 32.1003,
+        "R13_agree": 6081,
+        "R13_pct": 29.7928
+      },
+      "21-30": {
+        "total_links": 540026,
+        "R0_agree": 1,
+        "R0_pct": 0.0002,
+        "R5_agree": 76175,
+        "R5_pct": 14.1058,
+        "R8_agree": 79714,
+        "R8_pct": 14.7611,
+        "R9_agree": 93084,
+        "R9_pct": 17.2369,
+        "R10_agree": 93209,
+        "R10_pct": 17.2601,
+        "R13_agree": 85253,
+        "R13_pct": 15.7868
+      },
+      "31-50": {
+        "total_links": 1710538,
+        "R0_agree": 0,
+        "R0_pct": 0.0,
+        "R5_agree": 177905,
+        "R5_pct": 10.4005,
+        "R8_agree": 185829,
+        "R8_pct": 10.8638,
+        "R9_agree": 215705,
+        "R9_pct": 12.6104,
+        "R10_agree": 216356,
+        "R10_pct": 12.6484,
+        "R13_agree": 198639,
+        "R13_pct": 11.6127
+      },
+      "51-75": {
+        "total_links": 679438,
+        "R0_agree": 0,
+        "R0_pct": 0.0,
+        "R5_agree": 69297,
+        "R5_pct": 10.1992,
+        "R8_agree": 70078,
+        "R8_pct": 10.3141,
+        "R9_agree": 83241,
+        "R9_pct": 12.2514,
+        "R10_agree": 83841,
+        "R10_pct": 12.3398,
+        "R13_agree": 74926,
+        "R13_pct": 11.0276
+      },
+      "76-100": {
+        "total_links": 534720,
+        "R0_agree": 0,
+        "R0_pct": 0.0,
+        "R5_agree": 41858,
+        "R5_pct": 7.828,
+        "R8_agree": 42229,
+        "R8_pct": 7.8974,
+        "R9_agree": 49599,
+        "R9_pct": 9.2757,
+        "R10_agree": 50068,
+        "R10_pct": 9.3634,
+        "R13_agree": 45117,
+        "R13_pct": 8.4375
+      },
+      "101-150": {
+        "total_links": 205090,
+        "R0_agree": 0,
+        "R0_pct": 0.0,
+        "R5_agree": 12083,
+        "R5_pct": 5.8916,
+        "R8_agree": 12169,
+        "R8_pct": 5.9335,
+        "R9_agree": 14315,
+        "R9_pct": 6.9799,
+        "R10_agree": 14425,
+        "R10_pct": 7.0335,
+        "R13_agree": 12954,
+        "R13_pct": 6.3163
+      },
+      "151+": {
+        "total_links": 3396,
+        "R0_agree": 0,
+        "R0_pct": 0.0,
+        "R5_agree": 161,
+        "R5_pct": 4.7409,
+        "R8_agree": 163,
+        "R8_pct": 4.7998,
+        "R9_agree": 187,
+        "R9_pct": 5.5065,
+        "R10_agree": 188,
+        "R10_pct": 5.5359,
+        "R13_agree": 175,
+        "R13_pct": 5.1531
+      }
+    },
+    "S1_to_S3": {
+      "11-20": {
+        "total_links": 21755,
+        "R0_agree": 994,
+        "R0_pct": 4.5691,
+        "R5_agree": 994,
+        "R5_pct": 4.5691,
+        "R8_agree": 994,
+        "R8_pct": 4.5691,
+        "R9_agree": 994,
+        "R9_pct": 4.5691,
+        "R10_agree": 994,
+        "R10_pct": 4.5691,
+        "R13_agree": 994,
+        "R13_pct": 4.5691
+      },
+      "21-30": {
+        "total_links": 576659,
+        "R0_agree": 25691,
+        "R0_pct": 4.4551,
+        "R5_agree": 25691,
+        "R5_pct": 4.4551,
+        "R8_agree": 25691,
+        "R8_pct": 4.4551,
+        "R9_agree": 25691,
+        "R9_pct": 4.4551,
+        "R10_agree": 25691,
+        "R10_pct": 4.4551,
+        "R13_agree": 25691,
+        "R13_pct": 4.4551
+      },
+      "31-50": {
+        "total_links": 1828722,
+        "R0_agree": 80822,
+        "R0_pct": 4.4196,
+        "R5_agree": 80847,
+        "R5_pct": 4.421,
+        "R8_agree": 80847,
+        "R8_pct": 4.421,
+        "R9_agree": 80848,
+        "R9_pct": 4.421,
+        "R10_agree": 80848,
+        "R10_pct": 4.421,
+        "R13_agree": 80847,
+        "R13_pct": 4.421
+      },
+      "51-75": {
+        "total_links": 724759,
+        "R0_agree": 30605,
+        "R0_pct": 4.2228,
+        "R5_agree": 30777,
+        "R5_pct": 4.2465,
+        "R8_agree": 30777,
+        "R8_pct": 4.2465,
+        "R9_agree": 30813,
+        "R9_pct": 4.2515,
+        "R10_agree": 30817,
+        "R10_pct": 4.252,
+        "R13_agree": 30788,
+        "R13_pct": 4.248
+      },
+      "76-100": {
+        "total_links": 569750,
+        "R0_agree": 23018,
+        "R0_pct": 4.04,
+        "R5_agree": 23106,
+        "R5_pct": 4.0555,
+        "R8_agree": 23106,
+        "R8_pct": 4.0555,
+        "R9_agree": 23124,
+        "R9_pct": 4.0586,
+        "R10_agree": 23125,
+        "R10_pct": 4.0588,
+        "R13_agree": 23113,
+        "R13_pct": 4.0567
+      },
+      "101-150": {
+        "total_links": 219515,
+        "R0_agree": 8807,
+        "R0_pct": 4.012,
+        "R5_agree": 8836,
+        "R5_pct": 4.0252,
+        "R8_agree": 8836,
+        "R8_pct": 4.0252,
+        "R9_agree": 8841,
+        "R9_pct": 4.0275,
+        "R10_agree": 8842,
+        "R10_pct": 4.028,
+        "R13_agree": 8837,
+        "R13_pct": 4.0257
+      },
+      "151+": {
+        "total_links": 3586,
+        "R0_agree": 132,
+        "R0_pct": 3.681,
+        "R5_agree": 132,
+        "R5_pct": 3.681,
+        "R8_agree": 132,
+        "R8_pct": 3.681,
+        "R9_agree": 132,
+        "R9_pct": 3.681,
+        "R10_agree": 132,
+        "R10_pct": 3.681,
+        "R13_agree": 132,
+        "R13_pct": 3.681
+      }
+    }
+  },
+  "high_frequency_addresses": {
+    "s1": [
+      {
+        "address": "108 Norle Street, College Twp, PA",
+        "frequency": 14,
+        "country_count": 1,
+        "countries": "US"
+      },
+      {
+        "address": "55, Lavkush Vihar, Singhpur, Kachhar Bithoor Road, Kalyanpur, Kanpur Nagar, Uttar Pradesh",
+        "frequency": 13,
+        "country_count": 1,
+        "countries": "India"
+      },
+      {
+        "address": "104 Roadrunner Circle, Elephant Butte, NM",
+        "frequency": 13,
+        "country_count": 1,
+        "countries": "US"
+      },
+      {
+        "address": "43 Franklin Street, Delaware, OH",
+        "frequency": 13,
+        "country_count": 1,
+        "countries": "US"
+      },
+      {
+        "address": "218 Phillips Street, Storm Lake, IA",
+        "frequency": 13,
+        "country_count": 1,
+        "countries": "US"
+      },
+      {
+        "address": "1921 Willow Park Drive, Fort Worth, TX",
+        "frequency": 13,
+        "country_count": 1,
+        "countries": "US"
+      },
+      {
+        "address": "43233 Clearnight Terrace, Loudoun County, VA",
+        "frequency": 12,
+        "country_count": 1,
+        "countries": "US"
+      },
+      {
+        "address": "No. 109, Ferns Meadows, Avalahalli Main Road, Bileshivale, Bangalore North, Bangalore, Karnataka",
+        "frequency": 12,
+        "country_count": 1,
+        "countries": "India"
+      },
+      {
+        "address": "415 Northfield Boulevard, Unit A11, Murfreesboro, TN",
+        "frequency": 12,
+        "country_count": 1,
+        "countries": "US"
+      },
+      {
+        "address": "333 Court Avenue, Selmer, TN",
+        "frequency": 12,
+        "country_count": 1,
+        "countries": "US"
+      }
+    ],
+    "s2": [
+      {
+        "address": "1948 WEAVER FOREST WAY, MORRISVILLE, NC",
+        "frequency": 18,
+        "country_count": 1,
+        "countries": "US"
+      },
+      {
+        "address": "842 38, CALEDONAI TOWNSHIP, WI",
+        "frequency": 18,
+        "country_count": 1,
+        "countries": "US"
+      },
+      {
+        "address": "66 FRANK EDGE, ALTO, TX",
+        "frequency": 17,
+        "country_count": 1,
+        "countries": "US"
+      },
+      {
+        "address": "##1105 M, NULL, BIRMINGHAM, AL",
+        "frequency": 16,
+        "country_count": 1,
+        "countries": "US"
+      },
+      {
+        "address": "55 500, SALT LAKE CITY, UT",
+        "frequency": 16,
+        "country_count": 1,
+        "countries": "US"
+      },
+      {
+        "address": "302 REGENCY CT, AMES, IA",
+        "frequency": 16,
+        "country_count": 1,
+        "countries": "US"
+      },
+      {
+        "address": "G-58/1, BENSON CROSS ROAD, BANGALORE., Karnataka",
+        "frequency": 16,
+        "country_count": 1,
+        "countries": "India"
+      },
+      {
+        "address": "06252 TALIAFERRO WAY, ALEANDRIA, VA",
+        "frequency": 15,
+        "country_count": 1,
+        "countries": "US"
+      },
+      {
+        "address": "3710 GOLDFIELD RD, APACHE JUNCTION, AZ",
+        "frequency": 15,
+        "country_count": 1,
+        "countries": "US"
+      },
+      {
+        "address": "5335 FM 2412, GATESVILLE, TX",
+        "frequency": 15,
+        "country_count": 1,
+        "countries": "US"
+      }
+    ],
+    "s3": [
+      {
+        "address": "Ground Floor, Bangalore, KA",
+        "frequency": 29,
+        "country_count": 1,
+        "countries": "India"
+      },
+      {
+        "address": "18, Kolkata, Howrah, WB",
+        "frequency": 26,
+        "country_count": 1,
+        "countries": "India"
+      },
+      {
+        "address": "Floor, Mumbai, MH",
+        "frequency": 26,
+        "country_count": 1,
+        "countries": "India"
+      },
+      {
+        "address": "303, Mumbai, MH",
+        "frequency": 25,
+        "country_count": 1,
+        "countries": "India"
+      },
+      {
+        "address": "12, Ahmedabad, GJ",
+        "frequency": 23,
+        "country_count": 1,
+        "countries": "India"
+      },
+      {
+        "address": "101, Mumbai, Mumbai City, MH",
+        "frequency": 23,
+        "country_count": 1,
+        "countries": "India"
+      },
+      {
+        "address": "4, Mumbai, MH",
+        "frequency": 23,
+        "country_count": 1,
+        "countries": "India"
+      },
+      {
+        "address": "Floor, Bangalore, KA",
+        "frequency": 22,
+        "country_count": 1,
+        "countries": "India"
+      },
+      {
+        "address": "7, Kolkata, Howrah, WB",
+        "frequency": 21,
+        "country_count": 1,
+        "countries": "India"
+      },
+      {
+        "address": "301, Mumbai, Mumbai City, MH",
+        "frequency": 21,
+        "country_count": 1,
+        "countries": "India"
+      }
+    ]
+  },
+  "cross_source_representation_overlap": {
+    "R0": {
+      "s1_distinct": 2130606,
+      "s2_distinct": 4337261,
+      "s3_distinct": 4632764,
+      "s1_intersect_s2": 4,
+      "s1_intersect_s3": 170701,
+      "s2_intersect_s3": 0,
+      "s1_s2_s3_intersect": 0
+    },
+    "R2": {
+      "s1_distinct": 2130606,
+      "s2_distinct": 4300742,
+      "s3_distinct": 4632184,
+      "s1_intersect_s2": 294681,
+      "s1_intersect_s3": 170896,
+      "s2_intersect_s3": 44744,
+      "s1_s2_s3_intersect": 31279
+    },
+    "R8": {
+      "s1_distinct": 2130606,
+      "s2_distinct": 4300098,
+      "s3_distinct": 4631187,
+      "s1_intersect_s2": 304792,
+      "s1_intersect_s3": 170896,
+      "s2_intersect_s3": 46092,
+      "s1_s2_s3_intersect": 32363
+    },
+    "R9": {
+      "s1_distinct": 2130101,
+      "s2_distinct": 4286675,
+      "s3_distinct": 4616962,
+      "s1_intersect_s2": 355259,
+      "s1_intersect_s3": 170951,
+      "s2_intersect_s3": 54977,
+      "s1_s2_s3_intersect": 37628
+    },
+    "R10": {
+      "s1_distinct": 2128444,
+      "s2_distinct": 4284097,
+      "s3_distinct": 4612778,
+      "s1_intersect_s2": 356868,
+      "s1_intersect_s3": 170995,
+      "s2_intersect_s3": 55543,
+      "s1_s2_s3_intersect": 37843
+    },
+    "R13": {
+      "s1_distinct": 2130199,
+      "s2_distinct": 4295010,
+      "s3_distinct": 4624769,
+      "s1_intersect_s2": 325499,
+      "s1_intersect_s3": 170917,
+      "s2_intersect_s3": 49609,
+      "s1_s2_s3_intersect": 34530
+    }
+  },
+  "disagreement_taxonomy": {
+    "A_case_difference": [
+      {
+        "s1_address": "Jodhars Chouraha, Gauravpath Ajmerrd Suwana, Bhilwara, Rajasthan",
+        "matched_address": "JODHARS CHOURAHA, GAURAVPATH AJMERRD SUWANA, BHILWARA, Rajasthan",
+        "country": "India",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_address": "Jodhars Chouraha, Gauravpath Ajmerrd Suwana, Bhilwara, Rajasthan",
+        "matched_address": "JODHARS CHOURAHA, GAURAVPATH AJMERRD SUWANA, BHILWARA, Rajasthan",
+        "country": "India",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_address": "19310 18th Avenue, Arlington, WA",
+        "matched_address": "19310 18TH AVENUE, ARLINGTON, WA",
+        "country": "US",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_address": "Plot No.-8 (Khasra No.38) Gokul Restaurant, Chatikra Byepass Road, Mathura, Uttar Pradesh",
+        "matched_address": "PLOT NO.-8 (KHASRA NO.38) GOKUL RESTAURANT, CHATIKRA BYEPASS ROAD, MATHURA, Uttar Pradesh",
+        "country": "India",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_address": "9386 5, Ripley, NY",
+        "matched_address": "9386 5, RIPLEY, NY",
+        "country": "US",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_address": "9386 5, Ripley, NY",
+        "matched_address": "9386 5, RIPLEY, NY",
+        "country": "US",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_address": "100 67th Street, Kansas City, MO",
+        "matched_address": "100 67TH STREET, KANSAS CITY, MO",
+        "country": "US",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_address": "100 67th Street, Kansas City, MO",
+        "matched_address": "100 67TH STREET, KANSAS CITY, MO",
+        "country": "US",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_address": "Flat J-1140, Rajhans, Synfonia, Vesu, Abhva, Surat, Gujarat",
+        "matched_address": "FLAT J-1140, RAJHANS, SYNFONIA, VESU, ABHVA, SURAT, Gujarat",
+        "country": "India",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_address": "115-24 128 Street, South Ozone Park, NY",
+        "matched_address": "115-24 128 STREET, SOUTH OZONE PARK, NY",
+        "country": "US",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      }
+    ],
+    "B_leading_trailing_whitespace": [],
+    "C_internal_whitespace": [
+      {
+        "s1_address": "704 Lincoln Avenue, Pacific Junction, IA",
+        "matched_address": "704  LINCOLN AVENUE, PACIFIC JUNCTION, IA",
+        "country": "US",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_address": "2620 Ticonderoga Road, Marion, IN",
+        "matched_address": "2620  TICONDEROGA ROAD, MARION, IN",
+        "country": "US",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_address": "65 Cypress Avenue, Bolton, NC",
+        "matched_address": "65  CYPRESS AVENUE, BOLTON, NC",
+        "country": "US",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_address": "6624 109th Place, Newcastle, WA",
+        "matched_address": "6624  109TH PLACE, NEWCASTLE, WA",
+        "country": "US",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_address": "104 Dunmoreland Street, Springfield, MA",
+        "matched_address": "104  DUNMORELAND STREET, SPRINGFIELD, MA",
+        "country": "US",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_address": "310 117th Street, Tacoma, WA",
+        "matched_address": "310  117TH STREET, TACOMA, WA",
+        "country": "US",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_address": "381 Little Egypt Road, Gilbert, WV",
+        "matched_address": "381  LITTLE EGYPT ROAD, GILBERT, WV",
+        "country": "US",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      }
+    ],
+    "D_punctuation_difference": [
+      {
+        "s1_address": "#22, 1 St Floor, Jeganatha Nagar 2Nd Main Road, Arumbakkam, Chennai, Tamil Nadu",
+        "matched_address": "22, 1 ST FLOOR, JEGANATHA NAGAR 2ND MAIN ROAD, ARUMBAKKAM, CHENNAI, Tamil Nadu",
+        "country": "India",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_address": "7619 Indiana Avenue, Chicago, IL",
+        "matched_address": "#7619 INDIANA AVENUE, CHICAGO, IL",
+        "country": "US",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_address": "75 Hirabhai Marketdiwan Ballubhai Road, Ahmedabad, Gujarat",
+        "matched_address": "#75 HIRABHAI MARKETDIWAN BALLUBHAI ROAD, AHMEDABAD, Gujarat",
+        "country": "India",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_address": "1206 Forrest Pointe Drive, East Greenbush, NY",
+        "matched_address": "#1206 FORREST POINTE DRIVE, EAST GREENBUSH, NY",
+        "country": "US",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_address": "1206 Forrest Pointe Drive, East Greenbush, NY",
+        "matched_address": "#1206 FORREST POINTE DRIVE, EAST GREENBUSH, NY",
+        "country": "US",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_address": "210 W Liberty St, Louisville, KY",
+        "matched_address": "##210 W LIBERTY ST, LOUISVILLE, KY",
+        "country": "US",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_address": "2101 Otter Creek Road, Topton, NC",
+        "matched_address": "##2101 OTTER CREEK ROAD, TOPTON, NC",
+        "country": "US",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_address": "2101 Otter Creek Road, Topton, NC",
+        "matched_address": "##2101 OTTER CREEK ROAD, TOPTON, NC",
+        "country": "US",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_address": "2101 Otter Creek Road, Topton, NC",
+        "matched_address": "##2101 OTTER CREEK ROAD, TOPTON, NC",
+        "country": "US",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_address": "1978 Smith Street, Dighton, MA",
+        "matched_address": "##1978 SMITH STREET, DIGHTON, MA",
+        "country": "US",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      }
+    ],
+    "E_separator_variation": [
+      {
+        "s1_address": "5660 13600, Garland, UT",
+        "matched_address": "5660. 13600, GARLAND, UT",
+        "country": "US",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_address": "5660 13600, Garland, UT",
+        "matched_address": "5660. 13600, GARLAND, UT",
+        "country": "US",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_address": "1789 Hemphill Road, Waynesville, NC",
+        "matched_address": "1789- HEMPHILL ROAD, WAYNESVILLE, NC",
+        "country": "US",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_address": "2492 Donegal Court, West Linn, OR",
+        "matched_address": "2492- DONEGAL COURT, WEST LINN, OR",
+        "country": "US",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_address": "12698 Hamner Acres Road, Northport, AL",
+        "matched_address": "12698- Hamner Acres Road, NORTHPORT, AL",
+        "country": "US",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_address": "3401 150, Milan, IN",
+        "matched_address": "3401- 150, MILAN, IN",
+        "country": "US",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_address": "3401 150, Milan, IN",
+        "matched_address": "3401- 150, MILAN, IN",
+        "country": "US",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_address": "H.N. 1501, Rasta Barah, Gangour, Johari Bazar, Jaipur, Rajasthan",
+        "matched_address": "H.N. 1501 , RASTA BARAH, GANGOUR, JOHARI BAZAR, JAIPUR, Rajasthan",
+        "country": "India",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_address": "118 Franklin Street, City Of Lake Mills, WI",
+        "matched_address": "118- FRANKLIN STREET, CITY OF LAKE MILLS, WI",
+        "country": "US",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_address": "188-56 120 Road, Saint Albans, NY",
+        "matched_address": "188-56- 120 ROAD, SAINT ALBANS, NY",
+        "country": "US",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      }
+    ],
+    "F_numeric_formatting": [],
+    "G_script_difference": [
+      {
+        "s1_address": "53/2778-792 Nas Arcade, Vellayittambalam Jn, Near Bsnl Office, Kollam, Kerala",
+        "matched_address": "H.NO 3/2778-792 NAS ARCADE, VELLAYITTAMBALAM JN, NEAR BSNL OFFICE, KOLLAM, \u0d15\u0d47\u0d30\u0d33\u0d02",
+        "country": "India",
+        "s1_script": "Latin",
+        "matched_script": "Mixed"
+      },
+      {
+        "s1_address": "Maharashtra, Mumbai, 3 / 4, Yashodhan, 19Th Road, Khar (West), Mumbai City",
+        "matched_address": "3 / 4, GREATER MUMBAI, MUMBAI, \u092e\u0939\u093e\u0930\u093e\u0937\u094d\u091f\u094d\u0930",
+        "country": "India",
+        "s1_script": "Latin",
+        "matched_script": "Mixed"
+      },
+      {
+        "s1_address": "F-9/B G.No.1173 Mayuri, Garden Taluka-Haveli, Haveli, Pune, Maharashtra",
+        "matched_address": "HN 348 F-9/B G.NO.1173 MAYURI, GARDEN TALUKA-HAVELI, HAVELI, \u092e\u0939\u093e\u0930\u093e\u0937\u094d\u091f\u094d\u0930",
+        "country": "India",
+        "s1_script": "Latin",
+        "matched_script": "Mixed"
+      },
+      {
+        "s1_address": "F-9/B G.No.1173 Mayuri, Garden Taluka-Haveli, Haveli, Pune, Maharashtra",
+        "matched_address": "HN 348 F-9/B G.NO.1173 MAYURI, GARDEN TALUKA-HAVELI, HAVELI, \u092e\u0939\u093e\u0930\u093e\u0937\u094d\u091f\u094d\u0930",
+        "country": "India",
+        "s1_script": "Latin",
+        "matched_script": "Mixed"
+      },
+      {
+        "s1_address": "M N C Estatesvadakkevila P O, Kollam, Kerala",
+        "matched_address": "\u0d15\u0d47\u0d30\u0d33\u0d02, M N C ESTATESVADAKKEVILA P O, KOLLAM",
+        "country": "India",
+        "s1_script": "Latin",
+        "matched_script": "Mixed"
+      },
+      {
+        "s1_address": "Gmcbl City Bus Depot Sector 52, 53 Near Rapid Metro Rail Depot Gurugram, Gurgaon, Haryana",
+        "matched_address": "GMCBL CITY BUS DEPOT SECTOR 52, 53 NEAR RAPID METRO RAIL DEPOT GURUGRAM, GURGAON, \u0939\u0930\u093f\u092f\u093e\u0923\u093e",
+        "country": "India",
+        "s1_script": "Latin",
+        "matched_script": "Mixed"
+      },
+      {
+        "s1_address": "511/A Lalita Tower, Akota Road B/H Railway St, Vadodara, Gujarat",
+        "matched_address": "511/A LALITA TOWER, AKOTA ROAD B/H RAILWAY ST, VADODARA, \u0a97\u0ac1\u0a9c\u0ab0\u0abe\u0aa4",
+        "country": "India",
+        "s1_script": "Latin",
+        "matched_script": "Mixed"
+      },
+      {
+        "s1_address": "341, Ist Floor, Behra Enclave, Pashchim Vihar, Delhi, Central Delhi, Delhi",
+        "matched_address": "341, IST FLOOR, BEHRA ENCLAVE, PASHCHIM VIHAR, DELHI, \u0926\u093f\u0932\u094d\u0932\u0940",
+        "country": "India",
+        "s1_script": "Latin",
+        "matched_script": "Mixed"
+      },
+      {
+        "s1_address": "4/228, Lucknow, Uttar Pradesh",
+        "matched_address": "\u0909\u0924\u094d\u0924\u0930 \u092a\u094d\u0930\u0926\u0947\u0936, BLOCK G-0359 4/228, LUCKNOW",
+        "country": "India",
+        "s1_script": "Latin",
+        "matched_script": "Mixed"
+      },
+      {
+        "s1_address": "E-185, First Floor Sector-63, Noida, Gautam Buddha Nagar, Uttar Pradesh",
+        "matched_address": "E-185, FIRST FLOOR SECTOR-63, NOIDA, \u0909\u0924\u094d\u0924\u0930 \u092a\u094d\u0930\u0926\u0947\u0936",
+        "country": "India",
+        "s1_script": "Latin",
+        "matched_script": "Mixed"
+      }
+    ],
+    "H_multiple_differences": [
+      {
+        "s1_address": "109 Parkdale Avenue, Hampton City, VA",
+        "matched_address": "109 PARKDALE AVENUE, HAMPTONCITY, VA",
+        "country": "US",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      }
+    ],
+    "I_still_different_after_representations": [
+      {
+        "s1_address": "Jodhars Chouraha, Gauravpath Ajmerrd Suwana, Bhilwara, Rajasthan",
+        "matched_address": "Rajasthan, JODHARS CHOURAHA, BHILWARA, GAURAVPATH AJMERRD SUWANA, BHILWARA",
+        "country": "India",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_address": "C/O Kanija Bano, Faizabad Khandasa, Milkipur, Faizabad, Uttar Pradesh",
+        "matched_address": "C/O KANIJA BANO, FAIZABAD KHANDASA, MILKIPUR, Uttar Pradesh",
+        "country": "India",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_address": "C/O Kanija Bano, Faizabad Khandasa, Milkipur, Faizabad, Uttar Pradesh",
+        "matched_address": "C/O KANIJA BANO, FAIZABAD KHANDASA, MILKIPUR, Uttar Pradesh",
+        "country": "India",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_address": "C/O Kanija Bano, Faizabad Khandasa, Milkipur, Faizabad, Uttar Pradesh",
+        "matched_address": "C/O KANIJA BANO, FAIZABAD KHANDASA, MILKIPUR, Uttar Pradesh",
+        "country": "India",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_address": "19310 18th Avenue, Arlington, WA",
+        "matched_address": "19310 18TH AVENUE, WA, ARLINGTON",
+        "country": "US",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_address": "19 Elk Court, Unit Apartment B, Hempstead, NY",
+        "matched_address": "ELK CT, HEMPSTEAD, NY",
+        "country": "US",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_address": "19 Elk Court, Unit Apartment B, Hempstead, NY",
+        "matched_address": "1 1/2 ELK CT, HEMPSTEAD, NY",
+        "country": "US",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_address": "790 Cutler Drive, Unit F204, City Of North Salt Lake, UT",
+        "matched_address": "790 CUTLER DR, NORTH SALT LAKE, UT",
+        "country": "US",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_address": "2146, Mullai Nagar, Anna Nagar West, Chennai, Tamil Nadu",
+        "matched_address": "CHENNAI, Tamil Nadu, 2147",
+        "country": "India",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_address": "2146, Mullai Nagar, Anna Nagar West, Chennai, Tamil Nadu",
+        "matched_address": "2147, CHENNAI, Tamil Nadu",
+        "country": "India",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      }
+    ]
+  },
+  "timings": {
+    "Step 0 (Initialization & Schema/Hash)": 2.19,
+    "Step 1 (Raw Address Baseline)": 7.8,
+    "Step 2 (Structural Audit)": 19.53,
+    "Step 3 (Numeric Structure)": 15.23,
+    "Step 4 (Representation Ladder / Effects)": 132.73,
+    "Step 5 (GT Agreement)": 118.53,
+    "Step 6 (Recovery Order)": 57.63,
+    "Step 7 (Missing-Address GT)": 3.22,
+    "Step 8 (Country Breakdown)": 9.42,
+    "Step 9 (Unicode / Script)": 33.11,
+    "Step 10 (Length / Structure)": 10.17,
+    "Step 11 (Cross-Source Overlap)": 68.74,
+    "Step 12 (Collision / High Frequency)": 17.29,
+    "Step 13 (Disagreement Taxonomy)": 47.87,
+    "Step 14 (Figures)": 1.69,
+    "Step 15 (Quality Gates)": 2.03,
+    "TOTAL": 547.2
+  },
+  "quality_gate_results": {
+    "PASS_01_raw_sha256_pre_verified": true,
+    "PASS_02_expected_row_counts_verified": true,
+    "PASS_03_required_schema_verified": true,
+    "PASS_04_address_missingness_reconciled": true,
+    "PASS_05_raw_distinct_accounting_reconciled": true,
+    "PASS_06_representation_definitions_validated": true,
+    "PASS_07_representation_changed_accounting_reconciled": true,
+    "PASS_08_representation_distinct_accounting_reconciled": true,
+    "PASS_09_representation_frequency_reconciled": true,
+    "PASS_10_collision_percentiles_reconciled": true,
+    "PASS_11_gt_s1_s2_cardinality_reconciled": true,
+    "PASS_12_gt_s1_s3_cardinality_reconciled": true,
+    "PASS_13_positive_link_agreement_reconciled": true,
+    "PASS_14_transformation_recovery_reconciled": true,
+    "PASS_15_missing_address_gt_reconciled": true,
+    "PASS_16_country_breakdown_reconciled": true,
+    "PASS_17_unicode_script_breakdown_reconciled": true,
+    "PASS_18_cross_source_overlap_reconciled": true,
+    "PASS_19_representative_examples_valid": true,
+    "PASS_20_raw_sha256_post_verified": true
+  },
+  "execution_time_seconds": 547.2
+}
