@@ -1,0 +1,495 @@
+{
+  "project": "Amazon ML Challenge 2026 \u2014 Business Entity Resolution",
+  "phase": "1.8 \u2014 Cross-Source Consistency Audit",
+  "timestamp_utc": "2026-09-26T14:50:32Z",
+  "scope_clarifications": {
+    "audit_philosophy": "Audit-only measurement of schema compatibility, population-level field availability, country distributions, GT-linked field availability, and structural metrics across S1, S2, and S3. No data modification, no blocking, no matching, no ML."
+  },
+  "raw_file_inventory": {
+    "train_source1.tsv": {
+      "size_bytes": 210069713,
+      "size_mb": 200.34,
+      "sha256_pre": "591AF0E1DFEB65CAB71EA6EE8CB69DF00F92D6BA6FA79E05746C938775D14973"
+    },
+    "train_source2.tsv": {
+      "size_bytes": 489301488,
+      "size_mb": 466.63,
+      "sha256_pre": "6336C1A055EEC79CF8A6D99FDC8D32A2E4D9DC2662E00963CB35D66B89ED09ED"
+    },
+    "train_source3.tsv": {
+      "size_bytes": 503705637,
+      "size_mb": 480.37,
+      "sha256_pre": "67DA22F5151898FF3006FEBD836C1A159E97AE95EFA7257A5AFF4FDA685E58E9"
+    },
+    "train_ground_truth.tsv": {
+      "size_bytes": 127015583,
+      "size_mb": 121.13,
+      "sha256_pre": "70BC1D8A16C667E0155C2105D0AB2EBE41D7E7A85D8A529E3CA81C6C3A5AF037"
+    }
+  },
+  "schema_inventory": {
+    "train_source1.tsv": [
+      "entity_id",
+      "business_name",
+      "business_address",
+      "country"
+    ],
+    "train_source2.tsv": [
+      "entity_id",
+      "business_name",
+      "business_address",
+      "country"
+    ],
+    "train_source3.tsv": [
+      "entity_id",
+      "business_name",
+      "business_address",
+      "country"
+    ],
+    "train_ground_truth.tsv": [
+      "source1_entity_id",
+      "matched_entity_ids"
+    ]
+  },
+  "row_counts": {
+    "train_source1.tsv": 2206821,
+    "train_source2.tsv": 5034616,
+    "train_source3.tsv": 5285603,
+    "train_ground_truth.tsv": 2206821
+  },
+  "schema_compatibility": {
+    "s1_columns": [
+      "entity_id",
+      "business_name",
+      "business_address",
+      "country"
+    ],
+    "s2_columns": [
+      "entity_id",
+      "business_name",
+      "business_address",
+      "country"
+    ],
+    "s3_columns": [
+      "entity_id",
+      "business_name",
+      "business_address",
+      "country"
+    ],
+    "common_columns": [
+      "business_address",
+      "business_name",
+      "country",
+      "entity_id"
+    ],
+    "disjoint_columns": [],
+    "column_order_identical": true,
+    "id_field": "entity_id",
+    "name_field": "business_name",
+    "address_field": "business_address",
+    "country_field": "country"
+  },
+  "population_field_availability": {
+    "s1": {
+      "total_records": 2206821,
+      "entity_id": {
+        "null_records": 0,
+        "empty_records": 0,
+        "whitespace_records": 0,
+        "total_missing": 0,
+        "usable_records": 2206821,
+        "usable_pct": 100.0
+      },
+      "business_name": {
+        "null_records": 0,
+        "empty_records": 0,
+        "whitespace_records": 0,
+        "total_missing": 0,
+        "usable_records": 2206821,
+        "usable_pct": 100.0
+      },
+      "business_address": {
+        "null_records": 0,
+        "empty_records": 0,
+        "whitespace_records": 0,
+        "total_missing": 0,
+        "usable_records": 2206821,
+        "usable_pct": 100.0
+      },
+      "country": {
+        "null_records": 0,
+        "empty_records": 0,
+        "whitespace_records": 0,
+        "total_missing": 0,
+        "usable_records": 2206821,
+        "usable_pct": 100.0
+      }
+    },
+    "s2": {
+      "total_records": 5034616,
+      "entity_id": {
+        "null_records": 0,
+        "empty_records": 0,
+        "whitespace_records": 0,
+        "total_missing": 0,
+        "usable_records": 5034616,
+        "usable_pct": 100.0
+      },
+      "business_name": {
+        "null_records": 0,
+        "empty_records": 0,
+        "whitespace_records": 0,
+        "total_missing": 0,
+        "usable_records": 5034616,
+        "usable_pct": 100.0
+      },
+      "business_address": {
+        "null_records": 168967,
+        "empty_records": 0,
+        "whitespace_records": 0,
+        "total_missing": 168967,
+        "usable_records": 4865649,
+        "usable_pct": 96.6439
+      },
+      "country": {
+        "null_records": 0,
+        "empty_records": 0,
+        "whitespace_records": 0,
+        "total_missing": 0,
+        "usable_records": 5034616,
+        "usable_pct": 100.0
+      }
+    },
+    "s3": {
+      "total_records": 5285603,
+      "entity_id": {
+        "null_records": 0,
+        "empty_records": 0,
+        "whitespace_records": 0,
+        "total_missing": 0,
+        "usable_records": 5285603,
+        "usable_pct": 100.0
+      },
+      "business_name": {
+        "null_records": 0,
+        "empty_records": 0,
+        "whitespace_records": 0,
+        "total_missing": 0,
+        "usable_records": 5285603,
+        "usable_pct": 100.0
+      },
+      "business_address": {
+        "null_records": 175916,
+        "empty_records": 0,
+        "whitespace_records": 0,
+        "total_missing": 175916,
+        "usable_records": 5109687,
+        "usable_pct": 96.6718
+      },
+      "country": {
+        "null_records": 0,
+        "empty_records": 0,
+        "whitespace_records": 0,
+        "total_missing": 0,
+        "usable_records": 5285603,
+        "usable_pct": 100.0
+      }
+    }
+  },
+  "country_comparison": {
+    "distributions": {
+      "s1": {
+        "US": {
+          "count": 1323633,
+          "percentage": 59.9792
+        },
+        "India": {
+          "count": 883188,
+          "percentage": 40.0208
+        }
+      },
+      "s2": {
+        "US": {
+          "count": 3016817,
+          "percentage": 59.9215
+        },
+        "India": {
+          "count": 2017799,
+          "percentage": 40.0785
+        }
+      },
+      "s3": {
+        "US": {
+          "count": 3170056,
+          "percentage": 59.9753
+        },
+        "India": {
+          "count": 2115547,
+          "percentage": 40.0247
+        }
+      }
+    },
+    "delta_vs_s1_pp": {
+      "s2": {
+        "US": -0.0577,
+        "India": 0.0577
+      },
+      "s3": {
+        "US": -0.0039,
+        "India": 0.0039
+      }
+    },
+    "distinct_countries_all_sources": [
+      "India",
+      "US"
+    ]
+  },
+  "gt_field_availability": {
+    "S1_to_S2": {
+      "total_links": 3693619,
+      "business_name": {
+        "both_present": {
+          "count": 3693619,
+          "pct": 100.0
+        },
+        "s1_present_target_missing": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "s1_missing_target_present": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "both_missing": {
+          "count": 0,
+          "pct": 0.0
+        }
+      },
+      "business_address": {
+        "both_present": {
+          "count": 3528435,
+          "pct": 95.5279
+        },
+        "s1_present_target_missing": {
+          "count": 165184,
+          "pct": 4.4721
+        },
+        "s1_missing_target_present": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "both_missing": {
+          "count": 0,
+          "pct": 0.0
+        }
+      },
+      "country": {
+        "both_present": {
+          "count": 3693619,
+          "pct": 100.0
+        },
+        "missing_either_side": {
+          "count": 0,
+          "pct": 0.0
+        }
+      }
+    },
+    "S1_to_S3": {
+      "total_links": 3944746,
+      "business_name": {
+        "both_present": {
+          "count": 3944746,
+          "pct": 100.0
+        },
+        "s1_present_target_missing": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "s1_missing_target_present": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "both_missing": {
+          "count": 0,
+          "pct": 0.0
+        }
+      },
+      "business_address": {
+        "both_present": {
+          "count": 3772912,
+          "pct": 95.644
+        },
+        "s1_present_target_missing": {
+          "count": 171834,
+          "pct": 4.356
+        },
+        "s1_missing_target_present": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "both_missing": {
+          "count": 0,
+          "pct": 0.0
+        }
+      },
+      "country": {
+        "both_present": {
+          "count": 3944746,
+          "pct": 100.0
+        },
+        "missing_either_side": {
+          "count": 0,
+          "pct": 0.0
+        }
+      }
+    }
+  },
+  "structural_metrics": {
+    "s1": {
+      "business_name": {
+        "min_length": 3,
+        "mean_length": 24.03,
+        "median_length": 24.0,
+        "max_length": 105,
+        "contains_digits_records": 35585,
+        "contains_digits_pct": 1.6125
+      },
+      "business_address": {
+        "min_length": 11,
+        "mean_length": 52.07,
+        "median_length": 41.0,
+        "max_length": 256,
+        "contains_digits_records": 2129784,
+        "contains_digits_pct_total": 96.5091,
+        "contains_digits_pct_evaluated": 96.5091
+      },
+      "country": {
+        "distinct_count": 2
+      }
+    },
+    "s2": {
+      "business_name": {
+        "min_length": 2,
+        "mean_length": 25.1,
+        "median_length": 25.0,
+        "max_length": 104,
+        "contains_digits_records": 255636,
+        "contains_digits_pct": 5.0776
+      },
+      "business_address": {
+        "min_length": 8,
+        "mean_length": 47.83,
+        "median_length": 37.0,
+        "max_length": 249,
+        "contains_digits_records": 4563675,
+        "contains_digits_pct_total": 90.6459,
+        "contains_digits_pct_evaluated": 93.7938
+      },
+      "country": {
+        "distinct_count": 2
+      }
+    },
+    "s3": {
+      "business_name": {
+        "min_length": 2,
+        "mean_length": 25.2,
+        "median_length": 25.0,
+        "max_length": 123,
+        "contains_digits_records": 270847,
+        "contains_digits_pct": 5.1242
+      },
+      "business_address": {
+        "min_length": 2,
+        "mean_length": 48.32,
+        "median_length": 42.0,
+        "max_length": 240,
+        "contains_digits_records": 4799297,
+        "contains_digits_pct_total": 90.7994,
+        "contains_digits_pct_evaluated": 93.9255
+      },
+      "country": {
+        "distinct_count": 2
+      }
+    }
+  },
+  "material_differences_summary": [
+    {
+      "dimension": "Address Missingness",
+      "s1_value": "0 (0.0%)",
+      "s2_value": "168,967 (3.3561%)",
+      "s3_value": "175,916 (3.3282%)",
+      "observed_difference": "S2 and S3 have ~3.33-3.36% missing addresses; S1 is 100% complete.",
+      "downstream_relevance": "Downstream candidate generation and matching must handle missing addresses (e.g. name-primary blocking fallback) for ~3.3% of target records."
+    },
+    {
+      "dimension": "Business Name Availability",
+      "s1_value": "2,206,821 (100.0%)",
+      "s2_value": "5,034,616 (100.0%)",
+      "s3_value": "5,285,603 (100.0%)",
+      "observed_difference": "100.0% usable across all three populations.",
+      "downstream_relevance": "Business name is a universally available anchor field across all source records."
+    },
+    {
+      "dimension": "Country Availability & Skew",
+      "s1_value": "59.98% US / 40.02% IN",
+      "s2_value": "59.92% US / 40.08% IN",
+      "s3_value": "59.98% US / 40.02% IN",
+      "observed_difference": "Identical country composition across all sources (delta < 0.06 pp).",
+      "downstream_relevance": "Country distributions are highly consistent across the three source populations, with a maximum observed difference of 0.0577 percentage points."
+    },
+    {
+      "dimension": "Name Length (Mean / Median)",
+      "s1_value": "24.03 / 24.0 chars",
+      "s2_value": "25.10 / 25.0 chars",
+      "s3_value": "25.20 / 25.0 chars",
+      "observed_difference": "S2 and S3 names are ~1.1 chars longer on average than S1.",
+      "downstream_relevance": "Minor length shift; character-level tokenization remains directly comparable."
+    },
+    {
+      "dimension": "Name Digit Prevalence",
+      "s1_value": "35,585 (1.6125%)",
+      "s2_value": "255,636 (5.0776%)",
+      "s3_value": "270,847 (5.1242%)",
+      "observed_difference": "S2 and S3 business names have ~3.2x higher digit prevalence than S1.",
+      "downstream_relevance": "Digits occur substantially more often in S2/S3 business names than in S1."
+    },
+    {
+      "dimension": "Address Length (Mean / Median)",
+      "s1_value": "52.07 / 41.0 chars",
+      "s2_value": "47.83 / 37.0 chars",
+      "s3_value": "48.32 / 42.0 chars",
+      "observed_difference": "S1 addresses are ~4 characters longer on average than S2/S3.",
+      "downstream_relevance": "S1 addresses are longer on average than S2/S3 addresses."
+    },
+    {
+      "dimension": "Address Digit Prevalence",
+      "s1_value": "2,129,784 (96.5091%)",
+      "s2_value": "4,563,675 (90.6459%)",
+      "s3_value": "4,799,297 (90.7994%)",
+      "observed_difference": ">90% of addresses contain digits across all three sources.",
+      "downstream_relevance": "House numbers and postal codes are dominant structural features in all sources."
+    }
+  ],
+  "timings": {
+    "STEP 0 \u2014 hash/schema": 6.32,
+    "STEP 1 \u2014 population missingness": 7.13,
+    "STEP 2 \u2014 country distributions": 0.69,
+    "STEP 3 \u2014 GT-linked field availability": 2.94,
+    "STEP 4 \u2014 structural metrics": 1.66,
+    "STEP 5 \u2014 report/assertions": 3.5,
+    "TOTAL RUNTIME": 22.24
+  },
+  "quality_gates": {
+    "PASS_01_raw_hashes_verified": true,
+    "PASS_02_source_row_counts_verified": true,
+    "PASS_03_schema_inventory_verified": true,
+    "PASS_04_core_fields_present": true,
+    "PASS_05_missingness_reconciled": true,
+    "PASS_06_country_distributions_reconciled": true,
+    "PASS_07_gt_s1_s2_field_availability_reconciled": true,
+    "PASS_08_gt_s1_s3_field_availability_reconciled": true,
+    "PASS_09_structural_metrics_reconciled": true,
+    "PASS_10_post_audit_hashes_verified": true
+  },
+  "total_runtime_seconds": 22.24
+}
