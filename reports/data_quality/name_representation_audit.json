@@ -1,0 +1,3093 @@
+{
+  "project": "Amazon ML Challenge 2026 \u2014 Business Entity Resolution",
+  "phase": "1.5 \u2014 Name Representation Audit",
+  "timestamp_utc": "2026-09-26T11:51:26Z",
+  "scope_clarifications": {
+    "audit_philosophy": "Audit-only measurement of diagnostic representation transformations on known GT positive links and source populations. No cleaning, no permanent columns, no candidate generation, no ML."
+  },
+  "raw_file_inventory": {
+    "train_source1.tsv": {
+      "size_bytes": 210069713,
+      "size_mb": 200.34,
+      "sha256_pre": "591AF0E1DFEB65CAB71EA6EE8CB69DF00F92D6BA6FA79E05746C938775D14973"
+    },
+    "train_source2.tsv": {
+      "size_bytes": 489301488,
+      "size_mb": 466.63,
+      "sha256_pre": "6336C1A055EEC79CF8A6D99FDC8D32A2E4D9DC2662E00963CB35D66B89ED09ED"
+    },
+    "train_source3.tsv": {
+      "size_bytes": 503705637,
+      "size_mb": 480.37,
+      "sha256_pre": "67DA22F5151898FF3006FEBD836C1A159E97AE95EFA7257A5AFF4FDA685E58E9"
+    },
+    "train_ground_truth.tsv": {
+      "size_bytes": 127015583,
+      "size_mb": 121.13,
+      "sha256_pre": "70BC1D8A16C667E0155C2105D0AB2EBE41D7E7A85D8A529E3CA81C6C3A5AF037"
+    }
+  },
+  "schema_inventory": {
+    "train_source1.tsv": [
+      "entity_id",
+      "business_name",
+      "business_address",
+      "country"
+    ],
+    "train_source2.tsv": [
+      "entity_id",
+      "business_name",
+      "business_address",
+      "country"
+    ],
+    "train_source3.tsv": [
+      "entity_id",
+      "business_name",
+      "business_address",
+      "country"
+    ],
+    "train_ground_truth.tsv": [
+      "source1_entity_id",
+      "matched_entity_ids"
+    ]
+  },
+  "row_counts": {
+    "train_source1.tsv": 2206821,
+    "train_source2.tsv": 5034616,
+    "train_source3.tsv": 5285603,
+    "train_ground_truth.tsv": 2206821
+  },
+  "baseline_name_statistics": {
+    "s1": {
+      "total_records": 2206821,
+      "non_null_records": 2206821,
+      "null_records": 0,
+      "empty_records": 0,
+      "whitespace_only_records": 0,
+      "distinct_raw_names": 1539229,
+      "singleton_names": 1361436,
+      "repeated_names": 177793,
+      "max_raw_freq": 253,
+      "length_distribution": {
+        "min": 3,
+        "mean": 24.03,
+        "median": 24.0,
+        "p90": 34.0,
+        "p95": 37.0,
+        "p99": 42.0,
+        "p99.9": 50.0,
+        "max": 105
+      }
+    },
+    "s2": {
+      "total_records": 5034616,
+      "non_null_records": 5034616,
+      "null_records": 0,
+      "empty_records": 0,
+      "whitespace_only_records": 0,
+      "distinct_raw_names": 4402009,
+      "singleton_names": 4162230,
+      "repeated_names": 239779,
+      "max_raw_freq": 320,
+      "length_distribution": {
+        "min": 2,
+        "mean": 25.1,
+        "median": 25.0,
+        "p90": 37.0,
+        "p95": 40.0,
+        "p99": 48.0,
+        "p99.9": 57.0,
+        "max": 104
+      }
+    },
+    "s3": {
+      "total_records": 5285603,
+      "non_null_records": 5285603,
+      "null_records": 0,
+      "empty_records": 0,
+      "whitespace_only_records": 0,
+      "distinct_raw_names": 4651609,
+      "singleton_names": 4393333,
+      "repeated_names": 258276,
+      "max_raw_freq": 421,
+      "length_distribution": {
+        "min": 2,
+        "mean": 25.2,
+        "median": 25.0,
+        "p90": 37.0,
+        "p95": 42.0,
+        "p99": 50.0,
+        "p99.9": 61.0,
+        "max": 123
+      }
+    }
+  },
+  "raw_name_structure": {
+    "s1": {
+      "case_patterns": {
+        "all_uppercase": {
+          "records": 0,
+          "pct": 0.0
+        },
+        "all_lowercase": {
+          "records": 0,
+          "pct": 0.0
+        },
+        "mixed_case": {
+          "records": 2206821,
+          "pct": 100.0
+        }
+      },
+      "whitespace_patterns": {
+        "leading_ws": {
+          "records": 0,
+          "pct": 0.0
+        },
+        "trailing_ws": {
+          "records": 0,
+          "pct": 0.0
+        },
+        "repeated_internal_ws": {
+          "records": 0,
+          "pct": 0.0
+        },
+        "unicode_ws": {
+          "records": 0,
+          "pct": 0.0
+        }
+      },
+      "digit_patterns": {
+        "ascii_digits": {
+          "records": 35585,
+          "pct": 1.6125
+        },
+        "non_ascii_digits": {
+          "records": 35585,
+          "pct": 1.6125
+        },
+        "alphanumeric": {
+          "records": 35585,
+          "pct": 1.6125
+        },
+        "digit_heavy": {
+          "records": 0,
+          "pct": 0.0
+        }
+      },
+      "punctuation_inventory": {
+        ".": {
+          "records": 149075,
+          "percentage": 6.7552
+        },
+        ",": {
+          "records": 168736,
+          "percentage": 7.6461
+        },
+        "-": {
+          "records": 13517,
+          "percentage": 0.6125
+        },
+        "\u2013": {
+          "records": 0,
+          "percentage": 0.0
+        },
+        "\u2014": {
+          "records": 0,
+          "percentage": 0.0
+        },
+        "'": {
+          "records": 46606,
+          "percentage": 2.1119
+        },
+        "\u2019": {
+          "records": 0,
+          "percentage": 0.0
+        },
+        "\"": {
+          "records": 0,
+          "percentage": 0.0
+        },
+        "\u201c": {
+          "records": 0,
+          "percentage": 0.0
+        },
+        "\u201d": {
+          "records": 0,
+          "percentage": 0.0
+        },
+        "&": {
+          "records": 111897,
+          "percentage": 5.0705
+        },
+        "/": {
+          "records": 5176,
+          "percentage": 0.2345
+        },
+        "\\": {
+          "records": 0,
+          "percentage": 0.0
+        },
+        "(": {
+          "records": 45385,
+          "percentage": 2.0566
+        },
+        ")": {
+          "records": 45409,
+          "percentage": 2.0577
+        },
+        "[": {
+          "records": 3,
+          "percentage": 0.0001
+        },
+        "]": {
+          "records": 3,
+          "percentage": 0.0001
+        },
+        "+": {
+          "records": 3471,
+          "percentage": 0.1573
+        },
+        "#": {
+          "records": 1402,
+          "percentage": 0.0635
+        },
+        "@": {
+          "records": 506,
+          "percentage": 0.0229
+        },
+        ":": {
+          "records": 29,
+          "percentage": 0.0013
+        },
+        ";": {
+          "records": 1,
+          "percentage": 0.0
+        }
+      }
+    },
+    "s2": {
+      "case_patterns": {
+        "all_uppercase": {
+          "records": 1407345,
+          "pct": 27.9534
+        },
+        "all_lowercase": {
+          "records": 745384,
+          "pct": 14.8052
+        },
+        "mixed_case": {
+          "records": 3337452,
+          "pct": 66.2901
+        }
+      },
+      "whitespace_patterns": {
+        "leading_ws": {
+          "records": 0,
+          "pct": 0.0
+        },
+        "trailing_ws": {
+          "records": 0,
+          "pct": 0.0
+        },
+        "repeated_internal_ws": {
+          "records": 554392,
+          "pct": 11.0116
+        },
+        "unicode_ws": {
+          "records": 753995,
+          "pct": 14.9762
+        }
+      },
+      "digit_patterns": {
+        "ascii_digits": {
+          "records": 255636,
+          "pct": 5.0776
+        },
+        "non_ascii_digits": {
+          "records": 255636,
+          "pct": 5.0776
+        },
+        "alphanumeric": {
+          "records": 255442,
+          "pct": 5.0737
+        },
+        "digit_heavy": {
+          "records": 193,
+          "pct": 0.0038
+        }
+      },
+      "punctuation_inventory": {
+        ".": {
+          "records": 607929,
+          "percentage": 12.075
+        },
+        ",": {
+          "records": 345864,
+          "percentage": 6.8697
+        },
+        "-": {
+          "records": 265653,
+          "percentage": 5.2765
+        },
+        "\u2013": {
+          "records": 0,
+          "percentage": 0.0
+        },
+        "\u2014": {
+          "records": 0,
+          "percentage": 0.0
+        },
+        "'": {
+          "records": 96149,
+          "percentage": 1.9098
+        },
+        "\u2019": {
+          "records": 0,
+          "percentage": 0.0
+        },
+        "\"": {
+          "records": 0,
+          "percentage": 0.0
+        },
+        "\u201c": {
+          "records": 0,
+          "percentage": 0.0
+        },
+        "\u201d": {
+          "records": 0,
+          "percentage": 0.0
+        },
+        "&": {
+          "records": 209076,
+          "percentage": 4.1528
+        },
+        "/": {
+          "records": 36671,
+          "percentage": 0.7284
+        },
+        "\\": {
+          "records": 0,
+          "percentage": 0.0
+        },
+        "(": {
+          "records": 250984,
+          "percentage": 4.9852
+        },
+        ")": {
+          "records": 250874,
+          "percentage": 4.983
+        },
+        "[": {
+          "records": 145329,
+          "percentage": 2.8866
+        },
+        "]": {
+          "records": 145329,
+          "percentage": 2.8866
+        },
+        "+": {
+          "records": 25798,
+          "percentage": 0.5124
+        },
+        "#": {
+          "records": 34148,
+          "percentage": 0.6783
+        },
+        "@": {
+          "records": 16929,
+          "percentage": 0.3363
+        },
+        ":": {
+          "records": 15680,
+          "percentage": 0.3114
+        },
+        ";": {
+          "records": 2,
+          "percentage": 0.0
+        }
+      }
+    },
+    "s3": {
+      "case_patterns": {
+        "all_uppercase": {
+          "records": 399849,
+          "pct": 7.5649
+        },
+        "all_lowercase": {
+          "records": 573852,
+          "pct": 10.8569
+        },
+        "mixed_case": {
+          "records": 4555109,
+          "pct": 86.1796
+        }
+      },
+      "whitespace_patterns": {
+        "leading_ws": {
+          "records": 0,
+          "pct": 0.0
+        },
+        "trailing_ws": {
+          "records": 0,
+          "pct": 0.0
+        },
+        "repeated_internal_ws": {
+          "records": 575616,
+          "pct": 10.8903
+        },
+        "unicode_ws": {
+          "records": 595727,
+          "pct": 11.2707
+        }
+      },
+      "digit_patterns": {
+        "ascii_digits": {
+          "records": 270847,
+          "pct": 5.1242
+        },
+        "non_ascii_digits": {
+          "records": 270647,
+          "pct": 5.1205
+        },
+        "alphanumeric": {
+          "records": 270424,
+          "pct": 5.1162
+        },
+        "digit_heavy": {
+          "records": 423,
+          "pct": 0.008
+        }
+      },
+      "punctuation_inventory": {
+        ".": {
+          "records": 609030,
+          "percentage": 11.5224
+        },
+        ",": {
+          "records": 359325,
+          "percentage": 6.7982
+        },
+        "-": {
+          "records": 295428,
+          "percentage": 5.5893
+        },
+        "\u2013": {
+          "records": 0,
+          "percentage": 0.0
+        },
+        "\u2014": {
+          "records": 0,
+          "percentage": 0.0
+        },
+        "'": {
+          "records": 100939,
+          "percentage": 1.9097
+        },
+        "\u2019": {
+          "records": 0,
+          "percentage": 0.0
+        },
+        "\"": {
+          "records": 0,
+          "percentage": 0.0
+        },
+        "\u201c": {
+          "records": 0,
+          "percentage": 0.0
+        },
+        "\u201d": {
+          "records": 0,
+          "percentage": 0.0
+        },
+        "&": {
+          "records": 216937,
+          "percentage": 4.1043
+        },
+        "/": {
+          "records": 87248,
+          "percentage": 1.6507
+        },
+        "\\": {
+          "records": 0,
+          "percentage": 0.0
+        },
+        "(": {
+          "records": 269471,
+          "percentage": 5.0982
+        },
+        ")": {
+          "records": 269394,
+          "percentage": 5.0968
+        },
+        "[": {
+          "records": 162347,
+          "percentage": 3.0715
+        },
+        "]": {
+          "records": 162346,
+          "percentage": 3.0715
+        },
+        "+": {
+          "records": 32649,
+          "percentage": 0.6177
+        },
+        "#": {
+          "records": 35818,
+          "percentage": 0.6777
+        },
+        "@": {
+          "records": 17535,
+          "percentage": 0.3318
+        },
+        ":": {
+          "records": 34431,
+          "percentage": 0.6514
+        },
+        ";": {
+          "records": 3,
+          "percentage": 0.0001
+        }
+      }
+    }
+  },
+  "legal_suffixes": {
+    "s1": {
+      "individual_suffix_inventory": {
+        "LLC": {
+          "records": 355736,
+          "percentage": 16.1198
+        },
+        "INC": {
+          "records": 238309,
+          "percentage": 10.7987
+        },
+        "INC.": {
+          "records": 48083,
+          "percentage": 2.1788
+        },
+        "LTD": {
+          "records": 148598,
+          "percentage": 6.7336
+        },
+        "LTD.": {
+          "records": 26541,
+          "percentage": 1.2027
+        },
+        "LIMITED": {
+          "records": 522340,
+          "percentage": 23.6693
+        },
+        "CORP": {
+          "records": 34734,
+          "percentage": 1.5739
+        },
+        "CORPORATION": {
+          "records": 14366,
+          "percentage": 0.651
+        },
+        "CO": {
+          "records": 27465,
+          "percentage": 1.2446
+        },
+        "CO.": {
+          "records": 0,
+          "percentage": 0.0
+        },
+        "PVT": {
+          "records": 121462,
+          "percentage": 5.5039
+        },
+        "PVT.": {
+          "records": 26539,
+          "percentage": 1.2026
+        },
+        "PVT LTD": {
+          "records": 94922,
+          "percentage": 4.3013
+        },
+        "PRIVATE LIMITED": {
+          "records": 431857,
+          "percentage": 19.5692
+        },
+        "LLP": {
+          "records": 39726,
+          "percentage": 1.8001
+        },
+        "PLC": {
+          "records": 1,
+          "percentage": 0.0
+        },
+        "GMBH": {
+          "records": 32,
+          "percentage": 0.0015
+        },
+        "SA": {
+          "records": 181,
+          "percentage": 0.0082
+        },
+        "AG": {
+          "records": 181,
+          "percentage": 0.0082
+        },
+        "BV": {
+          "records": 95,
+          "percentage": 0.0043
+        }
+      },
+      "collision_analysis": {
+        "distinct_before_strip": 1538804,
+        "distinct_after_strip": 1386877,
+        "distinct_reduction_count": 151927,
+        "distinct_reduction_pct": 9.8731,
+        "affected_records": 1376754,
+        "affected_records_pct": 62.3863
+      }
+    },
+    "s2": {
+      "individual_suffix_inventory": {
+        "LLC": {
+          "records": 484155,
+          "percentage": 9.6165
+        },
+        "INC": {
+          "records": 365971,
+          "percentage": 7.2691
+        },
+        "INC.": {
+          "records": 90982,
+          "percentage": 1.8071
+        },
+        "LTD": {
+          "records": 368137,
+          "percentage": 7.3121
+        },
+        "LTD.": {
+          "records": 44956,
+          "percentage": 0.8929
+        },
+        "LIMITED": {
+          "records": 482386,
+          "percentage": 9.5814
+        },
+        "CORP": {
+          "records": 132439,
+          "percentage": 2.6306
+        },
+        "CORPORATION": {
+          "records": 57741,
+          "percentage": 1.1469
+        },
+        "CO": {
+          "records": 130751,
+          "percentage": 2.597
+        },
+        "CO.": {
+          "records": 6214,
+          "percentage": 0.1234
+        },
+        "PVT": {
+          "records": 181682,
+          "percentage": 3.6087
+        },
+        "PVT.": {
+          "records": 46107,
+          "percentage": 0.9158
+        },
+        "PVT LTD": {
+          "records": 73329,
+          "percentage": 1.4565
+        },
+        "PRIVATE LIMITED": {
+          "records": 198938,
+          "percentage": 3.9514
+        },
+        "LLP": {
+          "records": 59423,
+          "percentage": 1.1803
+        },
+        "PLC": {
+          "records": 5,
+          "percentage": 0.0001
+        },
+        "GMBH": {
+          "records": 64,
+          "percentage": 0.0013
+        },
+        "SA": {
+          "records": 462,
+          "percentage": 0.0092
+        },
+        "AG": {
+          "records": 375,
+          "percentage": 0.0074
+        },
+        "BV": {
+          "records": 192,
+          "percentage": 0.0038
+        }
+      },
+      "collision_analysis": {
+        "distinct_before_strip": 4287470,
+        "distinct_after_strip": 3998274,
+        "distinct_reduction_count": 289196,
+        "distinct_reduction_pct": 6.7451,
+        "affected_records": 1701621,
+        "affected_records_pct": 33.7984
+      }
+    },
+    "s3": {
+      "individual_suffix_inventory": {
+        "LLC": {
+          "records": 521870,
+          "percentage": 9.8734
+        },
+        "INC": {
+          "records": 382734,
+          "percentage": 7.2411
+        },
+        "INC.": {
+          "records": 88449,
+          "percentage": 1.6734
+        },
+        "LTD": {
+          "records": 394418,
+          "percentage": 7.4621
+        },
+        "LTD.": {
+          "records": 47184,
+          "percentage": 0.8927
+        },
+        "LIMITED": {
+          "records": 613577,
+          "percentage": 11.6085
+        },
+        "CORP": {
+          "records": 130377,
+          "percentage": 2.4666
+        },
+        "CORPORATION": {
+          "records": 53505,
+          "percentage": 1.0123
+        },
+        "CO": {
+          "records": 134777,
+          "percentage": 2.5499
+        },
+        "CO.": {
+          "records": 5067,
+          "percentage": 0.0959
+        },
+        "PVT": {
+          "records": 211655,
+          "percentage": 4.0044
+        },
+        "PVT.": {
+          "records": 47236,
+          "percentage": 0.8937
+        },
+        "PVT LTD": {
+          "records": 95334,
+          "percentage": 1.8037
+        },
+        "PRIVATE LIMITED": {
+          "records": 276193,
+          "percentage": 5.2254
+        },
+        "LLP": {
+          "records": 70869,
+          "percentage": 1.3408
+        },
+        "PLC": {
+          "records": 6,
+          "percentage": 0.0001
+        },
+        "GMBH": {
+          "records": 75,
+          "percentage": 0.0014
+        },
+        "SA": {
+          "records": 577,
+          "percentage": 0.0109
+        },
+        "AG": {
+          "records": 401,
+          "percentage": 0.0076
+        },
+        "BV": {
+          "records": 211,
+          "percentage": 0.004
+        }
+      },
+      "collision_analysis": {
+        "distinct_before_strip": 4579083,
+        "distinct_after_strip": 4283744,
+        "distinct_reduction_count": 295339,
+        "distinct_reduction_pct": 6.4497,
+        "affected_records": 1874554,
+        "affected_records_pct": 35.4653
+      }
+    }
+  },
+  "representation_definitions": {
+    "R0": {
+      "name": "RAW",
+      "description": "Exact raw business_name string without any modification",
+      "expression": "business_name"
+    },
+    "R1": {
+      "name": "TRIM",
+      "description": "Strip leading and trailing whitespace characters",
+      "expression": "trim(business_name)"
+    },
+    "R2": {
+      "name": "CASEFOLD",
+      "description": "Unicode-aware lowercase transformation",
+      "expression": "lower(business_name)"
+    },
+    "R3": {
+      "name": "NFC",
+      "description": "Unicode Canonical Composition (NFC)",
+      "expression": "unicodedata.normalize('NFC', business_name)"
+    },
+    "R4": {
+      "name": "NFKC",
+      "description": "Unicode Compatibility Composition (NFKC)",
+      "expression": "unicodedata.normalize('NFKC', business_name)"
+    },
+    "R5": {
+      "name": "TRIM + CASEFOLD",
+      "description": "Trim leading/trailing whitespace followed by Unicode lowercase",
+      "expression": "lower(trim(business_name))"
+    },
+    "R6": {
+      "name": "TRIM + CASEFOLD + NFC",
+      "description": "Trim and lowercase followed by Unicode Canonical Composition (NFC)",
+      "expression": "unicodedata.normalize('NFC', lower(trim(business_name)))"
+    },
+    "R7": {
+      "name": "TRIM + CASEFOLD + NFKC",
+      "description": "Trim and lowercase followed by Unicode Compatibility Composition (NFKC)",
+      "expression": "unicodedata.normalize('NFKC', lower(trim(business_name)))"
+    },
+    "R8": {
+      "name": "TRIM + CASEFOLD + WHITESPACE COLLAPSE",
+      "description": "Trim, lowercase, and collapse multiple consecutive whitespace to single space",
+      "expression": "regexp_replace(lower(trim(business_name)), '\\s+', ' ', 'g')"
+    },
+    "R9": {
+      "name": "PUNCTUATION-INSENSITIVE",
+      "description": "Trim, lowercase, remove Unicode punctuation/symbols, collapse whitespace",
+      "expression": "regexp_replace(regexp_replace(lower(trim(business_name)), '[^\\p{L}\\p{N}\\p{M}\\s]', '', 'g'), '\\s+', ' ', 'g')"
+    },
+    "R10": {
+      "name": "COMPACT",
+      "description": "Lowercase, remove all whitespace, remove all Unicode punctuation/symbols",
+      "expression": "regexp_replace(lower(business_name), '[^\\p{L}\\p{N}\\p{M}]', '', 'g')"
+    },
+    "R11": {
+      "name": "DIACRITIC DIAGNOSTIC",
+      "description": "Strip combining marks and diacritical accents via NFD decomposition",
+      "expression": "strip_combining_marks(unicodedata.normalize('NFD', business_name))"
+    }
+  },
+  "representation_effects": {
+    "s1": {
+      "R0": {
+        "records_evaluated": 2206821,
+        "records_changed": 0,
+        "records_changed_pct": 0.0,
+        "distinct_representations": 1539229,
+        "distinct_reduction_count": 0,
+        "distinct_reduction_pct": 0.0,
+        "singleton_representations": 1361436,
+        "singleton_pct": 88.4492,
+        "repeated_representations": 177793,
+        "repeated_pct": 11.5508,
+        "max_frequency": 253,
+        "frequency_thresholds": {
+          "ge_2": 177793,
+          "ge_5": 33256,
+          "ge_10": 11970,
+          "ge_100": 84
+        },
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p90": 2.0,
+          "p95": 3.0,
+          "p99": 8.0,
+          "p99.9": 44.0,
+          "max": 253
+        }
+      },
+      "R1": {
+        "records_evaluated": 2206821,
+        "records_changed": 0,
+        "records_changed_pct": 0.0,
+        "distinct_representations": 1539229,
+        "distinct_reduction_count": 0,
+        "distinct_reduction_pct": 0.0,
+        "singleton_representations": 1361436,
+        "singleton_pct": 88.4492,
+        "repeated_representations": 177793,
+        "repeated_pct": 11.5508,
+        "max_frequency": 253,
+        "frequency_thresholds": {
+          "ge_2": 177793,
+          "ge_5": 33256,
+          "ge_10": 11970,
+          "ge_100": 84
+        },
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p90": 2.0,
+          "p95": 3.0,
+          "p99": 8.0,
+          "p99.9": 44.0,
+          "max": 253
+        }
+      },
+      "R2": {
+        "records_evaluated": 2206821,
+        "records_changed": 2206821,
+        "records_changed_pct": 100.0,
+        "distinct_representations": 1538804,
+        "distinct_reduction_count": 425,
+        "distinct_reduction_pct": 0.0276,
+        "singleton_representations": 1360724,
+        "singleton_pct": 88.4274,
+        "repeated_representations": 178080,
+        "repeated_pct": 11.5726,
+        "max_frequency": 253,
+        "frequency_thresholds": {
+          "ge_2": 178080,
+          "ge_5": 33264,
+          "ge_10": 11972,
+          "ge_100": 84
+        },
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p90": 2.0,
+          "p95": 3.0,
+          "p99": 8.0,
+          "p99.9": 44.0,
+          "max": 253
+        }
+      },
+      "R3": {
+        "records_evaluated": 2206821,
+        "records_changed": 0,
+        "records_changed_pct": 0.0,
+        "distinct_representations": 1539229,
+        "distinct_reduction_count": 0,
+        "distinct_reduction_pct": 0.0,
+        "singleton_representations": 1361436,
+        "singleton_pct": 88.4492,
+        "repeated_representations": 177793,
+        "repeated_pct": 11.5508,
+        "max_frequency": 253,
+        "frequency_thresholds": {
+          "ge_2": 177793,
+          "ge_5": 33256,
+          "ge_10": 11970,
+          "ge_100": 84
+        },
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p90": 2.0,
+          "p95": 3.0,
+          "p99": 8.0,
+          "p99.9": 44.0,
+          "max": 253
+        }
+      },
+      "R4": {
+        "records_evaluated": 2206821,
+        "records_changed": 0,
+        "records_changed_pct": 0.0,
+        "distinct_representations": 1539229,
+        "distinct_reduction_count": 0,
+        "distinct_reduction_pct": 0.0,
+        "singleton_representations": 1361436,
+        "singleton_pct": 88.4492,
+        "repeated_representations": 177793,
+        "repeated_pct": 11.5508,
+        "max_frequency": 253,
+        "frequency_thresholds": {
+          "ge_2": 177793,
+          "ge_5": 33256,
+          "ge_10": 11970,
+          "ge_100": 84
+        },
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p90": 2.0,
+          "p95": 3.0,
+          "p99": 8.0,
+          "p99.9": 44.0,
+          "max": 253
+        }
+      },
+      "R5": {
+        "records_evaluated": 2206821,
+        "records_changed": 2206821,
+        "records_changed_pct": 100.0,
+        "distinct_representations": 1538804,
+        "distinct_reduction_count": 425,
+        "distinct_reduction_pct": 0.0276,
+        "singleton_representations": 1360724,
+        "singleton_pct": 88.4274,
+        "repeated_representations": 178080,
+        "repeated_pct": 11.5726,
+        "max_frequency": 253,
+        "frequency_thresholds": {
+          "ge_2": 178080,
+          "ge_5": 33264,
+          "ge_10": 11972,
+          "ge_100": 84
+        },
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p90": 2.0,
+          "p95": 3.0,
+          "p99": 8.0,
+          "p99.9": 44.0,
+          "max": 253
+        }
+      },
+      "R6": {
+        "records_evaluated": 2206821,
+        "records_changed": 2206821,
+        "records_changed_pct": 100.0,
+        "distinct_representations": 1538804,
+        "distinct_reduction_count": 425,
+        "distinct_reduction_pct": 0.0276,
+        "singleton_representations": 1360724,
+        "singleton_pct": 88.4274,
+        "repeated_representations": 178080,
+        "repeated_pct": 11.5726,
+        "max_frequency": 253,
+        "frequency_thresholds": {
+          "ge_2": 178080,
+          "ge_5": 33264,
+          "ge_10": 11972,
+          "ge_100": 84
+        },
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p90": 2.0,
+          "p95": 3.0,
+          "p99": 8.0,
+          "p99.9": 44.0,
+          "max": 253
+        }
+      },
+      "R7": {
+        "records_evaluated": 2206821,
+        "records_changed": 2206821,
+        "records_changed_pct": 100.0,
+        "distinct_representations": 1538804,
+        "distinct_reduction_count": 425,
+        "distinct_reduction_pct": 0.0276,
+        "singleton_representations": 1360724,
+        "singleton_pct": 88.4274,
+        "repeated_representations": 178080,
+        "repeated_pct": 11.5726,
+        "max_frequency": 253,
+        "frequency_thresholds": {
+          "ge_2": 178080,
+          "ge_5": 33264,
+          "ge_10": 11972,
+          "ge_100": 84
+        },
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p90": 2.0,
+          "p95": 3.0,
+          "p99": 8.0,
+          "p99.9": 44.0,
+          "max": 253
+        }
+      },
+      "R8": {
+        "records_evaluated": 2206821,
+        "records_changed": 2206821,
+        "records_changed_pct": 100.0,
+        "distinct_representations": 1538804,
+        "distinct_reduction_count": 425,
+        "distinct_reduction_pct": 0.0276,
+        "singleton_representations": 1360724,
+        "singleton_pct": 88.4274,
+        "repeated_representations": 178080,
+        "repeated_pct": 11.5726,
+        "max_frequency": 253,
+        "frequency_thresholds": {
+          "ge_2": 178080,
+          "ge_5": 33264,
+          "ge_10": 11972,
+          "ge_100": 84
+        },
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p90": 2.0,
+          "p95": 3.0,
+          "p99": 8.0,
+          "p99.9": 44.0,
+          "max": 253
+        }
+      },
+      "R9": {
+        "records_evaluated": 2206821,
+        "records_changed": 2206821,
+        "records_changed_pct": 100.0,
+        "distinct_representations": 1515975,
+        "distinct_reduction_count": 23254,
+        "distinct_reduction_pct": 1.5108,
+        "singleton_representations": 1334000,
+        "singleton_pct": 87.9962,
+        "repeated_representations": 181975,
+        "repeated_pct": 12.0038,
+        "max_frequency": 253,
+        "frequency_thresholds": {
+          "ge_2": 181975,
+          "ge_5": 33982,
+          "ge_10": 12097,
+          "ge_100": 132
+        },
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p90": 2.0,
+          "p95": 3.0,
+          "p99": 8.0,
+          "p99.9": 49.0,
+          "max": 253
+        }
+      },
+      "R10": {
+        "records_evaluated": 2206821,
+        "records_changed": 2206821,
+        "records_changed_pct": 100.0,
+        "distinct_representations": 1515786,
+        "distinct_reduction_count": 23443,
+        "distinct_reduction_pct": 1.523,
+        "singleton_representations": 1333720,
+        "singleton_pct": 87.9887,
+        "repeated_representations": 182066,
+        "repeated_pct": 12.0113,
+        "max_frequency": 253,
+        "frequency_thresholds": {
+          "ge_2": 182066,
+          "ge_5": 33991,
+          "ge_10": 12098,
+          "ge_100": 132
+        },
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p90": 2.0,
+          "p95": 3.0,
+          "p99": 8.0,
+          "p99.9": 49.0,
+          "max": 253
+        }
+      },
+      "R11": {
+        "records_evaluated": 2206821,
+        "records_changed": 0,
+        "records_changed_pct": 0.0,
+        "distinct_representations": 1539229,
+        "distinct_reduction_count": 0,
+        "distinct_reduction_pct": 0.0,
+        "singleton_representations": 1361436,
+        "singleton_pct": 88.4492,
+        "repeated_representations": 177793,
+        "repeated_pct": 11.5508,
+        "max_frequency": 253,
+        "frequency_thresholds": {
+          "ge_2": 177793,
+          "ge_5": 33256,
+          "ge_10": 11970,
+          "ge_100": 84
+        },
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p90": 2.0,
+          "p95": 3.0,
+          "p99": 8.0,
+          "p99.9": 44.0,
+          "max": 253
+        }
+      }
+    },
+    "s2": {
+      "R0": {
+        "records_evaluated": 5034616,
+        "records_changed": 0,
+        "records_changed_pct": 0.0,
+        "distinct_representations": 4402009,
+        "distinct_reduction_count": 0,
+        "distinct_reduction_pct": 0.0,
+        "singleton_representations": 4162230,
+        "singleton_pct": 94.553,
+        "repeated_representations": 239779,
+        "repeated_pct": 5.447,
+        "max_frequency": 320,
+        "frequency_thresholds": {
+          "ge_2": 239779,
+          "ge_5": 38505,
+          "ge_10": 11838,
+          "ge_100": 32
+        },
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p90": 1.0,
+          "p95": 2.0,
+          "p99": 4.0,
+          "p99.9": 20.0,
+          "max": 320
+        }
+      },
+      "R1": {
+        "records_evaluated": 5034616,
+        "records_changed": 0,
+        "records_changed_pct": 0.0,
+        "distinct_representations": 4402009,
+        "distinct_reduction_count": 0,
+        "distinct_reduction_pct": 0.0,
+        "singleton_representations": 4162230,
+        "singleton_pct": 94.553,
+        "repeated_representations": 239779,
+        "repeated_pct": 5.447,
+        "max_frequency": 320,
+        "frequency_thresholds": {
+          "ge_2": 239779,
+          "ge_5": 38505,
+          "ge_10": 11838,
+          "ge_100": 32
+        },
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p90": 1.0,
+          "p95": 2.0,
+          "p99": 4.0,
+          "p99.9": 20.0,
+          "max": 320
+        }
+      },
+      "R2": {
+        "records_evaluated": 5034616,
+        "records_changed": 4289038,
+        "records_changed_pct": 85.191,
+        "distinct_representations": 4287470,
+        "distinct_reduction_count": 114539,
+        "distinct_reduction_pct": 2.602,
+        "singleton_representations": 4001914,
+        "singleton_pct": 93.3398,
+        "repeated_representations": 285556,
+        "repeated_pct": 6.6602,
+        "max_frequency": 397,
+        "frequency_thresholds": {
+          "ge_2": 285556,
+          "ge_5": 42934,
+          "ge_10": 13885,
+          "ge_100": 60
+        },
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p90": 1.0,
+          "p95": 2.0,
+          "p99": 5.0,
+          "p99.9": 22.0,
+          "max": 397
+        }
+      },
+      "R3": {
+        "records_evaluated": 5034616,
+        "records_changed": 0,
+        "records_changed_pct": 0.0,
+        "distinct_representations": 4402009,
+        "distinct_reduction_count": 0,
+        "distinct_reduction_pct": 0.0,
+        "singleton_representations": 4162230,
+        "singleton_pct": 94.553,
+        "repeated_representations": 239779,
+        "repeated_pct": 5.447,
+        "max_frequency": 320,
+        "frequency_thresholds": {
+          "ge_2": 239779,
+          "ge_5": 38505,
+          "ge_10": 11838,
+          "ge_100": 32
+        },
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p90": 1.0,
+          "p95": 2.0,
+          "p99": 4.0,
+          "p99.9": 20.0,
+          "max": 320
+        }
+      },
+      "R4": {
+        "records_evaluated": 5034616,
+        "records_changed": 0,
+        "records_changed_pct": 0.0,
+        "distinct_representations": 4402009,
+        "distinct_reduction_count": 0,
+        "distinct_reduction_pct": 0.0,
+        "singleton_representations": 4162230,
+        "singleton_pct": 94.553,
+        "repeated_representations": 239779,
+        "repeated_pct": 5.447,
+        "max_frequency": 320,
+        "frequency_thresholds": {
+          "ge_2": 239779,
+          "ge_5": 38505,
+          "ge_10": 11838,
+          "ge_100": 32
+        },
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p90": 1.0,
+          "p95": 2.0,
+          "p99": 4.0,
+          "p99.9": 20.0,
+          "max": 320
+        }
+      },
+      "R5": {
+        "records_evaluated": 5034616,
+        "records_changed": 4289038,
+        "records_changed_pct": 85.191,
+        "distinct_representations": 4287470,
+        "distinct_reduction_count": 114539,
+        "distinct_reduction_pct": 2.602,
+        "singleton_representations": 4001914,
+        "singleton_pct": 93.3398,
+        "repeated_representations": 285556,
+        "repeated_pct": 6.6602,
+        "max_frequency": 397,
+        "frequency_thresholds": {
+          "ge_2": 285556,
+          "ge_5": 42934,
+          "ge_10": 13885,
+          "ge_100": 60
+        },
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p90": 1.0,
+          "p95": 2.0,
+          "p99": 5.0,
+          "p99.9": 22.0,
+          "max": 397
+        }
+      },
+      "R6": {
+        "records_evaluated": 5034616,
+        "records_changed": 4289038,
+        "records_changed_pct": 85.191,
+        "distinct_representations": 4287470,
+        "distinct_reduction_count": 114539,
+        "distinct_reduction_pct": 2.602,
+        "singleton_representations": 4001914,
+        "singleton_pct": 93.3398,
+        "repeated_representations": 285556,
+        "repeated_pct": 6.6602,
+        "max_frequency": 397,
+        "frequency_thresholds": {
+          "ge_2": 285556,
+          "ge_5": 42934,
+          "ge_10": 13885,
+          "ge_100": 60
+        },
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p90": 1.0,
+          "p95": 2.0,
+          "p99": 5.0,
+          "p99.9": 22.0,
+          "max": 397
+        }
+      },
+      "R7": {
+        "records_evaluated": 5034616,
+        "records_changed": 4289038,
+        "records_changed_pct": 85.191,
+        "distinct_representations": 4287470,
+        "distinct_reduction_count": 114539,
+        "distinct_reduction_pct": 2.602,
+        "singleton_representations": 4001914,
+        "singleton_pct": 93.3398,
+        "repeated_representations": 285556,
+        "repeated_pct": 6.6602,
+        "max_frequency": 397,
+        "frequency_thresholds": {
+          "ge_2": 285556,
+          "ge_5": 42934,
+          "ge_10": 13885,
+          "ge_100": 60
+        },
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p90": 1.0,
+          "p95": 2.0,
+          "p99": 5.0,
+          "p99.9": 22.0,
+          "max": 397
+        }
+      },
+      "R8": {
+        "records_evaluated": 5034616,
+        "records_changed": 4289070,
+        "records_changed_pct": 85.1916,
+        "distinct_representations": 4192965,
+        "distinct_reduction_count": 209044,
+        "distinct_reduction_pct": 4.7488,
+        "singleton_representations": 3865236,
+        "singleton_pct": 92.1838,
+        "repeated_representations": 327729,
+        "repeated_pct": 7.8162,
+        "max_frequency": 464,
+        "frequency_thresholds": {
+          "ge_2": 327729,
+          "ge_5": 46796,
+          "ge_10": 14735,
+          "ge_100": 99
+        },
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p90": 1.0,
+          "p95": 2.0,
+          "p99": 5.0,
+          "p99.9": 23.0,
+          "max": 464
+        }
+      },
+      "R9": {
+        "records_evaluated": 5034616,
+        "records_changed": 4548076,
+        "records_changed_pct": 90.3361,
+        "distinct_representations": 4075048,
+        "distinct_reduction_count": 326961,
+        "distinct_reduction_pct": 7.4275,
+        "singleton_representations": 3699492,
+        "singleton_pct": 90.784,
+        "repeated_representations": 375556,
+        "repeated_pct": 9.216,
+        "max_frequency": 498,
+        "frequency_thresholds": {
+          "ge_2": 375556,
+          "ge_5": 52209,
+          "ge_10": 16192,
+          "ge_100": 181
+        },
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p90": 1.0,
+          "p95": 2.0,
+          "p99": 5.0,
+          "p99.9": 25.0,
+          "max": 498
+        }
+      },
+      "R10": {
+        "records_evaluated": 5034616,
+        "records_changed": 5028261,
+        "records_changed_pct": 99.8738,
+        "distinct_representations": 3998029,
+        "distinct_reduction_count": 403980,
+        "distinct_reduction_pct": 9.1772,
+        "singleton_representations": 3590427,
+        "singleton_pct": 89.8049,
+        "repeated_representations": 407602,
+        "repeated_pct": 10.1951,
+        "max_frequency": 612,
+        "frequency_thresholds": {
+          "ge_2": 407602,
+          "ge_5": 55862,
+          "ge_10": 16912,
+          "ge_100": 215
+        },
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p90": 2.0,
+          "p95": 2.0,
+          "p99": 5.0,
+          "p99.9": 26.0,
+          "max": 612
+        }
+      },
+      "R11": {
+        "records_evaluated": 5034616,
+        "records_changed": 762116,
+        "records_changed_pct": 15.1375,
+        "distinct_representations": 4363999,
+        "distinct_reduction_count": 38010,
+        "distinct_reduction_pct": 0.8635,
+        "singleton_representations": 4109047,
+        "singleton_pct": 94.1578,
+        "repeated_representations": 254952,
+        "repeated_pct": 5.8422,
+        "max_frequency": 338,
+        "frequency_thresholds": {
+          "ge_2": 254952,
+          "ge_5": 39981,
+          "ge_10": 12626,
+          "ge_100": 35
+        },
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p90": 1.0,
+          "p95": 2.0,
+          "p99": 4.0,
+          "p99.9": 21.0,
+          "max": 338
+        }
+      }
+    },
+    "s3": {
+      "R0": {
+        "records_evaluated": 5285603,
+        "records_changed": 0,
+        "records_changed_pct": 0.0,
+        "distinct_representations": 4651609,
+        "distinct_reduction_count": 0,
+        "distinct_reduction_pct": 0.0,
+        "singleton_representations": 4393333,
+        "singleton_pct": 94.4476,
+        "repeated_representations": 258276,
+        "repeated_pct": 5.5524,
+        "max_frequency": 421,
+        "frequency_thresholds": {
+          "ge_2": 258276,
+          "ge_5": 34348,
+          "ge_10": 11453,
+          "ge_100": 101
+        },
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p90": 1.0,
+          "p95": 2.0,
+          "p99": 4.0,
+          "p99.9": 17.0,
+          "max": 421
+        }
+      },
+      "R1": {
+        "records_evaluated": 5285603,
+        "records_changed": 0,
+        "records_changed_pct": 0.0,
+        "distinct_representations": 4651609,
+        "distinct_reduction_count": 0,
+        "distinct_reduction_pct": 0.0,
+        "singleton_representations": 4393333,
+        "singleton_pct": 94.4476,
+        "repeated_representations": 258276,
+        "repeated_pct": 5.5524,
+        "max_frequency": 421,
+        "frequency_thresholds": {
+          "ge_2": 258276,
+          "ge_5": 34348,
+          "ge_10": 11453,
+          "ge_100": 101
+        },
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p90": 1.0,
+          "p95": 2.0,
+          "p99": 4.0,
+          "p99.9": 17.0,
+          "max": 421
+        }
+      },
+      "R2": {
+        "records_evaluated": 5285603,
+        "records_changed": 4711328,
+        "records_changed_pct": 89.1351,
+        "distinct_representations": 4579083,
+        "distinct_reduction_count": 72526,
+        "distinct_reduction_pct": 1.5592,
+        "singleton_representations": 4294088,
+        "singleton_pct": 93.7762,
+        "repeated_representations": 284995,
+        "repeated_pct": 6.2238,
+        "max_frequency": 421,
+        "frequency_thresholds": {
+          "ge_2": 284995,
+          "ge_5": 38222,
+          "ge_10": 12565,
+          "ge_100": 128
+        },
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p90": 1.0,
+          "p95": 2.0,
+          "p99": 4.0,
+          "p99.9": 19.0,
+          "max": 421
+        }
+      },
+      "R3": {
+        "records_evaluated": 5285603,
+        "records_changed": 0,
+        "records_changed_pct": 0.0,
+        "distinct_representations": 4651609,
+        "distinct_reduction_count": 0,
+        "distinct_reduction_pct": 0.0,
+        "singleton_representations": 4393333,
+        "singleton_pct": 94.4476,
+        "repeated_representations": 258276,
+        "repeated_pct": 5.5524,
+        "max_frequency": 421,
+        "frequency_thresholds": {
+          "ge_2": 258276,
+          "ge_5": 34348,
+          "ge_10": 11453,
+          "ge_100": 101
+        },
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p90": 1.0,
+          "p95": 2.0,
+          "p99": 4.0,
+          "p99.9": 17.0,
+          "max": 421
+        }
+      },
+      "R4": {
+        "records_evaluated": 5285603,
+        "records_changed": 0,
+        "records_changed_pct": 0.0,
+        "distinct_representations": 4651609,
+        "distinct_reduction_count": 0,
+        "distinct_reduction_pct": 0.0,
+        "singleton_representations": 4393333,
+        "singleton_pct": 94.4476,
+        "repeated_representations": 258276,
+        "repeated_pct": 5.5524,
+        "max_frequency": 421,
+        "frequency_thresholds": {
+          "ge_2": 258276,
+          "ge_5": 34348,
+          "ge_10": 11453,
+          "ge_100": 101
+        },
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p90": 1.0,
+          "p95": 2.0,
+          "p99": 4.0,
+          "p99.9": 17.0,
+          "max": 421
+        }
+      },
+      "R5": {
+        "records_evaluated": 5285603,
+        "records_changed": 4711328,
+        "records_changed_pct": 89.1351,
+        "distinct_representations": 4579083,
+        "distinct_reduction_count": 72526,
+        "distinct_reduction_pct": 1.5592,
+        "singleton_representations": 4294088,
+        "singleton_pct": 93.7762,
+        "repeated_representations": 284995,
+        "repeated_pct": 6.2238,
+        "max_frequency": 421,
+        "frequency_thresholds": {
+          "ge_2": 284995,
+          "ge_5": 38222,
+          "ge_10": 12565,
+          "ge_100": 128
+        },
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p90": 1.0,
+          "p95": 2.0,
+          "p99": 4.0,
+          "p99.9": 19.0,
+          "max": 421
+        }
+      },
+      "R6": {
+        "records_evaluated": 5285603,
+        "records_changed": 4711328,
+        "records_changed_pct": 89.1351,
+        "distinct_representations": 4579083,
+        "distinct_reduction_count": 72526,
+        "distinct_reduction_pct": 1.5592,
+        "singleton_representations": 4294088,
+        "singleton_pct": 93.7762,
+        "repeated_representations": 284995,
+        "repeated_pct": 6.2238,
+        "max_frequency": 421,
+        "frequency_thresholds": {
+          "ge_2": 284995,
+          "ge_5": 38222,
+          "ge_10": 12565,
+          "ge_100": 128
+        },
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p90": 1.0,
+          "p95": 2.0,
+          "p99": 4.0,
+          "p99.9": 19.0,
+          "max": 421
+        }
+      },
+      "R7": {
+        "records_evaluated": 5285603,
+        "records_changed": 4711328,
+        "records_changed_pct": 89.1351,
+        "distinct_representations": 4579083,
+        "distinct_reduction_count": 72526,
+        "distinct_reduction_pct": 1.5592,
+        "singleton_representations": 4294088,
+        "singleton_pct": 93.7762,
+        "repeated_representations": 284995,
+        "repeated_pct": 6.2238,
+        "max_frequency": 421,
+        "frequency_thresholds": {
+          "ge_2": 284995,
+          "ge_5": 38222,
+          "ge_10": 12565,
+          "ge_100": 128
+        },
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p90": 1.0,
+          "p95": 2.0,
+          "p99": 4.0,
+          "p99.9": 19.0,
+          "max": 421
+        }
+      },
+      "R8": {
+        "records_evaluated": 5285603,
+        "records_changed": 4711350,
+        "records_changed_pct": 89.1355,
+        "distinct_representations": 4473473,
+        "distinct_reduction_count": 178136,
+        "distinct_reduction_pct": 3.8296,
+        "singleton_representations": 4146785,
+        "singleton_pct": 92.6972,
+        "repeated_representations": 326688,
+        "repeated_pct": 7.3028,
+        "max_frequency": 462,
+        "frequency_thresholds": {
+          "ge_2": 326688,
+          "ge_5": 43930,
+          "ge_10": 13920,
+          "ge_100": 164
+        },
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p90": 1.0,
+          "p95": 2.0,
+          "p99": 4.0,
+          "p99.9": 21.0,
+          "max": 462
+        }
+      },
+      "R9": {
+        "records_evaluated": 5285603,
+        "records_changed": 4955007,
+        "records_changed_pct": 93.7453,
+        "distinct_representations": 4343048,
+        "distinct_reduction_count": 308561,
+        "distinct_reduction_pct": 6.6334,
+        "singleton_representations": 3965613,
+        "singleton_pct": 91.3094,
+        "repeated_representations": 377435,
+        "repeated_pct": 8.6906,
+        "max_frequency": 488,
+        "frequency_thresholds": {
+          "ge_2": 377435,
+          "ge_5": 50172,
+          "ge_10": 15813,
+          "ge_100": 224
+        },
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p90": 1.0,
+          "p95": 2.0,
+          "p99": 5.0,
+          "p99.9": 22.0,
+          "max": 488
+        }
+      },
+      "R10": {
+        "records_evaluated": 5285603,
+        "records_changed": 5278465,
+        "records_changed_pct": 99.865,
+        "distinct_representations": 4251359,
+        "distinct_reduction_count": 400250,
+        "distinct_reduction_pct": 8.6045,
+        "singleton_representations": 3839214,
+        "singleton_pct": 90.3056,
+        "repeated_representations": 412145,
+        "repeated_pct": 9.6944,
+        "max_frequency": 595,
+        "frequency_thresholds": {
+          "ge_2": 412145,
+          "ge_5": 54544,
+          "ge_10": 17378,
+          "ge_100": 278
+        },
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p90": 1.0,
+          "p95": 2.0,
+          "p99": 5.0,
+          "p99.9": 24.0,
+          "max": 595
+        }
+      },
+      "R11": {
+        "records_evaluated": 5285603,
+        "records_changed": 603493,
+        "records_changed_pct": 11.4177,
+        "distinct_representations": 4605439,
+        "distinct_reduction_count": 46170,
+        "distinct_reduction_pct": 0.9926,
+        "singleton_representations": 4330279,
+        "singleton_pct": 94.0253,
+        "repeated_representations": 275160,
+        "repeated_pct": 5.9747,
+        "max_frequency": 430,
+        "frequency_thresholds": {
+          "ge_2": 275160,
+          "ge_5": 36655,
+          "ge_10": 12222,
+          "ge_100": 118
+        },
+        "collision_percentiles": {
+          "p50": 1.0,
+          "p90": 1.0,
+          "p95": 2.0,
+          "p99": 4.0,
+          "p99.9": 18.0,
+          "max": 430
+        }
+      }
+    }
+  },
+  "ground_truth_positive_link_agreement": {
+    "S1_to_S2": {
+      "total_links_evaluated": 3693619,
+      "representations": {
+        "R0": {
+          "agreement_count": 174617,
+          "agreement_pct": 4.7275,
+          "disagreement_count": 3519002,
+          "disagreement_pct": 95.2725,
+          "absolute_diff_vs_R0_pp": -0.0,
+          "relative_diff_vs_R0_pct": 0.0
+        },
+        "R1": {
+          "agreement_count": 174617,
+          "agreement_pct": 4.7275,
+          "disagreement_count": 3519002,
+          "disagreement_pct": 95.2725,
+          "absolute_diff_vs_R0_pp": -0.0,
+          "relative_diff_vs_R0_pct": 0.0
+        },
+        "R2": {
+          "agreement_count": 407332,
+          "agreement_pct": 11.028,
+          "disagreement_count": 3286287,
+          "disagreement_pct": 88.972,
+          "absolute_diff_vs_R0_pp": 6.3005,
+          "relative_diff_vs_R0_pct": 133.2717
+        },
+        "R3": {
+          "agreement_count": 174617,
+          "agreement_pct": 4.7275,
+          "disagreement_count": 3519002,
+          "disagreement_pct": 95.2725,
+          "absolute_diff_vs_R0_pp": -0.0,
+          "relative_diff_vs_R0_pct": 0.0
+        },
+        "R4": {
+          "agreement_count": 174617,
+          "agreement_pct": 4.7275,
+          "disagreement_count": 3519002,
+          "disagreement_pct": 95.2725,
+          "absolute_diff_vs_R0_pp": -0.0,
+          "relative_diff_vs_R0_pct": 0.0
+        },
+        "R5": {
+          "agreement_count": 407332,
+          "agreement_pct": 11.028,
+          "disagreement_count": 3286287,
+          "disagreement_pct": 88.972,
+          "absolute_diff_vs_R0_pp": 6.3005,
+          "relative_diff_vs_R0_pct": 133.2717
+        },
+        "R6": {
+          "agreement_count": 407332,
+          "agreement_pct": 11.028,
+          "disagreement_count": 3286287,
+          "disagreement_pct": 88.972,
+          "absolute_diff_vs_R0_pp": 6.3005,
+          "relative_diff_vs_R0_pct": 133.2717
+        },
+        "R7": {
+          "agreement_count": 407332,
+          "agreement_pct": 11.028,
+          "disagreement_count": 3286287,
+          "disagreement_pct": 88.972,
+          "absolute_diff_vs_R0_pp": 6.3005,
+          "relative_diff_vs_R0_pct": 133.2717
+        },
+        "R8": {
+          "agreement_count": 577678,
+          "agreement_pct": 15.6399,
+          "disagreement_count": 3115941,
+          "disagreement_pct": 84.3601,
+          "absolute_diff_vs_R0_pp": 10.9124,
+          "relative_diff_vs_R0_pct": 230.8258
+        },
+        "R9": {
+          "agreement_count": 735888,
+          "agreement_pct": 19.9232,
+          "disagreement_count": 2957731,
+          "disagreement_pct": 80.0768,
+          "absolute_diff_vs_R0_pp": 15.1957,
+          "relative_diff_vs_R0_pct": 321.4298
+        },
+        "R10": {
+          "agreement_count": 836796,
+          "agreement_pct": 22.6552,
+          "disagreement_count": 2856823,
+          "disagreement_pct": 77.3448,
+          "absolute_diff_vs_R0_pp": 17.9277,
+          "relative_diff_vs_R0_pct": 379.2179
+        },
+        "R11": {
+          "agreement_count": 272136,
+          "agreement_pct": 7.3677,
+          "disagreement_count": 3421483,
+          "disagreement_pct": 92.6323,
+          "absolute_diff_vs_R0_pp": 2.6402,
+          "relative_diff_vs_R0_pct": 55.8474
+        }
+      }
+    },
+    "S1_to_S3": {
+      "total_links_evaluated": 3944746,
+      "representations": {
+        "R0": {
+          "agreement_count": 179501,
+          "agreement_pct": 4.5504,
+          "disagreement_count": 3765245,
+          "disagreement_pct": 95.4496,
+          "absolute_diff_vs_R0_pp": 0.0,
+          "relative_diff_vs_R0_pct": 0.0
+        },
+        "R1": {
+          "agreement_count": 179501,
+          "agreement_pct": 4.5504,
+          "disagreement_count": 3765245,
+          "disagreement_pct": 95.4496,
+          "absolute_diff_vs_R0_pp": 0.0,
+          "relative_diff_vs_R0_pct": 0.0
+        },
+        "R2": {
+          "agreement_count": 413693,
+          "agreement_pct": 10.4872,
+          "disagreement_count": 3531053,
+          "disagreement_pct": 89.5128,
+          "absolute_diff_vs_R0_pp": 5.9368,
+          "relative_diff_vs_R0_pct": 130.4684
+        },
+        "R3": {
+          "agreement_count": 179501,
+          "agreement_pct": 4.5504,
+          "disagreement_count": 3765245,
+          "disagreement_pct": 95.4496,
+          "absolute_diff_vs_R0_pp": 0.0,
+          "relative_diff_vs_R0_pct": 0.0
+        },
+        "R4": {
+          "agreement_count": 179501,
+          "agreement_pct": 4.5504,
+          "disagreement_count": 3765245,
+          "disagreement_pct": 95.4496,
+          "absolute_diff_vs_R0_pp": 0.0,
+          "relative_diff_vs_R0_pct": 0.0
+        },
+        "R5": {
+          "agreement_count": 413693,
+          "agreement_pct": 10.4872,
+          "disagreement_count": 3531053,
+          "disagreement_pct": 89.5128,
+          "absolute_diff_vs_R0_pp": 5.9368,
+          "relative_diff_vs_R0_pct": 130.4684
+        },
+        "R6": {
+          "agreement_count": 413693,
+          "agreement_pct": 10.4872,
+          "disagreement_count": 3531053,
+          "disagreement_pct": 89.5128,
+          "absolute_diff_vs_R0_pp": 5.9368,
+          "relative_diff_vs_R0_pct": 130.4684
+        },
+        "R7": {
+          "agreement_count": 413693,
+          "agreement_pct": 10.4872,
+          "disagreement_count": 3531053,
+          "disagreement_pct": 89.5128,
+          "absolute_diff_vs_R0_pp": 5.9368,
+          "relative_diff_vs_R0_pct": 130.4684
+        },
+        "R8": {
+          "agreement_count": 626972,
+          "agreement_pct": 15.8938,
+          "disagreement_count": 3317774,
+          "disagreement_pct": 84.1062,
+          "absolute_diff_vs_R0_pp": 11.3434,
+          "relative_diff_vs_R0_pct": 249.2861
+        },
+        "R9": {
+          "agreement_count": 794487,
+          "agreement_pct": 20.1404,
+          "disagreement_count": 3150259,
+          "disagreement_pct": 79.8596,
+          "absolute_diff_vs_R0_pp": 15.59,
+          "relative_diff_vs_R0_pct": 342.6087
+        },
+        "R10": {
+          "agreement_count": 915748,
+          "agreement_pct": 23.2144,
+          "disagreement_count": 3028998,
+          "disagreement_pct": 76.7856,
+          "absolute_diff_vs_R0_pp": 18.664,
+          "relative_diff_vs_R0_pct": 410.1632
+        },
+        "R11": {
+          "agreement_count": 312150,
+          "agreement_pct": 7.9131,
+          "disagreement_count": 3632596,
+          "disagreement_pct": 92.0869,
+          "absolute_diff_vs_R0_pp": 3.3627,
+          "relative_diff_vs_R0_pct": 73.8988
+        }
+      }
+    }
+  },
+  "transformation_recovery": {
+    "S1_to_S2": {
+      "still_unequal": {
+        "link_count": 2759304,
+        "percentage": 74.7046
+      },
+      "R2_casefold": {
+        "link_count": 232715,
+        "percentage": 6.3005
+      },
+      "R0_raw_equal": {
+        "link_count": 174617,
+        "percentage": 4.7275
+      },
+      "R8_whitespace_collapse": {
+        "link_count": 170346,
+        "percentage": 4.6119
+      },
+      "R9_punctuation_insensitive": {
+        "link_count": 158210,
+        "percentage": 4.2833
+      },
+      "R10_compact": {
+        "link_count": 100908,
+        "percentage": 2.732
+      },
+      "R11_diacritic": {
+        "link_count": 97519,
+        "percentage": 2.6402
+      }
+    },
+    "S1_to_S3": {
+      "still_unequal": {
+        "link_count": 2896349,
+        "percentage": 73.423
+      },
+      "R2_casefold": {
+        "link_count": 234192,
+        "percentage": 5.9368
+      },
+      "R8_whitespace_collapse": {
+        "link_count": 213279,
+        "percentage": 5.4067
+      },
+      "R0_raw_equal": {
+        "link_count": 179501,
+        "percentage": 4.5504
+      },
+      "R9_punctuation_insensitive": {
+        "link_count": 167515,
+        "percentage": 4.2465
+      },
+      "R11_diacritic": {
+        "link_count": 132649,
+        "percentage": 3.3627
+      },
+      "R10_compact": {
+        "link_count": 121261,
+        "percentage": 3.074
+      }
+    }
+  },
+  "country_agreement": {
+    "S1_to_S2": {
+      "US": {
+        "total_links": 2213074,
+        "R0_agree": 135060,
+        "R0_pct": 6.1028,
+        "R5_agree": 313088,
+        "R5_pct": 14.1472,
+        "R7_agree": 313088,
+        "R7_pct": 14.1472,
+        "R8_agree": 425914,
+        "R8_pct": 19.2454,
+        "R9_agree": 540991,
+        "R9_pct": 24.4452,
+        "R10_agree": 609800,
+        "R10_pct": 27.5544
+      },
+      "India": {
+        "total_links": 1480545,
+        "R0_agree": 39557,
+        "R0_pct": 2.6718,
+        "R5_agree": 94244,
+        "R5_pct": 6.3655,
+        "R7_agree": 94244,
+        "R7_pct": 6.3655,
+        "R8_agree": 151764,
+        "R8_pct": 10.2505,
+        "R9_agree": 194897,
+        "R9_pct": 13.1639,
+        "R10_agree": 226996,
+        "R10_pct": 15.3319
+      }
+    },
+    "S1_to_S3": {
+      "US": {
+        "total_links": 2365448,
+        "R0_agree": 136109,
+        "R0_pct": 5.754,
+        "R5_agree": 308350,
+        "R5_pct": 13.0356,
+        "R7_agree": 308350,
+        "R7_pct": 13.0356,
+        "R8_agree": 445677,
+        "R8_pct": 18.8411,
+        "R9_agree": 563709,
+        "R9_pct": 23.831,
+        "R10_agree": 644171,
+        "R10_pct": 27.2325
+      },
+      "India": {
+        "total_links": 1579298,
+        "R0_agree": 43392,
+        "R0_pct": 2.7475,
+        "R5_agree": 105343,
+        "R5_pct": 6.6702,
+        "R7_agree": 105343,
+        "R7_pct": 6.6702,
+        "R8_agree": 181295,
+        "R8_pct": 11.4795,
+        "R9_agree": 230778,
+        "R9_pct": 14.6127,
+        "R10_agree": 271577,
+        "R10_pct": 17.1961
+      }
+    }
+  },
+  "script_agreement": {
+    "S1_to_S2": {
+      "Latin": {
+        "total_links": 3693619,
+        "R0_agree": 174617,
+        "R0_pct": 4.7275,
+        "R5_agree": 407332,
+        "R5_pct": 11.028,
+        "R7_agree": 407332,
+        "R7_pct": 11.028,
+        "R9_agree": 735888,
+        "R9_pct": 19.9232,
+        "R10_agree": 836796,
+        "R10_pct": 22.6552
+      }
+    },
+    "S1_to_S3": {
+      "Latin": {
+        "total_links": 3944746,
+        "R0_agree": 179501,
+        "R0_pct": 4.5504,
+        "R5_agree": 413693,
+        "R5_pct": 10.4872,
+        "R7_agree": 413693,
+        "R7_pct": 10.4872,
+        "R9_agree": 794487,
+        "R9_pct": 20.1404,
+        "R10_agree": 915748,
+        "R10_pct": 23.2144
+      }
+    }
+  },
+  "cross_script_signals": {
+    "S1_to_S2": [
+      {
+        "s1_script": "Latin",
+        "matched_script": "Devanagari",
+        "link_count": 187215,
+        "percentage": 5.0686
+      },
+      {
+        "s1_script": "Latin",
+        "matched_script": "Telugu",
+        "link_count": 27373,
+        "percentage": 0.7411
+      },
+      {
+        "s1_script": "Latin",
+        "matched_script": "Kannada",
+        "link_count": 25896,
+        "percentage": 0.7011
+      },
+      {
+        "s1_script": "Latin",
+        "matched_script": "Tamil",
+        "link_count": 23570,
+        "percentage": 0.6381
+      },
+      {
+        "s1_script": "Latin",
+        "matched_script": "Gujarati",
+        "link_count": 21523,
+        "percentage": 0.5827
+      },
+      {
+        "s1_script": "Latin",
+        "matched_script": "Bengali",
+        "link_count": 21391,
+        "percentage": 0.5791
+      },
+      {
+        "s1_script": "Latin",
+        "matched_script": "Mixed",
+        "link_count": 14466,
+        "percentage": 0.3916
+      },
+      {
+        "s1_script": "Latin",
+        "matched_script": "Malayalam",
+        "link_count": 13147,
+        "percentage": 0.3559
+      },
+      {
+        "s1_script": "Latin",
+        "matched_script": "Other",
+        "link_count": 9867,
+        "percentage": 0.2671
+      }
+    ],
+    "S1_to_S3": [
+      {
+        "s1_script": "Latin",
+        "matched_script": "Devanagari",
+        "link_count": 102579,
+        "percentage": 2.6004
+      },
+      {
+        "s1_script": "Latin",
+        "matched_script": "Mixed",
+        "link_count": 25882,
+        "percentage": 0.6561
+      },
+      {
+        "s1_script": "Latin",
+        "matched_script": "Telugu",
+        "link_count": 14872,
+        "percentage": 0.377
+      },
+      {
+        "s1_script": "Latin",
+        "matched_script": "Kannada",
+        "link_count": 14322,
+        "percentage": 0.3631
+      },
+      {
+        "s1_script": "Latin",
+        "matched_script": "Tamil",
+        "link_count": 12871,
+        "percentage": 0.3263
+      },
+      {
+        "s1_script": "Latin",
+        "matched_script": "Bengali",
+        "link_count": 11882,
+        "percentage": 0.3012
+      },
+      {
+        "s1_script": "Latin",
+        "matched_script": "Gujarati",
+        "link_count": 11655,
+        "percentage": 0.2955
+      },
+      {
+        "s1_script": "Latin",
+        "matched_script": "Malayalam",
+        "link_count": 7191,
+        "percentage": 0.1823
+      },
+      {
+        "s1_script": "Latin",
+        "matched_script": "Other",
+        "link_count": 5538,
+        "percentage": 0.1404
+      }
+    ]
+  },
+  "name_length_analysis": {
+    "S1_to_S2": {
+      "1-5": {
+        "total_links": 10427,
+        "R0_agree": 3509,
+        "R0_pct": 33.653,
+        "R5_agree": 4322,
+        "R5_pct": 41.4501,
+        "R7_agree": 4322,
+        "R7_pct": 41.4501,
+        "R8_agree": 4325,
+        "R8_pct": 41.4789,
+        "R9_agree": 4478,
+        "R9_pct": 42.9462,
+        "R10_agree": 4550,
+        "R10_pct": 43.6367
+      },
+      "6-10": {
+        "total_links": 105880,
+        "R0_agree": 21088,
+        "R0_pct": 19.9169,
+        "R5_agree": 29067,
+        "R5_pct": 27.4528,
+        "R7_agree": 29067,
+        "R7_pct": 27.4528,
+        "R8_agree": 33856,
+        "R8_pct": 31.9758,
+        "R9_agree": 38588,
+        "R9_pct": 36.445,
+        "R10_agree": 42149,
+        "R10_pct": 39.8083
+      },
+      "11-20": {
+        "total_links": 1163957,
+        "R0_agree": 93450,
+        "R0_pct": 8.0286,
+        "R5_agree": 174238,
+        "R5_pct": 14.9695,
+        "R7_agree": 174238,
+        "R7_pct": 14.9695,
+        "R8_agree": 234497,
+        "R8_pct": 20.1465,
+        "R9_agree": 287767,
+        "R9_pct": 24.7232,
+        "R10_agree": 324575,
+        "R10_pct": 27.8855
+      },
+      "21-40": {
+        "total_links": 2347520,
+        "R0_agree": 54970,
+        "R0_pct": 2.3416,
+        "R5_agree": 194200,
+        "R5_pct": 8.2726,
+        "R7_agree": 194200,
+        "R7_pct": 8.2726,
+        "R8_agree": 296575,
+        "R8_pct": 12.6335,
+        "R9_agree": 394202,
+        "R9_pct": 16.7923,
+        "R10_agree": 452992,
+        "R10_pct": 19.2966
+      },
+      "41-80": {
+        "total_links": 65804,
+        "R0_agree": 1599,
+        "R0_pct": 2.4299,
+        "R5_agree": 5502,
+        "R5_pct": 8.3612,
+        "R7_agree": 5502,
+        "R7_pct": 8.3612,
+        "R8_agree": 8420,
+        "R8_pct": 12.7956,
+        "R9_agree": 10846,
+        "R9_pct": 16.4823,
+        "R10_agree": 12522,
+        "R10_pct": 19.0292
+      },
+      "81+": {
+        "total_links": 31,
+        "R0_agree": 1,
+        "R0_pct": 3.2258,
+        "R5_agree": 3,
+        "R5_pct": 9.6774,
+        "R7_agree": 3,
+        "R7_pct": 9.6774,
+        "R8_agree": 5,
+        "R8_pct": 16.129,
+        "R9_agree": 7,
+        "R9_pct": 22.5806,
+        "R10_agree": 8,
+        "R10_pct": 25.8065
+      }
+    },
+    "S1_to_S3": {
+      "1-5": {
+        "total_links": 11069,
+        "R0_agree": 3643,
+        "R0_pct": 32.9117,
+        "R5_agree": 4451,
+        "R5_pct": 40.2114,
+        "R7_agree": 4451,
+        "R7_pct": 40.2114,
+        "R8_agree": 4455,
+        "R8_pct": 40.2475,
+        "R9_agree": 4629,
+        "R9_pct": 41.8195,
+        "R10_agree": 4706,
+        "R10_pct": 42.5151
+      },
+      "6-10": {
+        "total_links": 112751,
+        "R0_agree": 21140,
+        "R0_pct": 18.7493,
+        "R5_agree": 28885,
+        "R5_pct": 25.6184,
+        "R7_agree": 28885,
+        "R7_pct": 25.6184,
+        "R8_agree": 34709,
+        "R8_pct": 30.7838,
+        "R9_agree": 39629,
+        "R9_pct": 35.1474,
+        "R10_agree": 43708,
+        "R10_pct": 38.7651
+      },
+      "11-20": {
+        "total_links": 1243615,
+        "R0_agree": 94613,
+        "R0_pct": 7.6079,
+        "R5_agree": 174621,
+        "R5_pct": 14.0414,
+        "R7_agree": 174621,
+        "R7_pct": 14.0414,
+        "R8_agree": 248507,
+        "R8_pct": 19.9826,
+        "R9_agree": 304445,
+        "R9_pct": 24.4806,
+        "R10_agree": 347087,
+        "R10_pct": 27.9095
+      },
+      "21-40": {
+        "total_links": 2506877,
+        "R0_agree": 58516,
+        "R0_pct": 2.3342,
+        "R5_agree": 200244,
+        "R5_pct": 7.9878,
+        "R7_agree": 200244,
+        "R7_pct": 7.9878,
+        "R8_agree": 330129,
+        "R8_pct": 13.1689,
+        "R9_agree": 433973,
+        "R9_pct": 17.3113,
+        "R10_agree": 506346,
+        "R10_pct": 20.1983
+      },
+      "41-80": {
+        "total_links": 70397,
+        "R0_agree": 1589,
+        "R0_pct": 2.2572,
+        "R5_agree": 5489,
+        "R5_pct": 7.7972,
+        "R7_agree": 5489,
+        "R7_pct": 7.7972,
+        "R8_agree": 9169,
+        "R8_pct": 13.0247,
+        "R9_agree": 11808,
+        "R9_pct": 16.7734,
+        "R10_agree": 13898,
+        "R10_pct": 19.7423
+      },
+      "81+": {
+        "total_links": 37,
+        "R0_agree": 0,
+        "R0_pct": 0.0,
+        "R5_agree": 3,
+        "R5_pct": 8.1081,
+        "R7_agree": 3,
+        "R7_pct": 8.1081,
+        "R8_agree": 3,
+        "R8_pct": 8.1081,
+        "R9_agree": 3,
+        "R9_pct": 8.1081,
+        "R10_agree": 3,
+        "R10_pct": 8.1081
+      }
+    }
+  },
+  "high_frequency_names": {
+    "s1": [
+      {
+        "name": "Primary Care Group",
+        "frequency": 253,
+        "country_count": 1,
+        "countries": "US"
+      },
+      {
+        "name": "Ear Nose & Throat Group",
+        "frequency": 251,
+        "country_count": 1,
+        "countries": "US"
+      },
+      {
+        "name": "Pediatric Group",
+        "frequency": 222,
+        "country_count": 1,
+        "countries": "US"
+      },
+      {
+        "name": "Womens Health Group",
+        "frequency": 220,
+        "country_count": 1,
+        "countries": "US"
+      },
+      {
+        "name": "Physical Therapy Group",
+        "frequency": 218,
+        "country_count": 1,
+        "countries": "US"
+      },
+      {
+        "name": "Pediatric Dental Group",
+        "frequency": 216,
+        "country_count": 1,
+        "countries": "US"
+      },
+      {
+        "name": "Behavioral Health Group",
+        "frequency": 215,
+        "country_count": 1,
+        "countries": "US"
+      },
+      {
+        "name": "Chiropractic Group",
+        "frequency": 209,
+        "country_count": 1,
+        "countries": "US"
+      },
+      {
+        "name": "Orthopedic Group",
+        "frequency": 208,
+        "country_count": 1,
+        "countries": "US"
+      },
+      {
+        "name": "Eye Group",
+        "frequency": 207,
+        "country_count": 1,
+        "countries": "US"
+      }
+    ],
+    "s2": [
+      {
+        "name": "Primary Care",
+        "frequency": 320,
+        "country_count": 1,
+        "countries": "US"
+      },
+      {
+        "name": "Physical Therapy",
+        "frequency": 307,
+        "country_count": 1,
+        "countries": "US"
+      },
+      {
+        "name": "Womens Health",
+        "frequency": 297,
+        "country_count": 1,
+        "countries": "US"
+      },
+      {
+        "name": "Urgent Care",
+        "frequency": 297,
+        "country_count": 1,
+        "countries": "US"
+      },
+      {
+        "name": "Behavioral Health",
+        "frequency": 296,
+        "country_count": 1,
+        "countries": "US"
+      },
+      {
+        "name": "Internal Medicine",
+        "frequency": 288,
+        "country_count": 1,
+        "countries": "US"
+      },
+      {
+        "name": "Pediatric Dentistry",
+        "frequency": 274,
+        "country_count": 1,
+        "countries": "US"
+      },
+      {
+        "name": "earnosethroat.com",
+        "frequency": 269,
+        "country_count": 1,
+        "countries": "US"
+      },
+      {
+        "name": "Pediatric Dental",
+        "frequency": 268,
+        "country_count": 1,
+        "countries": "US"
+      },
+      {
+        "name": "Ear Nose & Throat",
+        "frequency": 220,
+        "country_count": 1,
+        "countries": "US"
+      }
+    ],
+    "s3": [
+      {
+        "name": "Primary Care",
+        "frequency": 421,
+        "country_count": 1,
+        "countries": "US"
+      },
+      {
+        "name": "Physical Therapy",
+        "frequency": 399,
+        "country_count": 1,
+        "countries": "US"
+      },
+      {
+        "name": "Pediatric Dental",
+        "frequency": 393,
+        "country_count": 1,
+        "countries": "US"
+      },
+      {
+        "name": "Womens Health",
+        "frequency": 379,
+        "country_count": 1,
+        "countries": "US"
+      },
+      {
+        "name": "Urgent Care",
+        "frequency": 377,
+        "country_count": 1,
+        "countries": "US"
+      },
+      {
+        "name": "Pediatric Dentistry",
+        "frequency": 361,
+        "country_count": 1,
+        "countries": "US"
+      },
+      {
+        "name": "Behavioral Health",
+        "frequency": 330,
+        "country_count": 1,
+        "countries": "US"
+      },
+      {
+        "name": "Pediatric",
+        "frequency": 321,
+        "country_count": 1,
+        "countries": "US"
+      },
+      {
+        "name": "Internal Medicine",
+        "frequency": 319,
+        "country_count": 1,
+        "countries": "US"
+      },
+      {
+        "name": "The Dent",
+        "frequency": 254,
+        "country_count": 1,
+        "countries": "US"
+      }
+    ]
+  },
+  "cross_source_representation_overlap": {
+    "R0": {
+      "s1_distinct": 1539229,
+      "s2_distinct": 4402009,
+      "s3_distinct": 4651609,
+      "s1_intersect_s2": 168382,
+      "s1_intersect_s3": 176687,
+      "s2_intersect_s3": 371391,
+      "s1_s2_s3_intersect": 59336
+    },
+    "R5": {
+      "s1_distinct": 1538804,
+      "s2_distinct": 4287470,
+      "s3_distinct": 4579083,
+      "s1_intersect_s2": 340036,
+      "s1_intersect_s3": 342735,
+      "s2_intersect_s3": 455485,
+      "s1_s2_s3_intersect": 120150
+    },
+    "R7": {
+      "s1_distinct": 1538804,
+      "s2_distinct": 4287470,
+      "s3_distinct": 4579083,
+      "s1_intersect_s2": 340036,
+      "s1_intersect_s3": 342735,
+      "s2_intersect_s3": 455485,
+      "s1_s2_s3_intersect": 120150
+    },
+    "R8": {
+      "s1_distinct": 1538804,
+      "s2_distinct": 4192965,
+      "s3_distinct": 4473473,
+      "s1_intersect_s2": 450937,
+      "s1_intersect_s3": 474990,
+      "s2_intersect_s3": 528922,
+      "s1_s2_s3_intersect": 186356
+    },
+    "R9": {
+      "s1_distinct": 1515975,
+      "s2_distinct": 4075048,
+      "s3_distinct": 4343048,
+      "s1_intersect_s2": 541269,
+      "s1_intersect_s3": 566677,
+      "s2_intersect_s3": 611731,
+      "s1_s2_s3_intersect": 251142
+    },
+    "R10": {
+      "s1_distinct": 1515786,
+      "s2_distinct": 3998029,
+      "s3_distinct": 4251359,
+      "s1_intersect_s2": 595187,
+      "s1_intersect_s3": 627819,
+      "s2_intersect_s3": 667977,
+      "s1_s2_s3_intersect": 296261
+    }
+  },
+  "legal_suffix_effect": {
+    "S1_to_S2": {
+      "total_links": 3693619,
+      "links_with_suffix": 2521442,
+      "raw_agree_in_suffix_subset": 59175,
+      "r5_agree_in_suffix_subset": 201104,
+      "stripped_agree_in_suffix_subset": 640321,
+      "newly_recovered_by_suffix_strip": 439217,
+      "recovery_gain_pct": 17.4193
+    },
+    "S1_to_S3": {
+      "total_links": 3944746,
+      "links_with_suffix": 2643357,
+      "raw_agree_in_suffix_subset": 62888,
+      "r5_agree_in_suffix_subset": 206472,
+      "stripped_agree_in_suffix_subset": 630841,
+      "newly_recovered_by_suffix_strip": 424369,
+      "recovery_gain_pct": 16.0542
+    }
+  },
+  "disagreement_taxonomy": {
+    "A_case_difference": [],
+    "B_leading_trailing_whitespace": [],
+    "C_internal_whitespace": [],
+    "D_unicode_composition_nfc": [],
+    "E_unicode_compatibility_nfkc": [],
+    "F_punctuation": [
+      {
+        "s1_name": "Midwest Council L.L.C.",
+        "matched_name": "Midwest Council LLC",
+        "country": "US",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_name": "First Nextera Inc",
+        "matched_name": "First Nextera Inc.",
+        "country": "US",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_name": "United Interests Inc.",
+        "matched_name": "United Interests Inc",
+        "country": "US",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_name": "Ernakulam Technologies Pvt. Ltd.",
+        "matched_name": "Ernakulam Technologies Pvt Ltd",
+        "country": "India",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      }
+    ],
+    "G_legal_suffix": [],
+    "H_diacritic": [
+      {
+        "s1_name": "Ajantha Pack Private Limited",
+        "matched_name": "Ajantha Pack Private L\u00edmited",
+        "country": "India",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_name": "Ontario Pediatric Dental Clinic",
+        "matched_name": "Ontario Pediatric D\u00e9ntal Clinic",
+        "country": "US",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_name": "Ewing Blue Hudson LLC",
+        "matched_name": "Ewing Bl\u00fae Hudson LLC",
+        "country": "US",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_name": "Urban Services Private Limited",
+        "matched_name": "Urban Services Pr\u00edvate Limited",
+        "country": "India",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_name": "Peak Metro Advantage Inc",
+        "matched_name": "Peak Metro Advantage \u00cdnc",
+        "country": "US",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_name": "Amir Gifts Public Limited",
+        "matched_name": "Amir G\u00edfts Public Limited",
+        "country": "India",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_name": "Golden Yoga",
+        "matched_name": "Golden Y\u00f3ga",
+        "country": "US",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_name": "Auros Canada LLC",
+        "matched_name": "Auros C\u00e1nada LLC",
+        "country": "US",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_name": "Value Interiors",
+        "matched_name": "Value \u00cdnteriors",
+        "country": "US",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_name": "Bison Aktiengesellschaft LLC",
+        "matched_name": "Bison \u00c1ktiengesellschaft LLC",
+        "country": "US",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      }
+    ],
+    "I_digit_representation": [],
+    "J_script_difference": [
+      {
+        "s1_name": "Life Foundation Pvt Ltd",
+        "matched_name": "\u0932\u093e\u0907\u092b \u092b\u093e\u0909\u0902\u0921\u0947\u0936\u0928 \u092a\u094d\u0930\u093e. \u0932\u093f.",
+        "country": "India",
+        "s1_script": "Latin",
+        "matched_script": "Devanagari"
+      },
+      {
+        "s1_name": "Universal All Industries Limited",
+        "matched_name": "\u0c2f\u0c42\u0c28\u0c3f\u0c35\u0c30\u0c4d\u0c38\u0c32\u0c4d \u0c06\u0c32\u0c4d \u0c07\u0c02\u0c21\u0c38\u0c4d\u0c1f\u0c4d\u0c30\u0c40\u0c38\u0c4d \u0c32\u0c3f\u0c2e\u0c3f\u0c1f\u0c46\u0c21\u0c4d",
+        "country": "India",
+        "s1_script": "Latin",
+        "matched_script": "Telugu"
+      },
+      {
+        "s1_name": "Al Foods Private Limited",
+        "matched_name": "Al \u092b\u0942\u0921\u094d\u0938 \u092a\u094d\u0930\u093e\u0907\u0935\u0947\u091f \u0932\u093f\u092e\u093f\u091f\u0947\u0921",
+        "country": "India",
+        "s1_script": "Latin",
+        "matched_script": "Mixed"
+      },
+      {
+        "s1_name": "Lakshmi Ventures Private Limited",
+        "matched_name": "\u0cb2\u0c95\u0ccd\u0cb7\u0ccd\u0cae\u0cbf \u0cb5\u0cc6\u0c82\u0c9a\u0cb0\u0ccd\u0cb8\u0ccd \u0caa\u0ccd\u0cb0\u0cc8\u0cb5\u0cc7\u0c9f\u0ccd \u0cb2\u0cbf\u0cae\u0cbf\u0c9f\u0cc6\u0ca1\u0ccd",
+        "country": "India",
+        "s1_script": "Latin",
+        "matched_script": "Kannada"
+      },
+      {
+        "s1_name": "Future Projects",
+        "matched_name": "\u0b83\u0baa\u0bbf\u0baf\u0bc2\u0b9a\u0bcd\u0b9a\u0bb0\u0bcd \u0baa\u0bc1\u0bb0\u0bbe\u0b9c\u0bc6\u0b95\u0bcd\u0b9f\u0bcd\u0bb8\u0bcd",
+        "country": "India",
+        "s1_script": "Latin",
+        "matched_script": "Tamil"
+      },
+      {
+        "s1_name": "Lotus Investment Limited",
+        "matched_name": "\u0ab2\u0acb\u0a9f\u0ab8 \u0a87\u0aa8\u0acd\u0ab5\u0ac7\u0ab8\u0acd\u0a9f\u0aae\u0ac7\u0aa8\u0acd\u0a9f \u0ab2\u0abf\u0aae\u0abf\u0a9f\u0ac7\u0aa1",
+        "country": "India",
+        "s1_script": "Latin",
+        "matched_script": "Gujarati"
+      },
+      {
+        "s1_name": "White Lotus Properties Private Limited",
+        "matched_name": "\u0935\u094d\u0939\u093e\u0907\u091f \u0932\u094b\u091f\u0938 \u092a\u094d\u0930\u0949\u092a\u0930\u094d\u091f\u0940\u091c \u092a\u094d\u0930\u093e\u0907\u0935\u0947\u091f \u0932\u093f\u092e\u093f\u091f\u0947\u0921",
+        "country": "India",
+        "s1_script": "Latin",
+        "matched_script": "Devanagari"
+      },
+      {
+        "s1_name": "Sree Constructions Pvt Ltd",
+        "matched_name": "\u0936\u094d\u0930\u0940 \u0915\u0902\u0938\u094d\u091f\u094d\u0930\u0915\u094d\u0936\u0902\u0938 \u092a\u094d\u0930\u093e. \u0932\u093f.",
+        "country": "India",
+        "s1_script": "Latin",
+        "matched_script": "Devanagari"
+      },
+      {
+        "s1_name": "Eastern Infotech LLP",
+        "matched_name": "\u0c08\u0c38\u0c4d\u0c1f\u0c30\u0c4d\u0c28\u0c4d \u0c07\u0c28\u0c4d\u0c2b\u0c4b\u0c1f\u0c46\u0c15\u0c4d \u0c0e\u0c32\u0c4d\u200c\u0c0e\u0c32\u0c4d\u200c\u0c2a\u0c40",
+        "country": "India",
+        "s1_script": "Latin",
+        "matched_script": "Telugu"
+      },
+      {
+        "s1_name": "Surya Projects Limited",
+        "matched_name": "\u0938\u0942\u0930\u094d\u092f \u092a\u094d\u0930\u094b\u091c\u0947\u0915\u094d\u091f\u094d\u0938 \u0932\u093f\u092e\u093f\u091f\u0947\u0921",
+        "country": "India",
+        "s1_script": "Latin",
+        "matched_script": "Devanagari"
+      }
+    ],
+    "K_multiple_differences": [],
+    "L_still_different_after_representations": [
+      {
+        "s1_name": "Metro Law Group LLC",
+        "matched_name": "C\u00e9nter Metro Group LLC",
+        "country": "US",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_name": "Hu Mozayyx",
+        "matched_name": ">> HU M\u00d3ZAOYYX",
+        "country": "US",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_name": "Eastman Pacific Oil L.L.C.",
+        "matched_name": "L.L.C. Eastman P\u00e1cific Oil",
+        "country": "US",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_name": "Cinda F. Alarcon, DMD",
+        "matched_name": "Cinda F. \u00c1larc0n, DMD",
+        "country": "US",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_name": "Jain Construction Pvt Ltd",
+        "matched_name": "Pvt Jain C\u00f3nstruction Ltd",
+        "country": "India",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_name": "Henry, Smith & Taylor LLC",
+        "matched_name": "HENRY, SMITH and T\u00c1YLOR L.L.C.",
+        "country": "US",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_name": "Midwest Rithm, LLC",
+        "matched_name": "MIDWEST R\u00cdTHM, LLC",
+        "country": "US",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_name": "Producer Saarathi Services Pvt. Ltd.",
+        "matched_name": "Producer Saarathi S\u00e9rvices Pvt.",
+        "country": "India",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_name": "Dex Industrial Pvt Ltd",
+        "matched_name": "Smt Dex \u00cdndustrial Pvt",
+        "country": "India",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      },
+      {
+        "s1_name": "Vanguard Mobility Advisors",
+        "matched_name": "Vanguard Mobility Advisors \u00cdnc.",
+        "country": "US",
+        "s1_script": "Latin",
+        "matched_script": "Latin"
+      }
+    ]
+  },
+  "timings": {
+    "Step 0 (Initialization & Schema/Hash)": 2.09,
+    "Step 1 (Baseline Raw-Name Audit)": 5.56,
+    "Step 2 (Raw Name Structural Audit)": 23.63,
+    "Step 3 (Legal Suffix Audit)": 24.53,
+    "Step 4 (Representation Ladder & Effects)": 51.46,
+    "Step 5 (GT Positive-Link Agreement)": 13.14,
+    "Step 6 (Transformation Recovery Order)": 4.06,
+    "Step 7 (Dimensional Breakdowns)": 29.44,
+    "Step 8 (Representation Overlap & High Frequency)": 47.15,
+    "Step 9 (Legal Suffix GT & Taxonomy)": 6.99,
+    "Step 10 (Figures Generation)": 2.5,
+    "Step 11 (Quality Gate Assertions)": 2.45,
+    "TOTAL": 212.99
+  },
+  "quality_gate_results": {
+    "PASS_01_raw_sha256_pre_verified": true,
+    "PASS_02_expected_row_counts_verified": true,
+    "PASS_03_required_schema_verified": true,
+    "PASS_04_name_null_accounting_reconciled": true,
+    "PASS_05_raw_distinct_name_accounting_reconciled": true,
+    "PASS_06_representation_definitions_validated": true,
+    "PASS_07_representation_changed_accounting_reconciled": true,
+    "PASS_08_representation_distinct_accounting_reconciled": true,
+    "PASS_09_representation_frequency_reconciled": true,
+    "PASS_10_collision_percentiles_reconciled": true,
+    "PASS_11_gt_s1_s2_cardinality_reconciled": true,
+    "PASS_12_gt_s1_s3_cardinality_reconciled": true,
+    "PASS_13_positive_link_agreement_reconciled": true,
+    "PASS_14_transformation_recovery_reconciled": true,
+    "PASS_15_country_script_reconciled": true,
+    "PASS_16_representation_overlap_reconciled": true,
+    "PASS_17_representative_examples_valid": true,
+    "PASS_18_raw_sha256_post_verified": true
+  },
+  "execution_time_seconds": 212.99
+}
