@@ -28,13 +28,24 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
+from typing import Literal
+
 # Ensure UTF-8 output on Windows console
-if sys.stdout.encoding != 'utf-8':
+if getattr(sys.stdout, 'encoding', '') != 'utf-8':
     try:
-        sys.stdout.reconfigure(encoding='utf-8')
-        sys.stderr.reconfigure(encoding='utf-8')
+        reconfig = getattr(sys.stdout, 'reconfigure', None)
+        if callable(reconfig):
+            reconfig(encoding='utf-8')
+        reconfig_err = getattr(sys.stderr, 'reconfigure', None)
+        if callable(reconfig_err):
+            reconfig_err(encoding='utf-8')
     except Exception:
         pass
+
+def query_scalar(con: duckdb.DuckDBPyConnection, query: str):
+    res = con.execute(query).fetchone()
+    assert res is not None
+    return res[0]
 
 # File paths
 S1_PATH = "train_source1.tsv"
@@ -355,7 +366,8 @@ def run_fused_field_audit(con, src, fld, total_records):
                         })
 
             # Normalization diagnostics (NFC, NFD, NFKC, NFKD)
-            for form in ["NFC", "NFD", "NFKC", "NFKD"]:
+            norm_forms: list[Literal["NFC", "NFD", "NFKC", "NFKD"]] = ["NFC", "NFD", "NFKC", "NFKD"]
+            for form in norm_forms:
                 norm_s = unicodedata.normalize(form, s)
                 if norm_s != s:
                     norm_diff_records[form] += freq
@@ -557,10 +569,10 @@ def run_encoding_unicode_audit():
     }
 
     row_counts = {
-        "s1": con.execute("SELECT count(*) FROM s1;").fetchone()[0],
-        "s2": con.execute("SELECT count(*) FROM s2;").fetchone()[0],
-        "s3": con.execute("SELECT count(*) FROM s3;").fetchone()[0],
-        "gt": con.execute("SELECT count(*) FROM gt;").fetchone()[0]
+        "s1": query_scalar(con, "SELECT count(*) FROM s1;"),
+        "s2": query_scalar(con, "SELECT count(*) FROM s2;"),
+        "s3": query_scalar(con, "SELECT count(*) FROM s3;"),
+        "gt": query_scalar(con, "SELECT count(*) FROM gt;")
     }
     for k, v in row_counts.items():
         fname = f"train_{k if k != 'gt' else 'ground_truth'}.tsv" if k != 'gt' else "train_ground_truth.tsv"

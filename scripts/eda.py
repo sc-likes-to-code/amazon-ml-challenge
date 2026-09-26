@@ -252,7 +252,7 @@ def analyze_source_df(df, name_prefix):
             "numeric_valid_count": numeric_valid,
             "min_numeric": min_num,
             "max_numeric": max_num,
-            "prefix_mismatches": int(n_rows - id_prefix_match)
+            "prefix_mismatches": n_rows - id_prefix_match
         },
         "fields": fields_stats,
         "country_distribution": country_dist,
@@ -353,7 +353,7 @@ def analyze_ground_truth(gt_df, s1_ids, s2_ids, s3_ids):
     singleton_count = match_counts[0]
     singleton_rate = round(singleton_count / n_gt, 6) if n_gt > 0 else 0.0
     
-    sorted_dist = {int(k): int(match_counts[k]) for k in sorted(match_counts.keys())}
+    sorted_dist = {int(k): match_counts[k] for k in sorted(match_counts.keys())}
     dist_pct = {int(k): round(match_counts[k] / n_gt * 100, 4) for k in sorted(match_counts.keys())}
     
     return {

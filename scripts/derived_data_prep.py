@@ -87,6 +87,13 @@ def compute_sha256(filepath):
     return h.hexdigest().upper()
 
 
+def query_scalar(con, query):
+    """Execute query in DuckDB and return the first element of the fetched row safely."""
+    res = con.execute(query).fetchone()
+    assert res is not None
+    return res[0]
+
+
 def main():
     t_global_start = time.time()
     timings = {}
@@ -142,7 +149,7 @@ def main():
     row_counts = {}
     pass_2_checks = []
     for fname, path in files.items():
-        cnt = con.execute(f"SELECT count(*) FROM read_csv('{path}', delim='\\t', header=true, all_varchar=true)").fetchone()[0]
+        cnt = query_scalar(con, f"SELECT count(*) FROM read_csv('{path}', delim='\\t', header=true, all_varchar=true)")
         row_counts[fname] = cnt
         pass_2_checks.append(cnt == EXPECTED_ROW_COUNTS[fname])
         print(f"  {fname}: Rows={cnt:,} (Expected={EXPECTED_ROW_COUNTS[fname]:,})")
@@ -286,6 +293,8 @@ def main():
             FROM raw_src r
             JOIN der_src d ON r.row_idx = d.row_idx;
         """).fetchone()
+
+        assert val_res is not None
 
         raw_cnt = row_counts[raw_fname]
         der_cnt = val_res[0]

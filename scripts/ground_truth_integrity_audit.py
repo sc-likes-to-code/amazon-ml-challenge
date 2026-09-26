@@ -81,6 +81,12 @@ def compute_sha256(filepath):
     return h.hexdigest().upper()
 
 
+def query_scalar(con: duckdb.DuckDBPyConnection, query: str):
+    res = con.execute(query).fetchone()
+    assert res is not None
+    return res[0]
+
+
 def main():
     t_global_start = time.time()
     timings = {}
@@ -139,7 +145,7 @@ def main():
     for fname, path in files.items():
         cols = con.execute(f"DESCRIBE SELECT * FROM read_csv('{path}', delim='\\t', header=true, all_varchar=true) LIMIT 1").df()['column_name'].tolist()
         schema_inventory[fname] = cols
-        cnt = con.execute(f"SELECT count(*) FROM read_csv('{path}', delim='\\t', header=true, all_varchar=true)").fetchone()[0]
+        cnt = query_scalar(con, f"SELECT count(*) FROM read_csv('{path}', delim='\\t', header=true, all_varchar=true)")
         row_counts[fname] = cnt
         pass_2_checks.append(cnt == EXPECTED_ROW_COUNTS[fname])
         print(f"  {fname}: Rows={cnt:,} (Expected={EXPECTED_ROW_COUNTS[fname]:,}) | Cols={cols}")
@@ -176,6 +182,7 @@ def main():
     s1_uniq_res = con.execute("SELECT count(*), count(DISTINCT entity_id) FROM s1_proj").fetchone()
     s2_uniq_res = con.execute("SELECT count(*), count(DISTINCT entity_id) FROM s2_proj").fetchone()
     s3_uniq_res = con.execute("SELECT count(*), count(DISTINCT entity_id) FROM s3_proj").fetchone()
+    assert s1_uniq_res is not None and s2_uniq_res is not None and s3_uniq_res is not None
 
     source_uniqueness = {
         "s1": {"total_rows": s1_uniq_res[0], "distinct_ids": s1_uniq_res[1], "is_unique": s1_uniq_res[0] == s1_uniq_res[1]},
@@ -208,6 +215,7 @@ def main():
             count(*) FILTER (WHERE NOT regexp_matches(source1_entity_id, '^S1-[0-9]+$')) as gt_malformed_s1
         FROM read_csv('{GT_PATH}', delim='\\t', header=true, all_varchar=true);
     """).fetchone()
+    assert gt_struct_res is not None
 
     gt_structural_integrity = {
         "total_rows": gt_struct_res[0],
@@ -256,6 +264,7 @@ def main():
             count(DISTINCT CASE WHEN target_source = 'S3' THEN target_entity_id END) as distinct_s3_targets
         FROM gt_links;
     """).fetchone()
+    assert link_counts_res is not None
 
     link_summary = {
         "total_links": link_counts_res[0],
@@ -284,25 +293,25 @@ def main():
     print("\n--- STEP 3: Referential Integrity (Anti-Joins) ---")
 
     # Anti-join GT S1 against S1 source
-    s1_missing = con.execute(f"""
+    s1_missing = query_scalar(con, f"""
         SELECT count(*) 
         FROM read_csv('{GT_PATH}', delim='\\t', header=true, all_varchar=true) g
         ANTI JOIN s1_proj s ON g.source1_entity_id = s.entity_id;
-    """).fetchone()[0]
+    """)
 
     # Anti-join GT S2 targets against S2 source
-    s2_missing = con.execute("""
+    s2_missing = query_scalar(con, """
         SELECT count(*) 
         FROM (SELECT target_entity_id FROM gt_links WHERE target_source = 'S2') g
         ANTI JOIN s2_proj s ON g.target_entity_id = s.entity_id;
-    """).fetchone()[0]
+    """)
 
     # Anti-join GT S3 targets against S3 source
-    s3_missing = con.execute("""
+    s3_missing = query_scalar(con, """
         SELECT count(*) 
         FROM (SELECT target_entity_id FROM gt_links WHERE target_source = 'S3') g
         ANTI JOIN s3_proj s ON g.target_entity_id = s.entity_id;
-    """).fetchone()[0]
+    """)
 
     referential_integrity = {
         "s1_missing_in_source": s1_missing,
@@ -350,6 +359,7 @@ def main():
             round(avg(total_count), 4) as mean_cardinality
         FROM s1_cardinality;
     """).fetchone()
+    assert decomp_res is not None
 
     decomposition = {
         "ZERO": {
@@ -435,6 +445,7 @@ def main():
             HAVING count(*) > 1
         );
     """).fetchone()
+    assert dup_res is not None
 
     duplicate_pairs = {
         "duplicate_pair_groups": dup_res[0],
@@ -474,6 +485,7 @@ def main():
             SELECT entity_id, country, 'S3' as src FROM s3_proj
         ) tgt ON l.target_entity_id = tgt.entity_id AND l.target_source = tgt.src;
     """).fetchone()
+    assert country_res is not None
 
     country_consistency = {
         "total_evaluated_links": country_res[0],

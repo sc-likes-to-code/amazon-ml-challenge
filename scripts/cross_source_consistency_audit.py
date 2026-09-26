@@ -66,6 +66,13 @@ def compute_sha256(filepath):
     return h.hexdigest().upper()
 
 
+def query_scalar(con, query):
+    """Execute query in DuckDB and return the first element of the fetched row safely."""
+    res = con.execute(query).fetchone()
+    assert res is not None
+    return res[0]
+
+
 def main():
     t_global_start = time.time()
     timings = {}
@@ -124,7 +131,7 @@ def main():
     for fname, path in files.items():
         cols = con.execute(f"DESCRIBE SELECT * FROM read_csv('{path}', delim='\\t', header=true, all_varchar=true) LIMIT 1").df()['column_name'].tolist()
         schema_inventory[fname] = cols
-        cnt = con.execute(f"SELECT count(*) FROM read_csv('{path}', delim='\\t', header=true, all_varchar=true)").fetchone()[0]
+        cnt = query_scalar(con, f"SELECT count(*) FROM read_csv('{path}', delim='\\t', header=true, all_varchar=true)")
         row_counts[fname] = cnt
         pass_2_checks.append(cnt == EXPECTED_ROW_COUNTS[fname])
         print(f"  {fname}: Rows={cnt:,} (Expected={EXPECTED_ROW_COUNTS[fname]:,}) | Cols={cols}")
@@ -214,6 +221,8 @@ def main():
                 count(*) FILTER (WHERE has_ctry) as ctry_usable
             FROM {tname};
         """).fetchone()
+
+        assert res is not None
 
         population_field_availability[src] = {
             "total_records": tot,
@@ -365,6 +374,8 @@ def main():
             JOIN {tgt_table} tgt ON l.target_entity_id = tgt.entity_id;
         """).fetchone()
 
+        assert link_res is not None
+
         tot_l = link_res[0]
         gt_field_availability[pair] = {
             "total_links": tot_l,
@@ -434,6 +445,8 @@ def main():
                 count(DISTINCT country) as ctry_distinct
             FROM {tname};
         """).fetchone()
+
+        assert res is not None
 
         structural_metrics[src] = {
             "business_name": {

@@ -65,6 +65,13 @@ def compute_sha256(filepath):
     return h.hexdigest().upper()
 
 
+def query_scalar(con, query):
+    """Execute query in DuckDB and return the first element of the fetched row safely."""
+    res = con.execute(query).fetchone()
+    assert res is not None
+    return res[0]
+
+
 def run_distribution_audit():
     print("============================================================")
     print("Amazon ML Challenge 2026 — Data Distribution & Quality Audit")
@@ -115,10 +122,10 @@ def run_distribution_audit():
     con.execute(f"CREATE VIEW s3 AS SELECT entity_id, business_name, business_address, country FROM read_csv('{S3_PATH}', delim='\\t', header=True, all_varchar=True);")
     con.execute(f"CREATE VIEW gt AS SELECT source1_entity_id, matched_entity_ids FROM read_csv('{GT_PATH}', delim='\\t', header=True, all_varchar=True);")
 
-    s1_rows = con.execute("SELECT count(*) FROM s1;").fetchone()[0]
-    s2_rows = con.execute("SELECT count(*) FROM s2;").fetchone()[0]
-    s3_rows = con.execute("SELECT count(*) FROM s3;").fetchone()[0]
-    gt_rows = con.execute("SELECT count(*) FROM gt;").fetchone()[0]
+    s1_rows = query_scalar(con, "SELECT count(*) FROM s1;")
+    s2_rows = query_scalar(con, "SELECT count(*) FROM s2;")
+    s3_rows = query_scalar(con, "SELECT count(*) FROM s3;")
+    gt_rows = query_scalar(con, "SELECT count(*) FROM gt;")
 
     print(f"S1 Rows: {s1_rows:,} | S2 Rows: {s2_rows:,} | S3 Rows: {s3_rows:,} | GT Rows: {gt_rows:,}")
 
@@ -139,6 +146,8 @@ def run_distribution_audit():
                     count(DISTINCT {col}) AS unique_cnt
                 FROM {vname};
             """).fetchone()
+            
+            assert res is not None
             
             null_c, emp_c, ws_c, non_emp_c, uniq_c = res
             tot_missing = null_c + emp_c + ws_c
@@ -200,6 +209,7 @@ def run_distribution_audit():
                 WHERE {col} IS NOT NULL AND {col} != '';
             """
             st = con.execute(stats_query).fetchone()
+            assert st is not None
             q1 = float(st[8]) if st[8] is not None else 0.0
             q3 = float(st[10]) if st[10] is not None else 0.0
             iqr = q3 - q1
@@ -255,6 +265,7 @@ def run_distribution_audit():
                     quantile_cont(freq, 0.999) AS p999
                 FROM {freq_tbl};
             """).fetchone()
+            assert q_res is not None
 
             # Threshold records
             th_res = con.execute(f"""
@@ -270,6 +281,7 @@ def run_distribution_audit():
                     sum(freq) FILTER (WHERE freq > 5000) AS recs_gt_5000
                 FROM {freq_tbl};
             """).fetchone()
+            assert th_res is not None
 
             # Top 20 values with frequencies
             top20_rows = con.execute(f"""
@@ -292,6 +304,7 @@ def run_distribution_audit():
                     sum(freq) FILTER (WHERE rnk <= 1000) AS top1000
                 FROM ranked;
             """).fetchone()
+            assert top_shares is not None
 
             tot_recs = int(q_res[1]) if q_res[1] is not None else nrows
             frequency_analysis[src][col] = {
@@ -332,13 +345,13 @@ def run_distribution_audit():
     print("\n--- Step 5: Duplicate Structure Audit ---")
     duplicate_audit = {}
     for src, vname, nrows in [('source1', 's1', s1_rows), ('source2', 's2', s2_rows), ('source3', 's3', s3_rows)]:
-        dup_id = con.execute(f"SELECT count(*) - count(DISTINCT entity_id) FROM {vname};").fetchone()[0]
-        dup_full = con.execute(f"SELECT count(*) - count(DISTINCT (entity_id, business_name, business_address, country)) FROM {vname};").fetchone()[0]
-        dup_name = con.execute(f"SELECT count(*) - count(DISTINCT business_name) FROM {vname};").fetchone()[0]
-        dup_addr = con.execute(f"SELECT count(*) - count(DISTINCT business_address) FROM {vname};").fetchone()[0]
-        dup_name_addr = con.execute(f"SELECT count(*) - count(DISTINCT (business_name, business_address)) FROM {vname};").fetchone()[0]
-        dup_c_name = con.execute(f"SELECT count(*) - count(DISTINCT (country, business_name)) FROM {vname};").fetchone()[0]
-        dup_c_addr = con.execute(f"SELECT count(*) - count(DISTINCT (country, business_address)) FROM {vname};").fetchone()[0]
+        dup_id = query_scalar(con, f"SELECT count(*) - count(DISTINCT entity_id) FROM {vname};")
+        dup_full = query_scalar(con, f"SELECT count(*) - count(DISTINCT (entity_id, business_name, business_address, country)) FROM {vname};")
+        dup_name = query_scalar(con, f"SELECT count(*) - count(DISTINCT business_name) FROM {vname};")
+        dup_addr = query_scalar(con, f"SELECT count(*) - count(DISTINCT business_address) FROM {vname};")
+        dup_name_addr = query_scalar(con, f"SELECT count(*) - count(DISTINCT (business_name, business_address)) FROM {vname};")
+        dup_c_name = query_scalar(con, f"SELECT count(*) - count(DISTINCT (country, business_name)) FROM {vname};")
+        dup_c_addr = query_scalar(con, f"SELECT count(*) - count(DISTINCT (country, business_address)) FROM {vname};")
 
         duplicate_audit[src] = {
             "duplicate_entity_ids": int(dup_id),
@@ -367,6 +380,8 @@ def run_distribution_audit():
                 count(*) FILTER (WHERE business_address LIKE '%\uFFFD%' OR regexp_matches(business_address, '(Ã[\\x80-\\xBF]|Â[\\x80-\\xBF]|â[\\x80-\\xBF])')) AS addr_susp_enc
             FROM {vname};
         """).fetchone()
+
+        assert u_res is not None
 
         # Representative non-ascii and suspicious encoding examples
         non_ascii_examples = con.execute(f"""
@@ -407,6 +422,8 @@ def run_distribution_audit():
                 count(*) FILTER (WHERE regexp_matches(lower(business_name), '\\b(inc|incorporated|llc|pllc|ltd|limited|pvt|private|corp|corporation|co|company|llp|gmbh|sa|srl|pty ltd|plc)\\b')) AS any_legal_cnt
             FROM {vname};
         """).fetchone()
+
+        assert suf_res is not None
 
         legal_suffix_audit[src] = {
             "inc_count": int(suf_res[0]),
@@ -454,7 +471,7 @@ def run_distribution_audit():
             "derived_normalized_countries": {
                 str(r[0]): {"count": int(r[1]), "percentage": round(int(r[1]) / nrows * 100, 6)} for r in c_res_norm
             },
-            "missing_country_count": int(sum(r[1] for r in c_res_raw if r[0] == '<NULL>'))
+            "missing_country_count": sum(r[1] for r in c_res_raw if r[0] == '<NULL>')
         }
 
     # ============================================================
@@ -530,6 +547,7 @@ def run_distribution_audit():
             quantile_cont(card, 0.999) as p999_m
         FROM parsed;
     """).fetchone()
+    assert gt_summary_res is not None
 
     # Source split of links
     gt_source_split = con.execute("""
@@ -554,6 +572,7 @@ def run_distribution_audit():
             count(*) as total_links
         FROM unnested;
     """).fetchone()
+    assert gt_source_split is not None
 
     total_s2_links = int(gt_source_split[0])
     total_s3_links = int(gt_source_split[1])
@@ -623,6 +642,7 @@ def run_distribution_audit():
             count(*) FILTER (WHERE match_c IS NULL) AS orphan_links
         FROM joined_links;
     """).fetchone()
+    assert country_audit_res is not None
 
     total_eval_links = int(country_audit_res[0])
     matching_c_links = int(country_audit_res[1])
@@ -678,6 +698,7 @@ def run_distribution_audit():
             count(*) FILTER (WHERE regexp_replace(lower(coalesce(s1_addr,'')), '[^a-z0-9\\x80-\\xFF]', '') = regexp_replace(lower(coalesce(m_addr,'')), '[^a-z0-9\\x80-\\xFF]', '') AND s1_addr IS NOT NULL AND m_addr IS NOT NULL) AS compact_addr_eq
         FROM link_details;
     """).fetchone()
+    assert pos_rep_res is not None
 
     n_samp = int(pos_rep_res[0])
     raw_n_pct = round(int(pos_rep_res[1]) / n_samp * 100, 2)
@@ -743,6 +764,7 @@ def run_distribution_audit():
                 count(*) FILTER (WHERE raw_a != compact_a) AS a_compact_changed_recs
             FROM derived;
         """).fetchone()
+        assert d_res is not None
 
         # Collision concentration for compact_name
         compact_coll = con.execute(f"""
@@ -768,6 +790,7 @@ def run_distribution_audit():
                 sum(CASE WHEN freq > 5000 THEN freq ELSE 0 END) as rows_gt_5000
             FROM key_counts;
         """).fetchone()
+        assert compact_coll is not None
 
         # Collision concentration for core_name (legal suffix stripped)
         core_coll = con.execute(f"""
@@ -793,6 +816,7 @@ def run_distribution_audit():
                 sum(CASE WHEN freq > 5000 THEN freq ELSE 0 END) as rows_gt_5000
             FROM key_counts;
         """).fetchone()
+        assert core_coll is not None
 
         raw_n_uniq = int(d_res[0])
         case_n_uniq = int(d_res[1])
