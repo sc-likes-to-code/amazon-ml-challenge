@@ -1,0 +1,231 @@
+{
+  "project": "Amazon ML Challenge 2026 \u2014 Business Entity Resolution",
+  "phase": "1.7 \u2014 Ground Truth Integrity & Cardinality Audit",
+  "timestamp_utc": "2026-09-26T14:34:07Z",
+  "scope_clarifications": {
+    "audit_philosophy": "Audit-only verification of Ground Truth referential integrity, cardinality distribution, duplicate links, and country consistency. No data repair, no candidate generation, no blocking, no matching, no ML."
+  },
+  "raw_file_inventory": {
+    "train_source1.tsv": {
+      "size_bytes": 210069713,
+      "size_mb": 200.34,
+      "sha256_pre": "591AF0E1DFEB65CAB71EA6EE8CB69DF00F92D6BA6FA79E05746C938775D14973"
+    },
+    "train_source2.tsv": {
+      "size_bytes": 489301488,
+      "size_mb": 466.63,
+      "sha256_pre": "6336C1A055EEC79CF8A6D99FDC8D32A2E4D9DC2662E00963CB35D66B89ED09ED"
+    },
+    "train_source3.tsv": {
+      "size_bytes": 503705637,
+      "size_mb": 480.37,
+      "sha256_pre": "67DA22F5151898FF3006FEBD836C1A159E97AE95EFA7257A5AFF4FDA685E58E9"
+    },
+    "train_ground_truth.tsv": {
+      "size_bytes": 127015583,
+      "size_mb": 121.13,
+      "sha256_pre": "70BC1D8A16C667E0155C2105D0AB2EBE41D7E7A85D8A529E3CA81C6C3A5AF037"
+    }
+  },
+  "schema_inventory": {
+    "train_source1.tsv": [
+      "entity_id",
+      "business_name",
+      "business_address",
+      "country"
+    ],
+    "train_source2.tsv": [
+      "entity_id",
+      "business_name",
+      "business_address",
+      "country"
+    ],
+    "train_source3.tsv": [
+      "entity_id",
+      "business_name",
+      "business_address",
+      "country"
+    ],
+    "train_ground_truth.tsv": [
+      "source1_entity_id",
+      "matched_entity_ids"
+    ]
+  },
+  "row_counts": {
+    "train_source1.tsv": 2206821,
+    "train_source2.tsv": 5034616,
+    "train_source3.tsv": 5285603,
+    "train_ground_truth.tsv": 2206821
+  },
+  "source_uniqueness": {
+    "s1": {
+      "total_rows": 2206821,
+      "distinct_ids": 2206821,
+      "is_unique": true
+    },
+    "s2": {
+      "total_rows": 5034616,
+      "distinct_ids": 5034616,
+      "is_unique": true
+    },
+    "s3": {
+      "total_rows": 5285603,
+      "distinct_ids": 5285603,
+      "is_unique": true
+    }
+  },
+  "gt_structural_integrity": {
+    "total_rows": 2206821,
+    "distinct_s1_ids": 2206821,
+    "null_empty_s1_ids": 0,
+    "malformed_s1_ids": 0,
+    "duplicate_s1_ids": 0
+  },
+  "link_summary": {
+    "total_links": 7638365,
+    "s2_links": 3693619,
+    "s3_links": 3944746,
+    "unknown_links": 0,
+    "linked_s1_entities": 2083574,
+    "distinct_s2_targets": 3693619,
+    "distinct_s3_targets": 3944746
+  },
+  "referential_integrity": {
+    "s1_missing_in_source": 0,
+    "s2_missing_in_source": 0,
+    "s3_missing_in_source": 0
+  },
+  "cardinality_distribution": {
+    "0": {
+      "entity_count": 123247,
+      "percentage": 5.5848,
+      "link_contribution": 0
+    },
+    "1": {
+      "entity_count": 119157,
+      "percentage": 5.3995,
+      "link_contribution": 119157
+    },
+    "2": {
+      "entity_count": 375212,
+      "percentage": 17.0024,
+      "link_contribution": 750424
+    },
+    "3": {
+      "entity_count": 530841,
+      "percentage": 24.0546,
+      "link_contribution": 1592523
+    },
+    "4": {
+      "entity_count": 484115,
+      "percentage": 21.9372,
+      "link_contribution": 1936460
+    },
+    "5": {
+      "entity_count": 321957,
+      "percentage": 14.5892,
+      "link_contribution": 1609785
+    },
+    "6": {
+      "entity_count": 164868,
+      "percentage": 7.4708,
+      "link_contribution": 989208
+    },
+    "7": {
+      "entity_count": 63968,
+      "percentage": 2.8986,
+      "link_contribution": 447776
+    },
+    "8": {
+      "entity_count": 18680,
+      "percentage": 0.8465,
+      "link_contribution": 149440
+    },
+    "9": {
+      "entity_count": 4205,
+      "percentage": 0.1905,
+      "link_contribution": 37845
+    },
+    "10": {
+      "entity_count": 534,
+      "percentage": 0.0242,
+      "link_contribution": 5340
+    },
+    "11": {
+      "entity_count": 37,
+      "percentage": 0.0017,
+      "link_contribution": 407
+    }
+  },
+  "decomposition": {
+    "ZERO": {
+      "count": 123247,
+      "percentage": 5.5848
+    },
+    "S2_ONLY": {
+      "count": 143029,
+      "percentage": 6.4812
+    },
+    "S3_ONLY": {
+      "count": 164498,
+      "percentage": 7.4541
+    },
+    "BOTH": {
+      "count": 1776047,
+      "percentage": 80.4799
+    },
+    "total_s1_entities": 2206821,
+    "total_links_sum": 7638365,
+    "mean_cardinality": 3.4613
+  },
+  "duplicate_pairs": {
+    "duplicate_pair_groups": 0,
+    "excess_duplicate_rows": 0,
+    "max_duplicate_frequency": 1
+  },
+  "country_consistency": {
+    "total_evaluated_links": 7638365,
+    "same_country_links": 7638365,
+    "same_country_pct": 100.0,
+    "cross_country_links": 0,
+    "cross_country_pct": 0.0,
+    "missing_country_links": 0,
+    "missing_country_pct": 0.0
+  },
+  "timings": {
+    "STEP 0 \u2014 hash/schema": 2.81,
+    "STEP 1 \u2014 source projections": 2.17,
+    "STEP 2 \u2014 GT parsing": 1.35,
+    "STEP 3 \u2014 referential integrity": 0.76,
+    "STEP 4 \u2014 cardinality/decomposition": 0.59,
+    "STEP 5 \u2014 duplicate pairs": 0.42,
+    "STEP 6 \u2014 country consistency": 0.72,
+    "STEP 7 \u2014 assertions/report": 1.39,
+    "TOTAL RUNTIME": 10.21
+  },
+  "quality_gates": {
+    "PASS_01_raw_hashes": true,
+    "PASS_02_source_row_counts": true,
+    "PASS_03_gt_row_count": true,
+    "PASS_05_s1_source_uniqueness": true,
+    "PASS_06_s2_source_uniqueness": true,
+    "PASS_07_s3_source_uniqueness": true,
+    "PASS_04_gt_s1_uniqueness": true,
+    "PASS_09_s2_link_count": true,
+    "PASS_10_s3_link_count": true,
+    "PASS_11_total_link_count": true,
+    "PASS_08_gt_s1_referential_integrity": true,
+    "PASS_12_s2_referential_integrity": true,
+    "PASS_13_s3_referential_integrity": true,
+    "PASS_15_cardinality_distribution": true,
+    "PASS_16_weighted_cardinality": true,
+    "PASS_17_zero_count": true,
+    "PASS_18_s2_only_count": true,
+    "PASS_19_s3_only_count": true,
+    "PASS_20_both_count": true,
+    "PASS_14_duplicate_pair_integrity": true,
+    "PASS_21_country_consistency": true,
+    "PASS_22_post_audit_hashes": true
+  },
+  "total_runtime_seconds": 10.21
+}
