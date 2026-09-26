@@ -1,0 +1,84 @@
+{
+  "project": "Amazon ML Challenge 2026 \u2014 Business Entity Resolution",
+  "phase": "1.9 \u2014 Data-Prep Remediation / Derived Fields",
+  "timestamp_utc": "2026-09-26T15:17:14Z",
+  "normalization_version": "v1.0-deterministic",
+  "derived_schema": [
+    "entity_id",
+    "business_name",
+    "business_address",
+    "country",
+    "business_name_norm",
+    "business_name_compact",
+    "business_name_is_missing",
+    "business_address_norm",
+    "business_address_compact",
+    "business_address_is_missing"
+  ],
+  "transformation_definitions": {
+    "business_name_norm": "lower(trim(business_name))",
+    "business_name_compact": "regexp_replace(lower(trim(business_name)), '[^\\p{L}\\p{N}\\p{M}]', '', 'g')",
+    "business_name_is_missing": "(business_name IS NULL OR length(business_name) = 0 OR length(trim(business_name)) = 0)",
+    "business_address_norm": "CASE WHEN business_address IS NULL OR length(business_address) = 0 OR length(trim(business_address)) = 0 THEN NULL ELSE lower(trim(business_address)) END",
+    "business_address_compact": "CASE WHEN business_address IS NULL OR length(business_address) = 0 OR length(trim(business_address)) = 0 THEN NULL ELSE regexp_replace(lower(trim(business_address)), '[^\\p{L}\\p{N}\\p{M}]', '', 'g') END",
+    "business_address_is_missing": "(business_address IS NULL OR length(business_address) = 0 OR length(trim(business_address)) = 0)"
+  },
+  "sources": {
+    "s1": {
+      "source": "train_source1.tsv",
+      "raw_sha256": "591AF0E1DFEB65CAB71EA6EE8CB69DF00F92D6BA6FA79E05746C938775D14973",
+      "raw_row_count": 2206821,
+      "parquet_path": "data\\derived\\source1_derived.parquet",
+      "parquet_size_bytes": 207599997,
+      "parquet_size_mb": 197.98,
+      "export_time_seconds": 2.7
+    },
+    "s2": {
+      "source": "train_source2.tsv",
+      "raw_sha256": "6336C1A055EEC79CF8A6D99FDC8D32A2E4D9DC2662E00963CB35D66B89ED09ED",
+      "raw_row_count": 5034616,
+      "parquet_path": "data\\derived\\source2_derived.parquet",
+      "parquet_size_bytes": 502219757,
+      "parquet_size_mb": 478.95,
+      "export_time_seconds": 7.68
+    },
+    "s3": {
+      "source": "train_source3.tsv",
+      "raw_sha256": "67DA22F5151898FF3006FEBD836C1A159E97AE95EFA7257A5AFF4FDA685E58E9",
+      "raw_row_count": 5285603,
+      "parquet_path": "data\\derived\\source3_derived.parquet",
+      "parquet_size_bytes": 518142937,
+      "parquet_size_mb": 494.14,
+      "export_time_seconds": 8.38
+    }
+  },
+  "lineage_reference_ground_truth": {
+    "file": "train_ground_truth.tsv",
+    "canonical_sha256": "70BC1D8A16C667E0155C2105D0AB2EBE41D7E7A85D8A529E3CA81C6C3A5AF037",
+    "row_count": 2206821,
+    "status": "UNCHANGED_REFERENCE_ONLY"
+  },
+  "quality_gates": {
+    "PASS_01_raw_hashes_verified": true,
+    "PASS_02_source_row_counts_verified": true,
+    "PASS_03_derived_row_counts_verified": true,
+    "PASS_04_one_to_one_row_preservation": true,
+    "PASS_05_original_entity_id_unaltered": true,
+    "PASS_06_original_business_name_unaltered": true,
+    "PASS_07_original_business_address_unaltered": true,
+    "PASS_08_original_country_unaltered": true,
+    "PASS_09_name_missingness_flags_reconciled": true,
+    "PASS_10_address_missingness_flags_reconciled": true,
+    "PASS_11_null_addresses_remain_null": true,
+    "PASS_12_non_missing_normalized_deterministic": true,
+    "PASS_13_digits_preserved_in_compact": true,
+    "PASS_14_unicode_preserved": true,
+    "PASS_15_no_serialization_artifacts": true,
+    "PASS_16_parquet_reopenable": true,
+    "PASS_17_derived_schema_identical": true,
+    "PASS_18_no_duplicate_entity_ids": true,
+    "PASS_19_no_source_rows_dropped": true,
+    "PASS_20_post_audit_hashes_verified": true
+  },
+  "total_runtime_seconds": 310.83
+}

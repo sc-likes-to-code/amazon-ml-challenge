@@ -1,0 +1,37 @@
+{
+  "timestamp_utc": "2026-09-26T15:17:14Z",
+  "sources": {
+    "source1": {
+      "raw_file": "train_source1.tsv",
+      "row_count": 2206821,
+      "missing_name_count": 0,
+      "missing_address_count": 0,
+      "parquet_path": "data\\derived\\source1_derived.parquet",
+      "parquet_rows": 2206821,
+      "parquet_size_mb": 197.98,
+      "validation_status": "PASS"
+    },
+    "source2": {
+      "raw_file": "train_source2.tsv",
+      "row_count": 5034616,
+      "missing_name_count": 0,
+      "missing_address_count": 168967,
+      "parquet_path": "data\\derived\\source2_derived.parquet",
+      "parquet_rows": 5034616,
+      "parquet_size_mb": 478.95,
+      "validation_status": "PASS"
+    },
+    "source3": {
+      "raw_file": "train_source3.tsv",
+      "row_count": 5285603,
+      "missing_name_count": 0,
+      "missing_address_count": 175916,
+      "parquet_path": "data\\derived\\source3_derived.parquet",
+      "parquet_rows": 5285603,
+      "parquet_size_mb": 494.14,
+      "validation_status": "PASS"
+    }
+  },
+  "all_gates_pass": true,
+  "total_runtime_seconds": 310.83
+}
