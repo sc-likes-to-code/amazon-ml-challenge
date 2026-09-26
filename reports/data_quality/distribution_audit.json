@@ -1,0 +1,1931 @@
+{
+  "execution_timestamp": "2026-09-26 03:49:45",
+  "file_inventory": {
+    "train_source1.tsv": {
+      "size_bytes": 210069713,
+      "size_mb": 200.34,
+      "sha256_pre": "591AF0E1DFEB65CAB71EA6EE8CB69DF00F92D6BA6FA79E05746C938775D14973"
+    },
+    "train_source2.tsv": {
+      "size_bytes": 489301488,
+      "size_mb": 466.63,
+      "sha256_pre": "6336C1A055EEC79CF8A6D99FDC8D32A2E4D9DC2662E00963CB35D66B89ED09ED"
+    },
+    "train_source3.tsv": {
+      "size_bytes": 503705637,
+      "size_mb": 480.37,
+      "sha256_pre": "67DA22F5151898FF3006FEBD836C1A159E97AE95EFA7257A5AFF4FDA685E58E9"
+    },
+    "train_ground_truth.tsv": {
+      "size_bytes": 127015583,
+      "size_mb": 121.13,
+      "sha256_pre": "70BC1D8A16C667E0155C2105D0AB2EBE41D7E7A85D8A529E3CA81C6C3A5AF037"
+    }
+  },
+  "missingness_audit": {
+    "source1": {
+      "entity_id": {
+        "total_records": 2206821,
+        "null_count": 0,
+        "empty_string_count": 0,
+        "whitespace_only_count": 0,
+        "non_empty_count": 2206821,
+        "total_missing_count": 0,
+        "missing_percentage": 0.0,
+        "unique_count": 2206821,
+        "duplicate_count": 0,
+        "classification": "NO ISSUE"
+      },
+      "business_name": {
+        "total_records": 2206821,
+        "null_count": 0,
+        "empty_string_count": 0,
+        "whitespace_only_count": 0,
+        "non_empty_count": 2206821,
+        "total_missing_count": 0,
+        "missing_percentage": 0.0,
+        "unique_count": 1539229,
+        "duplicate_count": 667592,
+        "classification": "NO ISSUE"
+      },
+      "business_address": {
+        "total_records": 2206821,
+        "null_count": 0,
+        "empty_string_count": 0,
+        "whitespace_only_count": 0,
+        "non_empty_count": 2206821,
+        "total_missing_count": 0,
+        "missing_percentage": 0.0,
+        "unique_count": 2130606,
+        "duplicate_count": 76215,
+        "classification": "NO ISSUE"
+      },
+      "country": {
+        "total_records": 2206821,
+        "null_count": 0,
+        "empty_string_count": 0,
+        "whitespace_only_count": 0,
+        "non_empty_count": 2206821,
+        "total_missing_count": 0,
+        "missing_percentage": 0.0,
+        "unique_count": 2,
+        "duplicate_count": 2206819,
+        "classification": "NO ISSUE"
+      },
+      "country_breakdown": {
+        "US": {
+          "total": 1323633,
+          "missing_address": 0,
+          "missing_pct": 0.0
+        },
+        "India": {
+          "total": 883188,
+          "missing_address": 0,
+          "missing_pct": 0.0
+        }
+      }
+    },
+    "source2": {
+      "entity_id": {
+        "total_records": 5034616,
+        "null_count": 0,
+        "empty_string_count": 0,
+        "whitespace_only_count": 0,
+        "non_empty_count": 5034616,
+        "total_missing_count": 0,
+        "missing_percentage": 0.0,
+        "unique_count": 5034616,
+        "duplicate_count": 0,
+        "classification": "NO ISSUE"
+      },
+      "business_name": {
+        "total_records": 5034616,
+        "null_count": 0,
+        "empty_string_count": 0,
+        "whitespace_only_count": 0,
+        "non_empty_count": 5034616,
+        "total_missing_count": 0,
+        "missing_percentage": 0.0,
+        "unique_count": 4402009,
+        "duplicate_count": 632607,
+        "classification": "NO ISSUE"
+      },
+      "business_address": {
+        "total_records": 5034616,
+        "null_count": 168967,
+        "empty_string_count": 0,
+        "whitespace_only_count": 0,
+        "non_empty_count": 4865649,
+        "total_missing_count": 168967,
+        "missing_percentage": 3.3561,
+        "unique_count": 4337261,
+        "duplicate_count": 697355,
+        "classification": "POTENTIAL DATA QUALITY ISSUE"
+      },
+      "country": {
+        "total_records": 5034616,
+        "null_count": 0,
+        "empty_string_count": 0,
+        "whitespace_only_count": 0,
+        "non_empty_count": 5034616,
+        "total_missing_count": 0,
+        "missing_percentage": 0.0,
+        "unique_count": 2,
+        "duplicate_count": 5034614,
+        "classification": "NO ISSUE"
+      },
+      "country_breakdown": {
+        "US": {
+          "total": 3016817,
+          "missing_address": 111121,
+          "missing_pct": 3.6834
+        },
+        "India": {
+          "total": 2017799,
+          "missing_address": 57846,
+          "missing_pct": 2.8668
+        }
+      }
+    },
+    "source3": {
+      "entity_id": {
+        "total_records": 5285603,
+        "null_count": 0,
+        "empty_string_count": 0,
+        "whitespace_only_count": 0,
+        "non_empty_count": 5285603,
+        "total_missing_count": 0,
+        "missing_percentage": 0.0,
+        "unique_count": 5285603,
+        "duplicate_count": 0,
+        "classification": "NO ISSUE"
+      },
+      "business_name": {
+        "total_records": 5285603,
+        "null_count": 0,
+        "empty_string_count": 0,
+        "whitespace_only_count": 0,
+        "non_empty_count": 5285603,
+        "total_missing_count": 0,
+        "missing_percentage": 0.0,
+        "unique_count": 4651609,
+        "duplicate_count": 633994,
+        "classification": "NO ISSUE"
+      },
+      "business_address": {
+        "total_records": 5285603,
+        "null_count": 175916,
+        "empty_string_count": 0,
+        "whitespace_only_count": 0,
+        "non_empty_count": 5109687,
+        "total_missing_count": 175916,
+        "missing_percentage": 3.3282,
+        "unique_count": 4632764,
+        "duplicate_count": 652839,
+        "classification": "POTENTIAL DATA QUALITY ISSUE"
+      },
+      "country": {
+        "total_records": 5285603,
+        "null_count": 0,
+        "empty_string_count": 0,
+        "whitespace_only_count": 0,
+        "non_empty_count": 5285603,
+        "total_missing_count": 0,
+        "missing_percentage": 0.0,
+        "unique_count": 2,
+        "duplicate_count": 5285601,
+        "classification": "NO ISSUE"
+      },
+      "country_breakdown": {
+        "US": {
+          "total": 3170056,
+          "missing_address": 110968,
+          "missing_pct": 3.5005
+        },
+        "India": {
+          "total": 2115547,
+          "missing_address": 64948,
+          "missing_pct": 3.07
+        }
+      }
+    }
+  },
+  "length_distributions": {
+    "source1": {
+      "business_name": {
+        "count": 2206821,
+        "min": 3,
+        "max": 105,
+        "mean": 24.03,
+        "std": 7.74,
+        "P1": 8.0,
+        "P5": 12.0,
+        "P10": 14.0,
+        "P25_Q1": 18.0,
+        "P50_Median": 24.0,
+        "P75_Q3": 30.0,
+        "IQR": 12.0,
+        "P90": 34.0,
+        "P95": 37.0,
+        "P99": 42.0,
+        "P99.9": 50.0,
+        "skewness": 0.1721,
+        "heavy_tail": true
+      },
+      "business_address": {
+        "count": 2206821,
+        "min": 11,
+        "max": 256,
+        "mean": 52.07,
+        "std": 25.33,
+        "P1": 22.0,
+        "P5": 27.0,
+        "P10": 29.0,
+        "P25_Q1": 33.0,
+        "P50_Median": 41.0,
+        "P75_Q3": 70.0,
+        "IQR": 37.0,
+        "P90": 90.0,
+        "P95": 103.0,
+        "P99": 124.0,
+        "P99.9": 149.0,
+        "skewness": 1.1213,
+        "heavy_tail": true
+      }
+    },
+    "source2": {
+      "business_name": {
+        "count": 5034616,
+        "min": 2,
+        "max": 104,
+        "mean": 25.1,
+        "std": 8.89,
+        "P1": 8.0,
+        "P5": 12.0,
+        "P10": 14.0,
+        "P25_Q1": 19.0,
+        "P50_Median": 25.0,
+        "P75_Q3": 31.0,
+        "IQR": 12.0,
+        "P90": 37.0,
+        "P95": 40.0,
+        "P99": 48.0,
+        "P99.9": 57.0,
+        "skewness": 0.3613,
+        "heavy_tail": true
+      },
+      "business_address": {
+        "count": 4865649,
+        "min": 8,
+        "max": 249,
+        "mean": 47.83,
+        "std": 23.7,
+        "P1": 21.0,
+        "P5": 25.0,
+        "P10": 27.0,
+        "P25_Q1": 31.0,
+        "P50_Median": 37.0,
+        "P75_Q3": 63.0,
+        "IQR": 32.0,
+        "P90": 84.0,
+        "P95": 97.0,
+        "P99": 118.0,
+        "P99.9": 144.0,
+        "skewness": 1.2847,
+        "heavy_tail": true
+      }
+    },
+    "source3": {
+      "business_name": {
+        "count": 5285603,
+        "min": 2,
+        "max": 123,
+        "mean": 25.2,
+        "std": 9.49,
+        "P1": 6.0,
+        "P5": 11.0,
+        "P10": 14.0,
+        "P25_Q1": 18.0,
+        "P50_Median": 25.0,
+        "P75_Q3": 31.0,
+        "IQR": 13.0,
+        "P90": 37.0,
+        "P95": 42.0,
+        "P99": 50.0,
+        "P99.9": 61.0,
+        "skewness": 0.4136,
+        "heavy_tail": true
+      },
+      "business_address": {
+        "count": 5109687,
+        "min": 2,
+        "max": 240,
+        "mean": 48.32,
+        "std": 20.18,
+        "P1": 19.0,
+        "P5": 27.0,
+        "P10": 30.0,
+        "P25_Q1": 35.0,
+        "P50_Median": 42.0,
+        "P75_Q3": 55.0,
+        "IQR": 20.0,
+        "P90": 78.0,
+        "P95": 92.0,
+        "P99": 116.0,
+        "P99.9": 141.0,
+        "skewness": 1.5607,
+        "heavy_tail": true
+      }
+    }
+  },
+  "frequency_analysis": {
+    "source1": {
+      "business_name": {
+        "unique_values": 1539229,
+        "total_records": 2206821,
+        "max_frequency": 253,
+        "frequency_quantiles": {
+          "P50": 1.0,
+          "P75": 1.0,
+          "P90": 2.0,
+          "P95": 3.0,
+          "P99": 8.0,
+          "P99.9": 44.0
+        },
+        "threshold_record_counts": {
+          "records_freq_gt_1": 845385,
+          "records_freq_gt_5": 457410,
+          "records_freq_gt_10": 349678,
+          "records_freq_gt_50": 76920,
+          "records_freq_gt_100": 10898,
+          "records_freq_gt_500": 0,
+          "records_freq_gt_1000": 0,
+          "records_freq_gt_5000": 0
+        },
+        "concentration_shares_pct": {
+          "top1_share": 0.0115,
+          "top10_share": 0.1006,
+          "top100_share": 0.5833,
+          "top1000_share": 3.444
+        },
+        "top20_values": [
+          {
+            "value": "Primary Care Group",
+            "frequency": 253
+          },
+          {
+            "value": "Ear Nose & Throat Group",
+            "frequency": 251
+          },
+          {
+            "value": "Pediatric Group",
+            "frequency": 222
+          },
+          {
+            "value": "Womens Health Group",
+            "frequency": 220
+          },
+          {
+            "value": "Physical Therapy Group",
+            "frequency": 218
+          },
+          {
+            "value": "Pediatric Dental Group",
+            "frequency": 216
+          },
+          {
+            "value": "Behavioral Health Group",
+            "frequency": 215
+          },
+          {
+            "value": "Chiropractic Group",
+            "frequency": 209
+          },
+          {
+            "value": "Orthopedic Group",
+            "frequency": 208
+          },
+          {
+            "value": "Eye Group",
+            "frequency": 207
+          },
+          {
+            "value": "Dental Group",
+            "frequency": 205
+          },
+          {
+            "value": "Family Group",
+            "frequency": 204
+          },
+          {
+            "value": "Dermatology Group",
+            "frequency": 202
+          },
+          {
+            "value": "Vision Group",
+            "frequency": 199
+          },
+          {
+            "value": "Pediatric Dentistry Group",
+            "frequency": 198
+          },
+          {
+            "value": "Urgent Care Group",
+            "frequency": 198
+          },
+          {
+            "value": "Internal Medicine Group",
+            "frequency": 197
+          },
+          {
+            "value": "Foot & Ankle Group",
+            "frequency": 191
+          },
+          {
+            "value": "Oncology Group",
+            "frequency": 188
+          },
+          {
+            "value": "Urology Group",
+            "frequency": 185
+          }
+        ]
+      },
+      "business_address": {
+        "unique_values": 2130606,
+        "total_records": 2206821,
+        "max_frequency": 14,
+        "frequency_quantiles": {
+          "P50": 1.0,
+          "P75": 1.0,
+          "P90": 1.0,
+          "P95": 1.0,
+          "P99": 2.0,
+          "P99.9": 6.0
+        },
+        "threshold_record_counts": {
+          "records_freq_gt_1": 116304,
+          "records_freq_gt_5": 20039,
+          "records_freq_gt_10": 485,
+          "records_freq_gt_50": 0,
+          "records_freq_gt_100": 0,
+          "records_freq_gt_500": 0,
+          "records_freq_gt_1000": 0,
+          "records_freq_gt_5000": 0
+        },
+        "concentration_shares_pct": {
+          "top1_share": 0.0006,
+          "top10_share": 0.0058,
+          "top100_share": 0.0479,
+          "top1000_share": 0.363
+        },
+        "top20_values": [
+          {
+            "value": "108 Norle Street, College Twp, PA",
+            "frequency": 14
+          },
+          {
+            "value": "104 Roadrunner Circle, Elephant Butte, NM",
+            "frequency": 13
+          },
+          {
+            "value": "1921 Willow Park Drive, Fort Worth, TX",
+            "frequency": 13
+          },
+          {
+            "value": "55, Lavkush Vihar, Singhpur, Kachhar Bithoor Road, Kalyanpur, Kanpur Nagar, Uttar Pradesh",
+            "frequency": 13
+          },
+          {
+            "value": "218 Phillips Street, Storm Lake, IA",
+            "frequency": 13
+          },
+          {
+            "value": "43 Franklin Street, Delaware, OH",
+            "frequency": 13
+          },
+          {
+            "value": "No. 109, Ferns Meadows, Avalahalli Main Road, Bileshivale, Bangalore North, Bangalore, Karnataka",
+            "frequency": 12
+          },
+          {
+            "value": "520 Kathy Lane, Bldg 10, Dayton, TN",
+            "frequency": 12
+          },
+          {
+            "value": "43233 Clearnight Terrace, Loudoun County, VA",
+            "frequency": 12
+          },
+          {
+            "value": "333 Court Avenue, Selmer, TN",
+            "frequency": 12
+          },
+          {
+            "value": "1948 Weaver Forest Way, Morrisville, NC",
+            "frequency": 12
+          },
+          {
+            "value": "H. No. 154 - A, Veer Savarkar Nagar, Mini Bypass Road, P/O Izzatnagar, Bareilly, Uttar Pradesh",
+            "frequency": 12
+          },
+          {
+            "value": "4024 High Creek Road, Bismarck, ND",
+            "frequency": 12
+          },
+          {
+            "value": "4804 Gardenia Avenue, Glendale, AZ",
+            "frequency": 12
+          },
+          {
+            "value": "415 Northfield Boulevard, Unit A11, Murfreesboro, TN",
+            "frequency": 12
+          },
+          {
+            "value": "3276 Rosedale Drive, Arnold, MO",
+            "frequency": 12
+          },
+          {
+            "value": "160 Emerson Place, Camden, AR",
+            "frequency": 11
+          },
+          {
+            "value": "701 Barberry Spur Avenue, Delaware, OH",
+            "frequency": 11
+          },
+          {
+            "value": "508 Sorrells Drive, Jacksonville, AR",
+            "frequency": 11
+          },
+          {
+            "value": "226 R Street, Unit 204, Washington, DC",
+            "frequency": 11
+          }
+        ]
+      }
+    },
+    "source2": {
+      "business_name": {
+        "unique_values": 4402009,
+        "total_records": 5034616,
+        "max_frequency": 320,
+        "frequency_quantiles": {
+          "P50": 1.0,
+          "P75": 1.0,
+          "P90": 1.0,
+          "P95": 2.0,
+          "P99": 4.0,
+          "P99.9": 20.0
+        },
+        "threshold_record_counts": {
+          "records_freq_gt_1": 872386,
+          "records_freq_gt_5": 343583,
+          "records_freq_gt_10": 214320,
+          "records_freq_gt_50": 21791,
+          "records_freq_gt_100": 5972,
+          "records_freq_gt_500": 0,
+          "records_freq_gt_1000": 0,
+          "records_freq_gt_5000": 0
+        },
+        "concentration_shares_pct": {
+          "top1_share": 0.0064,
+          "top10_share": 0.0563,
+          "top100_share": 0.2249,
+          "top1000_share": 0.9601
+        },
+        "top20_values": [
+          {
+            "value": "Primary Care",
+            "frequency": 320
+          },
+          {
+            "value": "Physical Therapy",
+            "frequency": 307
+          },
+          {
+            "value": "Womens Health",
+            "frequency": 297
+          },
+          {
+            "value": "Urgent Care",
+            "frequency": 297
+          },
+          {
+            "value": "Behavioral Health",
+            "frequency": 296
+          },
+          {
+            "value": "Internal Medicine",
+            "frequency": 288
+          },
+          {
+            "value": "Pediatric Dentistry",
+            "frequency": 274
+          },
+          {
+            "value": "earnosethroat.com",
+            "frequency": 269
+          },
+          {
+            "value": "Pediatric Dental",
+            "frequency": 268
+          },
+          {
+            "value": "Ear Nose & Throat",
+            "frequency": 220
+          },
+          {
+            "value": "Foot & Ankle",
+            "frequency": 200
+          },
+          {
+            "value": "The Dent",
+            "frequency": 197
+          },
+          {
+            "value": "Main Street",
+            "frequency": 192
+          },
+          {
+            "value": "Commission on",
+            "frequency": 189
+          },
+          {
+            "value": "Straight Edge",
+            "frequency": 172
+          },
+          {
+            "value": "Meridian",
+            "frequency": 158
+          },
+          {
+            "value": "Office of",
+            "frequency": 157
+          },
+          {
+            "value": "Back Alley",
+            "frequency": 155
+          },
+          {
+            "value": "Bureau of",
+            "frequency": 149
+          },
+          {
+            "value": "Board of",
+            "frequency": 143
+          }
+        ]
+      },
+      "business_address": {
+        "unique_values": 4337261,
+        "total_records": 4865649,
+        "max_frequency": 18,
+        "frequency_quantiles": {
+          "P50": 1.0,
+          "P75": 1.0,
+          "P90": 1.0,
+          "P95": 2.0,
+          "P99": 3.0,
+          "P99.9": 5.0
+        },
+        "threshold_record_counts": {
+          "records_freq_gt_1": 949860,
+          "records_freq_gt_5": 19217,
+          "records_freq_gt_10": 1619,
+          "records_freq_gt_50": 0,
+          "records_freq_gt_100": 0,
+          "records_freq_gt_500": 0,
+          "records_freq_gt_1000": 0,
+          "records_freq_gt_5000": 0
+        },
+        "concentration_shares_pct": {
+          "top1_share": 0.0004,
+          "top10_share": 0.0033,
+          "top100_share": 0.026,
+          "top1000_share": 0.1781
+        },
+        "top20_values": [
+          {
+            "value": "1948 WEAVER FOREST WAY, MORRISVILLE, NC",
+            "frequency": 18
+          },
+          {
+            "value": "842 38, CALEDONAI TOWNSHIP, WI",
+            "frequency": 18
+          },
+          {
+            "value": "66 FRANK EDGE, ALTO, TX",
+            "frequency": 17
+          },
+          {
+            "value": "G-58/1, BENSON CROSS ROAD, BANGALORE., Karnataka",
+            "frequency": 16
+          },
+          {
+            "value": "55 500, SALT LAKE CITY, UT",
+            "frequency": 16
+          },
+          {
+            "value": "##1105 M, NULL, BIRMINGHAM, AL",
+            "frequency": 16
+          },
+          {
+            "value": "302 REGENCY CT, AMES, IA",
+            "frequency": 16
+          },
+          {
+            "value": "3710 GOLDFIELD RD, APACHE JUNCTION, AZ",
+            "frequency": 15
+          },
+          {
+            "value": "06252 TALIAFERRO WAY, ALEANDRIA, VA",
+            "frequency": 15
+          },
+          {
+            "value": "17200 BELL RD, SURPRISE, AZ",
+            "frequency": 15
+          },
+          {
+            "value": "2782 330, BURNET, TX",
+            "frequency": 15
+          },
+          {
+            "value": "5335 FM 2412, GATESVILLE, TX",
+            "frequency": 15
+          },
+          {
+            "value": "200, SALT LAKE CITY, UT",
+            "frequency": 14
+          },
+          {
+            "value": "12-1-331/C/1, DATTATREYA COLONY ASIF NAGAR, HYDERABAD, Telangana",
+            "frequency": 14
+          },
+          {
+            "value": "2702 963, BURNET, TX",
+            "frequency": 14
+          },
+          {
+            "value": "53-57 VALLEY VU CONDO, NEW MILFORD, CT",
+            "frequency": 14
+          },
+          {
+            "value": "24818  LAZY WAY, TOMBALL, TX",
+            "frequency": 14
+          },
+          {
+            "value": "1036  154, NEW BROCKTON, AL",
+            "frequency": 14
+          },
+          {
+            "value": "SONA BANANA SUPPLIERSNEAR DATTAMANDIR AT POST RAVER, JALGAON, Maharashtra",
+            "frequency": 14
+          },
+          {
+            "value": "3401- 150, MILAN, IN",
+            "frequency": 14
+          }
+        ]
+      }
+    },
+    "source3": {
+      "business_name": {
+        "unique_values": 4651609,
+        "total_records": 5285603,
+        "max_frequency": 421,
+        "frequency_quantiles": {
+          "P50": 1.0,
+          "P75": 1.0,
+          "P90": 1.0,
+          "P95": 2.0,
+          "P99": 4.0,
+          "P99.9": 17.0
+        },
+        "threshold_record_counts": {
+          "records_freq_gt_1": 892270,
+          "records_freq_gt_5": 317851,
+          "records_freq_gt_10": 212092,
+          "records_freq_gt_50": 40727,
+          "records_freq_gt_100": 15646,
+          "records_freq_gt_500": 0,
+          "records_freq_gt_1000": 0,
+          "records_freq_gt_5000": 0
+        },
+        "concentration_shares_pct": {
+          "top1_share": 0.008,
+          "top10_share": 0.0672,
+          "top100_share": 0.2979,
+          "top1000_share": 1.1405
+        },
+        "top20_values": [
+          {
+            "value": "Primary Care",
+            "frequency": 421
+          },
+          {
+            "value": "Physical Therapy",
+            "frequency": 399
+          },
+          {
+            "value": "Pediatric Dental",
+            "frequency": 393
+          },
+          {
+            "value": "Womens Health",
+            "frequency": 379
+          },
+          {
+            "value": "Urgent Care",
+            "frequency": 377
+          },
+          {
+            "value": "Pediatric Dentistry",
+            "frequency": 361
+          },
+          {
+            "value": "Behavioral Health",
+            "frequency": 330
+          },
+          {
+            "value": "Pediatric",
+            "frequency": 321
+          },
+          {
+            "value": "Internal Medicine",
+            "frequency": 319
+          },
+          {
+            "value": "The Dent",
+            "frequency": 254
+          },
+          {
+            "value": "Straight Edge",
+            "frequency": 252
+          },
+          {
+            "value": "Foot & Ankle",
+            "frequency": 240
+          },
+          {
+            "value": "earnosethroat.com",
+            "frequency": 238
+          },
+          {
+            "value": "Ear Nose & Throat",
+            "frequency": 238
+          },
+          {
+            "value": "Main Street",
+            "frequency": 231
+          },
+          {
+            "value": "Back Alley",
+            "frequency": 222
+          },
+          {
+            "value": "SC",
+            "frequency": 197
+          },
+          {
+            "value": "Apex",
+            "frequency": 192
+          },
+          {
+            "value": "Vision",
+            "frequency": 185
+          },
+          {
+            "value": "SI",
+            "frequency": 180
+          }
+        ]
+      },
+      "business_address": {
+        "unique_values": 4632764,
+        "total_records": 5109687,
+        "max_frequency": 29,
+        "frequency_quantiles": {
+          "P50": 1.0,
+          "P75": 1.0,
+          "P90": 1.0,
+          "P95": 2.0,
+          "P99": 3.0,
+          "P99.9": 5.0
+        },
+        "threshold_record_counts": {
+          "records_freq_gt_1": 859813,
+          "records_freq_gt_5": 21635,
+          "records_freq_gt_10": 3422,
+          "records_freq_gt_50": 0,
+          "records_freq_gt_100": 0,
+          "records_freq_gt_500": 0,
+          "records_freq_gt_1000": 0,
+          "records_freq_gt_5000": 0
+        },
+        "concentration_shares_pct": {
+          "top1_share": 0.0006,
+          "top10_share": 0.0047,
+          "top100_share": 0.0326,
+          "top1000_share": 0.1901
+        },
+        "top20_values": [
+          {
+            "value": "Ground Floor, Bangalore, KA",
+            "frequency": 29
+          },
+          {
+            "value": "Floor, Mumbai, MH",
+            "frequency": 26
+          },
+          {
+            "value": "18, Kolkata, Howrah, WB",
+            "frequency": 26
+          },
+          {
+            "value": "303, Mumbai, MH",
+            "frequency": 25
+          },
+          {
+            "value": "12, Ahmedabad, GJ",
+            "frequency": 23
+          },
+          {
+            "value": "4, Mumbai, MH",
+            "frequency": 23
+          },
+          {
+            "value": "101, Mumbai, Mumbai City, MH",
+            "frequency": 23
+          },
+          {
+            "value": "Floor, Bangalore, KA",
+            "frequency": 22
+          },
+          {
+            "value": "3, Ahmedabad, GJ",
+            "frequency": 21
+          },
+          {
+            "value": "301, Mumbai, Mumbai City, MH",
+            "frequency": 21
+          },
+          {
+            "value": "5, Ahmedabad, GJ",
+            "frequency": 21
+          },
+          {
+            "value": "1, Kolkata, Howrah, WB",
+            "frequency": 21
+          },
+          {
+            "value": "7, Kolkata, Howrah, WB",
+            "frequency": 21
+          },
+          {
+            "value": "601, Mumbai, MH",
+            "frequency": 21
+          },
+          {
+            "value": "3, Kolkata, Howrah, WB",
+            "frequency": 20
+          },
+          {
+            "value": "10, Kolkata, Howrah, WB",
+            "frequency": 20
+          },
+          {
+            "value": "2, Kolkata, Howrah, WB",
+            "frequency": 20
+          },
+          {
+            "value": "2, Mumbai, Mumbai City, MH",
+            "frequency": 20
+          },
+          {
+            "value": "2, Mumbai, MH",
+            "frequency": 20
+          },
+          {
+            "value": "4, Kolkata, Howrah, WB",
+            "frequency": 20
+          }
+        ]
+      }
+    }
+  },
+  "duplicate_structure_audit": {
+    "source1": {
+      "duplicate_entity_ids": 0,
+      "duplicate_full_rows": 0,
+      "duplicate_names": 667592,
+      "duplicate_addresses": 76215,
+      "duplicate_name_address_pairs": 0,
+      "duplicate_name_address_pct": 0.0,
+      "duplicate_country_name": 666936,
+      "duplicate_country_address": 76215
+    },
+    "source2": {
+      "duplicate_entity_ids": 0,
+      "duplicate_full_rows": 0,
+      "duplicate_names": 632607,
+      "duplicate_addresses": 697355,
+      "duplicate_name_address_pairs": 25891,
+      "duplicate_name_address_pct": 0.5143,
+      "duplicate_country_name": 627643,
+      "duplicate_country_address": 697353
+    },
+    "source3": {
+      "duplicate_entity_ids": 0,
+      "duplicate_full_rows": 0,
+      "duplicate_names": 633994,
+      "duplicate_addresses": 652839,
+      "duplicate_name_address_pairs": 18881,
+      "duplicate_name_address_pct": 0.3572,
+      "duplicate_country_name": 627547,
+      "duplicate_country_address": 652837
+    }
+  },
+  "unicode_encoding_audit": {
+    "source1": {
+      "name_non_ascii_count": 0,
+      "name_non_ascii_pct": 0.0,
+      "addr_non_ascii_count": 554,
+      "addr_non_ascii_pct": 0.0251,
+      "name_control_char_count": 1,
+      "addr_control_char_count": 70,
+      "name_suspicious_encoding_candidate_count": 0,
+      "addr_suspicious_encoding_candidate_count": 539,
+      "non_ascii_sample_records": [
+        {
+          "id": "S1-104226194",
+          "name": "Global Lotus Construction Pvt Ltd",
+          "addr": "A-212, Malhotra Complex, Gali No. \u00c2\u0080\u0093 01, Vikas Marg, Shakarpur, Laxmi Nagar, East Delhi, Delhi",
+          "country": "India"
+        },
+        {
+          "id": "S1-388056557",
+          "name": "JSU Land Private Limited",
+          "addr": "C 12/27 \u00c2\u0080\u0093A & C 12/28, Lahangpura Aurangabad, Varanasi, Uttar Pradesh",
+          "country": "India"
+        },
+        {
+          "id": "S1-403268983",
+          "name": "Royal Foundation Private Limited",
+          "addr": "Hyderabad, Vsp\u00e2\u0080\u0099S Bhavana Surovar, Madhavapuri, Hill Flat No.101, First Floor, Pjr Enclave, Ch, Andanagar, Hyderabad, Plot No.277, Telangana",
+          "country": "India"
+        },
+        {
+          "id": "S1-489323344",
+          "name": "Sapphire Developers Public Limited",
+          "addr": "14/2, Burdwan Road, Sidhartha Apartment, 6Th Floor, Block \u00c2\u0080\u0093 B, Flat No. 6C (4), Kolkata, Kolkata, Howrah, West Bengal",
+          "country": "India"
+        },
+        {
+          "id": "S1-973804694",
+          "name": "Madhumita Software Private Limited",
+          "addr": "8-2-293/82/J/B/87/A, Plot \u00c2\u0080\u0093 B, Journalists Colony, Jubilee Hills, Hyderabad, Telangana",
+          "country": "India"
+        }
+      ]
+    },
+    "source2": {
+      "name_non_ascii_count": 764608,
+      "name_non_ascii_pct": 15.187,
+      "addr_non_ascii_count": 478453,
+      "addr_non_ascii_pct": 9.5033,
+      "name_control_char_count": 3,
+      "addr_control_char_count": 119,
+      "name_suspicious_encoding_candidate_count": 0,
+      "addr_suspicious_encoding_candidate_count": 1116,
+      "non_ascii_sample_records": [
+        {
+          "id": "S2-166376419",
+          "name": "\u0930\u093e\u092e \u092e\u093e\u0930\u094d\u0915\u0947\u091f\u093f\u0902\u0917 \u092a\u094d\u0930\u093e\u0907\u0935\u0947\u091f \u0932\u093f\u092e\u093f\u091f\u0947\u0921",
+          "addr": "KH NO. -570/13, NEW DELHI, WEST DELHI, Delhi",
+          "country": "India"
+        },
+        {
+          "id": "S2-639257739",
+          "name": "\u0906\u0926\u093f\u0924\u094d\u092f \u092a\u094d\u0930\u0949\u092a\u0930\u094d\u091f\u0940\u091c \u090f\u0932\u090f\u0932\u092a\u0940",
+          "addr": "G-3/571, GULMOHAR COLONY, BHOPAL, Madhya Pradesh",
+          "country": "India"
+        },
+        {
+          "id": "S2-615967906",
+          "name": "\u0938\u0928 \u0915\u0902\u0938\u094d\u091f\u094d\u0930\u0915\u094d\u0936\u0902\u0938 \u092a\u094d\u0930\u093e\u0907\u0935\u0947\u091f \u0932\u093f\u092e\u093f\u091f\u0947\u0921",
+          "addr": "43 SUKH SAMRUDDHI, Maharashtra, PUNE REGION, PUNE, BUNGALOW NO. 5, S. NO. 5, VIDISHA SOCIETY, KARVE NAGAR",
+          "country": "India"
+        },
+        {
+          "id": "S2-566688803",
+          "name": "\u0930\u093f\u092f\u0932 \u092e\u0949\u0921\u0930\u094d\u0928 \u092b\u0942\u0921 \u0932\u093f\u092e\u093f\u091f\u0947\u0921",
+          "addr": "SHP NO. G-4, PLOT NO. 19, SECTOR 42, NERUL, THANE, NAVI MUMBAI, Maharashtra",
+          "country": "India"
+        },
+        {
+          "id": "S2-879667609",
+          "name": "\u0b95\u0bc1\u0bb3\u0bcb\u0baa\u0bb2\u0bcd \u0baa\u0bbf\u0b9a\u0bbf\u0ba9\u0bb8\u0bcd \u0baa\u0bbf\u0bb0\u0bc8\u0bb5\u0bc7\u0b9f\u0bcd \u0bb2\u0bbf\u0bae\u0bbf\u0b9f\u0bc6\u0b9f\u0bcd",
+          "addr": "#C-21 - S, AMBATTUR, CHENNAI, Tamil Nadu",
+          "country": "India"
+        }
+      ]
+    },
+    "source3": {
+      "name_non_ascii_count": 606737,
+      "name_non_ascii_pct": 11.479,
+      "addr_non_ascii_count": 476588,
+      "addr_non_ascii_pct": 9.0167,
+      "name_control_char_count": 1,
+      "addr_control_char_count": 125,
+      "name_suspicious_encoding_candidate_count": 0,
+      "addr_suspicious_encoding_candidate_count": 949,
+      "non_ascii_sample_records": [
+        {
+          "id": "S3-22467283",
+          "name": "LLC Moncada L\u00e9arning Center",
+          "addr": "5780 Fawn Ct, Fort Worth, Texas",
+          "country": "US"
+        },
+        {
+          "id": "S3-960981775",
+          "name": "Pvt. EFS Print Ventures Ltd.",
+          "addr": "Door No 183, 41St Cross, 22Nd Main 9Th Block Jayanagar, Bengaluru Urban, Bangalore, \u0c95\u0cb0\u0ccd\u0ca8\u0cbe\u0c9f\u0c95",
+          "country": "India"
+        },
+        {
+          "id": "S3-16693061",
+          "name": "B\u00e9que",
+          "addr": "189 Connmre Dr, Nashville, Tennessee",
+          "country": "US"
+        },
+        {
+          "id": "S3-45067784",
+          "name": "\u0b85\u0bb0\u0bbf\u0bb9\u0ba8\u0bcd\u0ba4\u0bcd Foundation Private Limited",
+          "addr": "Saranampatti Roadvellakinar Post Coimbatore, Tamilnadu, Coimbatore, TN",
+          "country": "India"
+        },
+        {
+          "id": "S3-554084947",
+          "name": "Palace Vidyalaya",
+          "addr": "Plot No.: 3829/3250, Near Metro Pillar No: 234, Kanhaiya Nagar, Tri Nagar, Delhi, New Delhi, \u0926\u093f\u0932\u094d\u0932\u0940",
+          "country": "India"
+        }
+      ]
+    }
+  },
+  "legal_suffix_audit": {
+    "source1": {
+      "inc_count": 238317,
+      "llc_count": 376267,
+      "ltd_count": 670935,
+      "pvt_ltd_count": 553817,
+      "corp_count": 49053,
+      "co_count": 41254,
+      "any_legal_suffix_count": 1411452,
+      "any_legal_suffix_pct": 63.9586
+    },
+    "source2": {
+      "inc_count": 426421,
+      "llc_count": 551599,
+      "ltd_count": 927234,
+      "pvt_ltd_count": 717357,
+      "corp_count": 204107,
+      "co_count": 170511,
+      "any_legal_suffix_count": 2490327,
+      "any_legal_suffix_pct": 49.4641
+    },
+    "source3": {
+      "inc_count": 441686,
+      "llc_count": 597911,
+      "ltd_count": 1101240,
+      "pvt_ltd_count": 860152,
+      "corp_count": 198023,
+      "co_count": 175104,
+      "any_legal_suffix_count": 2743094,
+      "any_legal_suffix_pct": 51.8975
+    }
+  },
+  "outlier_samples": {
+    "source1": {
+      "short_names_sample": [],
+      "long_names_sample": [
+        {
+          "id": "S1-590655896",
+          "name": "164/B-43 Vinayaka.Plaza 2Nd Floor 24Th Cross Ro Ad 6Th Block Jayanagar Bangalore 560082 Breweries Pvt Ltd",
+          "addr": "Bangalore, No, Karnataka, 164/B-43 Vinayaka.Plaza 2Nd Floor 24Th Cross Ro Ad 6Th Block Jayanagar Bangalore",
+          "country": "India"
+        },
+        {
+          "id": "S1-821281223",
+          "name": "First Floor Survey No. 134/2/2/1B Bld/B Mp/1 Patil Heritage Shivajinagar Technologies Private Limited",
+          "addr": "First Floor Survey No. 134/2/2/1B Bld/B Mp/1 Patil Heritage Shivajinagar, Pune, Flat No 1, Maharashtra",
+          "country": "India"
+        }
+      ],
+      "digit_heavy_names_sample": [],
+      "long_addresses_sample": [
+        {
+          "id": "S1-785847572",
+          "name": "Consulting Nyasa Nursing Private Limited",
+          "addr": "2505, Tower 1, Oakwood, Runwal Greens, Mulund Goreagon Link Road, Near Fortis Hospital, Bhandup West, Mumbai, Maharashtra",
+          "country": "India"
+        },
+        {
+          "id": "S1-630223771",
+          "name": "All International LLP",
+          "addr": "Office 105, Flr-1, Sujata Chambers, Abhaychand Gandhi Marg, Mirchi Gully Masjid Stn Man, Dvi, Mumbai, Mumbai City, Maharashtra",
+          "country": "India"
+        },
+        {
+          "id": "S1-106221717",
+          "name": "Aditya Sun Consultants Private Limited",
+          "addr": "Sy.No.1009, Flat No.60206, Iind Floor, Maple Block Indufortune Fields, 13 Phase, Kphb Colony, Kukatpally, Hyderabad, Telangana",
+          "country": "India"
+        },
+        {
+          "id": "S1-387694500",
+          "name": "Bombay Power Private Limited",
+          "addr": "No: 32/2, 2Nd Floor, Mcc Towers, Opp To Sigma Soft Tech Park, Whitefield Main Road, Ramagon, Danahalli, Bangalore, Karnataka",
+          "country": "India"
+        },
+        {
+          "id": "S1-848777360",
+          "name": "India Northend Foundations Limited",
+          "addr": "1-7-1074/B, Flat No. 309, B Block, 3Rd Floor, Dattasai Commercial Complex, Rtcxroad, Ch, Ikkadpally, Hyderabad, Telangana",
+          "country": "India"
+        }
+      ]
+    },
+    "source2": {
+      "short_names_sample": [
+        {
+          "id": "S2-54720637",
+          "name": "MT",
+          "addr": "25 PALMER SAINT, FALL RIVER, MA",
+          "country": "US"
+        },
+        {
+          "id": "S2-5121581",
+          "name": "M\u00cd",
+          "addr": "825. WHITNEY RD, NULL, ONTARIO, NY",
+          "country": "US"
+        },
+        {
+          "id": "S2-221379524",
+          "name": "CS",
+          "addr": "NO 037/1, BANGALORE, Karnataka",
+          "country": "India"
+        },
+        {
+          "id": "S2-185005326",
+          "name": "SI",
+          "addr": "ASTRA TOWER, PLOT NO C/1, ACTION AREA 2C, NEW TDWN, RAJARHAT, KOLKATA, West Bengal",
+          "country": "India"
+        },
+        {
+          "id": "S2-267140070",
+          "name": "Qm",
+          "addr": "31283 BURNT CABIN ROAD, PARK HILL, OK",
+          "country": "US"
+        }
+      ],
+      "long_names_sample": [
+        {
+          "id": "S2-603021191",
+          "name": "LTD. 303&304 DABOUR BUILDING C-I LOCAL SHOPPING CENTRE IIND FLOOR JANAK ELECTRONICS OVERSEAS PVT. CENTER",
+          "addr": "HN C-13 DJM 310, 303&304 DABOUR BUILDING C-I LOCAL SHOPPING CENTRE IIND FLOOR JANAK PURI, DELHI",
+          "country": "India"
+        },
+        {
+          "id": "S2-556494127",
+          "name": "164/B-43 VINAYAKA.PLAZA 2ND FLOOR 24TH CROSS RO AD 6TH BLOCK JAYANAGAR BANGALORE 560082 BREWERIES (PVT)",
+          "addr": "NO, 164/B-43- VINAYAKA.PLAZA 2ND FLOOR 24TH CROSS RO AD 6TH BLOCK JAYANAGAR BANGALORE, Karnataka",
+          "country": "India"
+        },
+        {
+          "id": "S2-292883139",
+          "name": "First Floor Survey No. 134/2/2/1b Bld/B Mp/1 Patil Heritage Shivajinagar Technologies Private Limited",
+          "addr": "FLAT NO 1. , FIRST FLOOR SURVEY NO. 134/2/2/1B BLD/B MP/1 PATIL HERITAGE SHIVAJINAGAR, Maharashtra",
+          "country": "India"
+        }
+      ],
+      "digit_heavy_names_sample": [
+        {
+          "id": "S2-351369323",
+          "name": "18  29",
+          "addr": "16439 STATE HIGHWAY OO, STRAFFORD CDP, MO",
+          "country": "US"
+        },
+        {
+          "id": "S2-173131315",
+          "name": "1 800",
+          "addr": "1296 BLAZING SADDLE RD, VAIL, AZ",
+          "country": "US"
+        },
+        {
+          "id": "S2-695302733",
+          "name": "12 22",
+          "addr": "AL, null, VASSIE DR, TUSCALOOSA",
+          "country": "US"
+        },
+        {
+          "id": "S2-516566905",
+          "name": "3 28",
+          "addr": "MO, OSAGE BEACH CITY, 4800 EAGLEVIEW DR",
+          "country": "US"
+        },
+        {
+          "id": "S2-265975899",
+          "name": "27 13",
+          "addr": "AUSTIN, 3001 MENCHACA ROAD, TX",
+          "country": "US"
+        }
+      ],
+      "long_addresses_sample": [
+        {
+          "id": "S2-784592218",
+          "name": "Bangalore Ltd Trading Pvt North",
+          "addr": "PLOT NO ##25 , FIRST FLOOR, NORTH WING I, JYOTHI NAGAR III CROSS, CB HALLI, MS PALYA, NEAR SAMBHARAM COLLEGE, BANGALORE NORTH, \u0c95\u0cb0\u0ccd\u0ca8\u0cbe\u0c9f\u0c95",
+          "country": "India"
+        },
+        {
+          "id": "S2-735885703",
+          "name": "\u091c\u0948\u0928 \u0935\u0947\u0902\u091a\u0930\u094d\u0938 \u092a\u094d\u0930\u093e\u0907\u0935\u0947\u091f \u0932\u093f\u092e\u093f\u091f\u0947\u0921",
+          "addr": "DOOR NO 149 SHOP F-1, FIRST FLOOR, PLOT NO. 4, SEC-12, PKT -5, MANISH METRO PLAZA-IV, D, WARKA, WEST DELHI, DELHI, \u0926\u093f\u0932\u094d\u0932\u0940",
+          "country": "India"
+        },
+        {
+          "id": "S2-688907717",
+          "name": "\u0cae\u0cbe\u0ca1\u0cb0\u0ccd\u0ca8\u0ccd \u0c95\u0ca8\u0ccd\u0cb8\u0cb2\u0ccd\u0c9f\u0cc6\u0c82\u0c9f\u0ccd\u0cb8\u0ccd \u0caa\u0ccd\u0cb0\u0cc8\u0cb5\u0cc7\u0c9f\u0ccd \u0cb2\u0cbf\u0cae\u0cbf\u0c9f\u0cc6\u0ca1\u0ccd",
+          "addr": "125, 7TH CROSS RD, OFF BANNERGHATTA ROAD, DOLLAR LAYOUT, BTM 2ND STAGE, BILEKAHALLI, BANGALORE, BANGALORE SOUTH, \u0c95\u0cb0\u0ccd\u0ca8\u0cbe\u0c9f\u0c95",
+          "country": "India"
+        },
+        {
+          "id": "S2-258702122",
+          "name": "L.L.P. ADS & SONS",
+          "addr": "ROOM NO 1/4 GROUND FLOORAYYAPPANKAVU TEMPLE BUILDING VELLANIKKARA NADKKATHARA P O, THRISUR, MALAPPURAM, THRISSUR, Kerala",
+          "country": "India"
+        },
+        {
+          "id": "S2-20799819",
+          "name": "Sk Services-Ltd",
+          "addr": "BUNGLOW 20, SHUBHLABH CO OP HOUSING SOCIETY LTD., NR SUN N STEP CLUB, SATTADHAR CROSS ROAD, THALTEJ, AHMADABAD CITY, Gujarat",
+          "country": "India"
+        }
+      ]
+    },
+    "source3": {
+      "short_names_sample": [
+        {
+          "id": "S3-706931985",
+          "name": "GM",
+          "addr": "H No.-25 Lords Colony, Nayapura, Lalghati, Huzur, Bhopal, Madhya Pradesh",
+          "country": "India"
+        },
+        {
+          "id": "S3-19799772",
+          "name": "AC",
+          "addr": "Fh-906 D.D.Nagar Rajawat, Bhawan Ckt-1 Pole-2, Morar, Gwalior, Madhya Pradesh",
+          "country": "India"
+        },
+        {
+          "id": "S3-904389726",
+          "name": "LC",
+          "addr": "Hari Sudharshana Carnival No.6, Coimbatore, Tamil Nadu, Bharathi Nagar, Ganapathy",
+          "country": "India"
+        },
+        {
+          "id": "S3-709470866",
+          "name": "IE",
+          "addr": "No40, Old No22, 24North Road Cit Nagar West, Chennai 35, Chennai, Tamil Nadu",
+          "country": "India"
+        },
+        {
+          "id": "S3-428209909",
+          "name": "SS",
+          "addr": "Flat No. C-504, 5Th Floor, Jalvayu Tower, Rajarhat, Newtown, Kolkata, Kolkata, Howrah, West Bengal",
+          "country": "India"
+        }
+      ],
+      "long_names_sample": [
+        {
+          "id": "S3-427553313",
+          "name": "First Floor Survey No. 134/2/2/1B Bld/B Mp/1 Patil Heritage Shivajinagar Technologies Industries Private Ltd",
+          "addr": "No 14., <NULL>, First Floor Survey No. 134/2/2/1B Bld/b Mp/1 Patil Heritage Shivajinagar, Pune, MH",
+          "country": "India"
+        },
+        {
+          "id": "S3-337462666",
+          "name": "164/B-43 Vinayaka.Plaza 2Nd Floor 24Th Cross Ad Ro 6Th Block Jayanagar Bangalore 560082 560082 Breweries Industries Pvt Ltd",
+          "addr": "#36 No, 164/B-43 Vinayaka.plaza 2Nd Floor 24Th Cross Ro Ad 6Th Block Jayanagar Bangalore, Bangalore, KA",
+          "country": "India"
+        },
+        {
+          "id": "S3-579326566",
+          "name": "First Floor Survey No. 134/2/2/1b Bld/B Mp/1 Patihlt Heritage Shivajinagar-Technologies Private Limited",
+          "addr": "Door No 1, First Floor Survey No. 134/2/2/1B Bld/b Mp/1 Patil Heritage Shivajinagar, Pune, MH",
+          "country": "India"
+        }
+      ],
+      "digit_heavy_names_sample": [
+        {
+          "id": "S3-223962428",
+          "name": "2775",
+          "addr": "1238 Agency Street, Burlington, IA",
+          "country": "US"
+        },
+        {
+          "id": "S3-742705431",
+          "name": "1 800",
+          "addr": "6001 S St, Sacramento, California",
+          "country": "US"
+        },
+        {
+          "id": "S3-864321675",
+          "name": "25 3",
+          "addr": "1800-1802 Hull Avenue, Westchester, Illinois",
+          "country": "US"
+        },
+        {
+          "id": "S3-392052073",
+          "name": "1890",
+          "addr": "Unit 1504, TX, 4405 Navarro Street, Victoria",
+          "country": "US"
+        },
+        {
+          "id": "S3-752409718",
+          "name": "1 800",
+          "addr": "630 Chip Ct, Gurnee, Illinois",
+          "country": "US"
+        }
+      ],
+      "long_addresses_sample": [
+        {
+          "id": "S3-650745475",
+          "name": "\u0d15\u0d43\u0d37\u0d4d\u0d23 \u0d07\u0d28\u0d4d\u0d31\u0d7c\u0d28\u0d3e\u0d37\u0d23\u0d7d \u0d39\u0d3e\u0d7c\u0d21\u0d4d\u200c\u0d35\u0d46\u0d2f\u0d7c \u0d2a\u0d4d\u0d30\u0d48\u0d35\u0d31\u0d4d\u0d31\u0d4d \u0d32\u0d3f\u0d2e\u0d3f\u0d31\u0d4d\u0d31\u0d21\u0d4d",
+          "addr": "Trivandrum, Thiruvananthapuram, KL, Tc 2/2409, Asiatic Business Center Abc Tower Near, Toyota Showroom, Atinkuzhy, Kazhakuttom",
+          "country": "India"
+        },
+        {
+          "id": "S3-585013024",
+          "name": "Pirvaote Life Connect [Limited]",
+          "addr": "H.no 10, Bengaluru Urban, KA, (Old No.200), Pid No 98-64-10, Hebbal Gangenahalli Extention, 10Th Cross, Cbi Main Road, Ganganagar, Bbmp Ward No.98, Bangalore",
+          "country": "India"
+        },
+        {
+          "id": "S3-104260598",
+          "name": "Universal Services Prfviate Limited",
+          "addr": "6/170, Saravana Poyka, Madathuvilakam Perukavu P.o., Malayinkeezhu, Thiruvananthapuram, Thiruvananthapuram, Trivandrum, \u0d15\u0d47\u0d30\u0d33\u0d02",
+          "country": "India"
+        },
+        {
+          "id": "S3-550958304",
+          "name": "Miraaria",
+          "addr": "Unit No.19, 3Rd Floor @ Aeromall, 333, Domestic Airport, Pune International Airport Area, Lohegaon, Pune City, Pune, Maharashtra",
+          "country": "India"
+        },
+        {
+          "id": "S3-684237045",
+          "name": "Laxmi Labs Care Corp",
+          "addr": "Office No.- F-16a, 1St Floor, Haware Centurian Off. Plot No.-88-91, Sector-19a, Nerul (East), Navi Mumbai, Thane, \u092e\u0939\u093e\u0930\u093e\u0937\u094d\u091f\u094d\u0930",
+          "country": "India"
+        }
+      ]
+    }
+  },
+  "country_distribution": {
+    "source1": {
+      "total_records": 2206821,
+      "raw_distinct_countries": {
+        "US": {
+          "count": 1323633,
+          "percentage": 59.979174
+        },
+        "India": {
+          "count": 883188,
+          "percentage": 40.020826
+        }
+      },
+      "derived_normalized_countries": {
+        "us": {
+          "count": 1323633,
+          "percentage": 59.979174
+        },
+        "india": {
+          "count": 883188,
+          "percentage": 40.020826
+        }
+      },
+      "missing_country_count": 0
+    },
+    "source2": {
+      "total_records": 5034616,
+      "raw_distinct_countries": {
+        "US": {
+          "count": 3016817,
+          "percentage": 59.921492
+        },
+        "India": {
+          "count": 2017799,
+          "percentage": 40.078508
+        }
+      },
+      "derived_normalized_countries": {
+        "us": {
+          "count": 3016817,
+          "percentage": 59.921492
+        },
+        "india": {
+          "count": 2017799,
+          "percentage": 40.078508
+        }
+      },
+      "missing_country_count": 0
+    },
+    "source3": {
+      "total_records": 5285603,
+      "raw_distinct_countries": {
+        "US": {
+          "count": 3170056,
+          "percentage": 59.975295
+        },
+        "India": {
+          "count": 2115547,
+          "percentage": 40.024705
+        }
+      },
+      "derived_normalized_countries": {
+        "us": {
+          "count": 3170056,
+          "percentage": 59.975295
+        },
+        "india": {
+          "count": 2115547,
+          "percentage": 40.024705
+        }
+      },
+      "missing_country_count": 0
+    }
+  },
+  "ground_truth_cardinality_100pct": {
+    "total_source1_entities": 2206821,
+    "total_positive_links": 7638365,
+    "total_s2_links": 3693619,
+    "total_s3_links": 3944746,
+    "sum_s2_s3_links": 7638365,
+    "weighted_link_sum_check": 7638365,
+    "unmatched_count_0_matches": 123247,
+    "unmatched_rate_pct": 5.584821,
+    "singleton_count_1_match": 119157,
+    "singleton_rate_pct": 5.399486,
+    "discrete_cardinality_distribution": {
+      "0": {
+        "cardinality": 0,
+        "label": "0_matches_unmatched",
+        "s1_entity_count": 123247,
+        "percentage_of_s1": 5.584821,
+        "weighted_links": 0
+      },
+      "1": {
+        "cardinality": 1,
+        "label": "1_match_singleton",
+        "s1_entity_count": 119157,
+        "percentage_of_s1": 5.399486,
+        "weighted_links": 119157
+      },
+      "2": {
+        "cardinality": 2,
+        "label": "2_matches",
+        "s1_entity_count": 375212,
+        "percentage_of_s1": 17.002376,
+        "weighted_links": 750424
+      },
+      "3": {
+        "cardinality": 3,
+        "label": "3_matches",
+        "s1_entity_count": 530841,
+        "percentage_of_s1": 24.054556,
+        "weighted_links": 1592523
+      },
+      "4": {
+        "cardinality": 4,
+        "label": "4_matches",
+        "s1_entity_count": 484115,
+        "percentage_of_s1": 21.937212,
+        "weighted_links": 1936460
+      },
+      "5": {
+        "cardinality": 5,
+        "label": "5_matches",
+        "s1_entity_count": 321957,
+        "percentage_of_s1": 14.589176,
+        "weighted_links": 1609785
+      },
+      "6": {
+        "cardinality": 6,
+        "label": "6_matches",
+        "s1_entity_count": 164868,
+        "percentage_of_s1": 7.470837,
+        "weighted_links": 989208
+      },
+      "7": {
+        "cardinality": 7,
+        "label": "7_matches",
+        "s1_entity_count": 63968,
+        "percentage_of_s1": 2.898649,
+        "weighted_links": 447776
+      },
+      "8": {
+        "cardinality": 8,
+        "label": "8_matches",
+        "s1_entity_count": 18680,
+        "percentage_of_s1": 0.846466,
+        "weighted_links": 149440
+      },
+      "9": {
+        "cardinality": 9,
+        "label": "9_matches",
+        "s1_entity_count": 4205,
+        "percentage_of_s1": 0.190546,
+        "weighted_links": 37845
+      },
+      "10": {
+        "cardinality": 10,
+        "label": "10_matches",
+        "s1_entity_count": 534,
+        "percentage_of_s1": 0.024198,
+        "weighted_links": 5340
+      },
+      "11": {
+        "cardinality": 11,
+        "label": "11_matches",
+        "s1_entity_count": 37,
+        "percentage_of_s1": 0.001677,
+        "weighted_links": 407
+      }
+    },
+    "cardinality_statistics": {
+      "min": 0,
+      "max": 11,
+      "mean": 3.4613,
+      "std": 1.7053,
+      "Q1_P25": 2.0,
+      "Median_P50": 3.0,
+      "Q3_P75": 5.0,
+      "P90": 6.0,
+      "P95": 6.0,
+      "P99": 8.0,
+      "P99.9": 9.0
+    }
+  },
+  "ground_truth_country_consistency_100pct": {
+    "total_links_evaluated": 7638365,
+    "matching_country_links": 7638365,
+    "matching_country_rate_pct": 100.0,
+    "cross_country_links": 0,
+    "orphan_unmatched_links": 0,
+    "classification": "STATISTICAL / DISTRIBUTIONAL CHARACTERISTIC (OPEN-SET PRESERVED)"
+  },
+  "positive_link_representation_sampled": {
+    "sample_size": 50000,
+    "sampling_method": "DuckDB Reservoir Sampling (seed=42)",
+    "name_raw_equality_rate_pct": 4.83,
+    "name_casefold_equality_rate_pct": 10.79,
+    "name_compact_representation_equality_rate_pct": 11.79,
+    "name_unequal_under_compact_representation_pct": 88.21,
+    "addr_raw_equality_rate_pct": 2.14,
+    "addr_casefold_equality_rate_pct": 7.07,
+    "addr_compact_representation_equality_rate_pct": 7.07,
+    "addr_unequal_under_compact_representation_pct": 92.93,
+    "interpretation_note": "Observed representation mismatches indicate that surface-level exact string equality fails on positive pairs. This is an empirical measurement of string discrepancy and does NOT prescribe a specific algorithmic matching technique."
+  },
+  "derived_representation_validation": {
+    "source1": {
+      "name_casefold": {
+        "changed_rows": 2206821,
+        "changed_rows_pct": 100.0,
+        "raw_unique_values": 1539229,
+        "derived_unique_values": 1538804,
+        "unique_value_reduction_pct": 0.0276
+      },
+      "name_whitespace_norm": {
+        "changed_rows": 2206821,
+        "changed_rows_pct": 100.0,
+        "raw_unique_values": 1539229,
+        "derived_unique_values": 1538804,
+        "unique_value_reduction_pct": 0.0276
+      },
+      "name_unicode_preserving_compact": {
+        "changed_rows": 2206821,
+        "changed_rows_pct": 100.0,
+        "raw_unique_values": 1539229,
+        "derived_unique_values": 1538796,
+        "unique_value_reduction_pct": 0.0281,
+        "collision_quantiles": {
+          "P50": 1.0,
+          "P90": 2.0,
+          "P95": 3.0,
+          "P99": 8.0,
+          "P99.9": 44.0,
+          "Max": 253
+        },
+        "high_frequency_bucket_records": {
+          "gt_10": 349722,
+          "gt_50": 76920,
+          "gt_100": 10898,
+          "gt_500": 0,
+          "gt_1000": 0,
+          "gt_5000": 0
+        }
+      },
+      "name_core_legal_suffix_stripped": {
+        "changed_rows": 2206821,
+        "changed_rows_pct": 100.0,
+        "raw_unique_values": 1539229,
+        "derived_unique_values": 1386877,
+        "unique_value_reduction_pct": 9.8979,
+        "collision_quantiles": {
+          "P50": 1.0,
+          "P90": 2.0,
+          "P95": 3.0,
+          "P99": 7.0,
+          "P99.9": 64.0,
+          "Max": 478
+        },
+        "high_frequency_bucket_records": {
+          "gt_10": 502755,
+          "gt_50": 336682,
+          "gt_100": 71981,
+          "gt_500": 0,
+          "gt_1000": 0,
+          "gt_5000": 0
+        }
+      },
+      "addr_casefold": {
+        "changed_rows": 2206821,
+        "changed_rows_pct": 100.0,
+        "raw_unique_values": 2130606,
+        "derived_unique_values": 2130606,
+        "unique_value_reduction_pct": 0.0
+      },
+      "addr_unicode_preserving_compact": {
+        "changed_rows": 2206821,
+        "changed_rows_pct": 100.0,
+        "raw_unique_values": 2130606,
+        "derived_unique_values": 2130594,
+        "unique_value_reduction_pct": 0.0006
+      }
+    },
+    "source2": {
+      "name_casefold": {
+        "changed_rows": 4289038,
+        "changed_rows_pct": 85.19,
+        "raw_unique_values": 4402009,
+        "derived_unique_values": 4287470,
+        "unique_value_reduction_pct": 2.602
+      },
+      "name_whitespace_norm": {
+        "changed_rows": 4289069,
+        "changed_rows_pct": 85.19,
+        "raw_unique_values": 4402009,
+        "derived_unique_values": 4235286,
+        "unique_value_reduction_pct": 3.7874
+      },
+      "name_unicode_preserving_compact": {
+        "changed_rows": 5028261,
+        "changed_rows_pct": 99.87,
+        "raw_unique_values": 4402009,
+        "derived_unique_values": 4252467,
+        "unique_value_reduction_pct": 3.3971,
+        "collision_quantiles": {
+          "P50": 1.0,
+          "P90": 1.0,
+          "P95": 2.0,
+          "P99": 5.0,
+          "P99.9": 23.0,
+          "Max": 494
+        },
+        "high_frequency_bucket_records": {
+          "gt_10": 283847,
+          "gt_50": 40652,
+          "gt_100": 16305,
+          "gt_500": 0,
+          "gt_1000": 0,
+          "gt_5000": 0
+        }
+      },
+      "name_core_legal_suffix_stripped": {
+        "changed_rows": 4350080,
+        "changed_rows_pct": 86.4,
+        "raw_unique_values": 4402009,
+        "derived_unique_values": 3914749,
+        "unique_value_reduction_pct": 11.069,
+        "collision_quantiles": {
+          "P50": 1.0,
+          "P90": 2.0,
+          "P95": 2.0,
+          "P99": 6.0,
+          "P99.9": 27.0,
+          "Max": 548
+        },
+        "high_frequency_bucket_records": {
+          "gt_10": 407677,
+          "gt_50": 107563,
+          "gt_100": 65229,
+          "gt_500": 548,
+          "gt_1000": 0,
+          "gt_5000": 0
+        }
+      },
+      "addr_casefold": {
+        "changed_rows": 4865649,
+        "changed_rows_pct": 96.64,
+        "raw_unique_values": 4337261,
+        "derived_unique_values": 4300742,
+        "unique_value_reduction_pct": 0.842
+      },
+      "addr_unicode_preserving_compact": {
+        "changed_rows": 4865649,
+        "changed_rows_pct": 96.64,
+        "raw_unique_values": 4337261,
+        "derived_unique_values": 4299723,
+        "unique_value_reduction_pct": 0.8655
+      }
+    },
+    "source3": {
+      "name_casefold": {
+        "changed_rows": 4711328,
+        "changed_rows_pct": 89.14,
+        "raw_unique_values": 4651609,
+        "derived_unique_values": 4579083,
+        "unique_value_reduction_pct": 1.5592
+      },
+      "name_whitespace_norm": {
+        "changed_rows": 4711350,
+        "changed_rows_pct": 89.14,
+        "raw_unique_values": 4651609,
+        "derived_unique_values": 4523199,
+        "unique_value_reduction_pct": 2.7606
+      },
+      "name_unicode_preserving_compact": {
+        "changed_rows": 5278465,
+        "changed_rows_pct": 99.86,
+        "raw_unique_values": 4651609,
+        "derived_unique_values": 4538302,
+        "unique_value_reduction_pct": 2.4359,
+        "collision_quantiles": {
+          "P50": 1.0,
+          "P90": 1.0,
+          "P95": 2.0,
+          "P99": 4.0,
+          "P99.9": 20.0,
+          "Max": 515
+        },
+        "high_frequency_bucket_records": {
+          "gt_10": 260026,
+          "gt_50": 54407,
+          "gt_100": 24348,
+          "gt_500": 1023,
+          "gt_1000": 0,
+          "gt_5000": 0
+        }
+      },
+      "name_core_legal_suffix_stripped": {
+        "changed_rows": 4789699,
+        "changed_rows_pct": 90.62,
+        "raw_unique_values": 4651609,
+        "derived_unique_values": 4200718,
+        "unique_value_reduction_pct": 9.6932,
+        "collision_quantiles": {
+          "P50": 1.0,
+          "P90": 1.0,
+          "P95": 2.0,
+          "P99": 5.0,
+          "P99.9": 25.0,
+          "Max": 486
+        },
+        "high_frequency_bucket_records": {
+          "gt_10": 443694,
+          "gt_50": 115518,
+          "gt_100": 70940,
+          "gt_500": 0,
+          "gt_1000": 0,
+          "gt_5000": 0
+        }
+      },
+      "addr_casefold": {
+        "changed_rows": 5109592,
+        "changed_rows_pct": 96.67,
+        "raw_unique_values": 4632764,
+        "derived_unique_values": 4632184,
+        "unique_value_reduction_pct": 0.0125
+      },
+      "addr_unicode_preserving_compact": {
+        "changed_rows": 5109687,
+        "changed_rows_pct": 96.67,
+        "raw_unique_values": 4632764,
+        "derived_unique_values": 4630053,
+        "unique_value_reduction_pct": 0.0585
+      }
+    }
+  }
+}
