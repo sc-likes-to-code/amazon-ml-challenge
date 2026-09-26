@@ -1,0 +1,695 @@
+{
+  "execution_timestamp": "2026-09-26 13:49:20",
+  "phase": "1.2 - Missingness & Null/Blank Audit",
+  "file_inventory": {
+    "train_source1.tsv": {
+      "size_bytes": 210069713,
+      "size_mb": 200.34,
+      "sha256_pre": "591AF0E1DFEB65CAB71EA6EE8CB69DF00F92D6BA6FA79E05746C938775D14973"
+    },
+    "train_source2.tsv": {
+      "size_bytes": 489301488,
+      "size_mb": 466.63,
+      "sha256_pre": "6336C1A055EEC79CF8A6D99FDC8D32A2E4D9DC2662E00963CB35D66B89ED09ED"
+    },
+    "train_source3.tsv": {
+      "size_bytes": 503705637,
+      "size_mb": 480.37,
+      "sha256_pre": "67DA22F5151898FF3006FEBD836C1A159E97AE95EFA7257A5AFF4FDA685E58E9"
+    },
+    "train_ground_truth.tsv": {
+      "size_bytes": 127015583,
+      "size_mb": 121.13,
+      "sha256_pre": "70BC1D8A16C667E0155C2105D0AB2EBE41D7E7A85D8A529E3CA81C6C3A5AF037"
+    }
+  },
+  "field_missingness": {
+    "source1": {
+      "entity_id": {
+        "total_rows": 2206821,
+        "null_count": 0,
+        "null_percentage": 0.0,
+        "empty_string_count": 0,
+        "empty_string_percentage": 0.0,
+        "whitespace_only_count": 0,
+        "whitespace_only_percentage": 0.0,
+        "non_empty_count": 2206821,
+        "non_empty_percentage": 100.0,
+        "total_blank_missing_count": 0,
+        "total_blank_missing_percentage": 0.0,
+        "candidate_sentinel_count": 0,
+        "candidate_sentinel_percentage": 0.0,
+        "total_potential_missing_count": 0,
+        "total_potential_missing_percentage": 0.0,
+        "unique_values_count": 2206821,
+        "classification": "NO MISSINGNESS"
+      },
+      "business_name": {
+        "total_rows": 2206821,
+        "null_count": 0,
+        "null_percentage": 0.0,
+        "empty_string_count": 0,
+        "empty_string_percentage": 0.0,
+        "whitespace_only_count": 0,
+        "whitespace_only_percentage": 0.0,
+        "non_empty_count": 2206821,
+        "non_empty_percentage": 100.0,
+        "total_blank_missing_count": 0,
+        "total_blank_missing_percentage": 0.0,
+        "candidate_sentinel_count": 0,
+        "candidate_sentinel_percentage": 0.0,
+        "total_potential_missing_count": 0,
+        "total_potential_missing_percentage": 0.0,
+        "unique_values_count": 1539229,
+        "classification": "NO MISSINGNESS"
+      },
+      "business_address": {
+        "total_rows": 2206821,
+        "null_count": 0,
+        "null_percentage": 0.0,
+        "empty_string_count": 0,
+        "empty_string_percentage": 0.0,
+        "whitespace_only_count": 0,
+        "whitespace_only_percentage": 0.0,
+        "non_empty_count": 2206821,
+        "non_empty_percentage": 100.0,
+        "total_blank_missing_count": 0,
+        "total_blank_missing_percentage": 0.0,
+        "candidate_sentinel_count": 0,
+        "candidate_sentinel_percentage": 0.0,
+        "total_potential_missing_count": 0,
+        "total_potential_missing_percentage": 0.0,
+        "unique_values_count": 2130606,
+        "classification": "NO MISSINGNESS"
+      },
+      "country": {
+        "total_rows": 2206821,
+        "null_count": 0,
+        "null_percentage": 0.0,
+        "empty_string_count": 0,
+        "empty_string_percentage": 0.0,
+        "whitespace_only_count": 0,
+        "whitespace_only_percentage": 0.0,
+        "non_empty_count": 2206821,
+        "non_empty_percentage": 100.0,
+        "total_blank_missing_count": 0,
+        "total_blank_missing_percentage": 0.0,
+        "candidate_sentinel_count": 0,
+        "candidate_sentinel_percentage": 0.0,
+        "total_potential_missing_count": 0,
+        "total_potential_missing_percentage": 0.0,
+        "unique_values_count": 2,
+        "classification": "NO MISSINGNESS"
+      }
+    },
+    "source2": {
+      "entity_id": {
+        "total_rows": 5034616,
+        "null_count": 0,
+        "null_percentage": 0.0,
+        "empty_string_count": 0,
+        "empty_string_percentage": 0.0,
+        "whitespace_only_count": 0,
+        "whitespace_only_percentage": 0.0,
+        "non_empty_count": 5034616,
+        "non_empty_percentage": 100.0,
+        "total_blank_missing_count": 0,
+        "total_blank_missing_percentage": 0.0,
+        "candidate_sentinel_count": 0,
+        "candidate_sentinel_percentage": 0.0,
+        "total_potential_missing_count": 0,
+        "total_potential_missing_percentage": 0.0,
+        "unique_values_count": 5034616,
+        "classification": "NO MISSINGNESS"
+      },
+      "business_name": {
+        "total_rows": 5034616,
+        "null_count": 0,
+        "null_percentage": 0.0,
+        "empty_string_count": 0,
+        "empty_string_percentage": 0.0,
+        "whitespace_only_count": 0,
+        "whitespace_only_percentage": 0.0,
+        "non_empty_count": 5034616,
+        "non_empty_percentage": 100.0,
+        "total_blank_missing_count": 0,
+        "total_blank_missing_percentage": 0.0,
+        "candidate_sentinel_count": 6,
+        "candidate_sentinel_percentage": 0.000119,
+        "total_potential_missing_count": 6,
+        "total_potential_missing_percentage": 0.000119,
+        "unique_values_count": 4402009,
+        "classification": "CONTAINS PLACEHOLDERS"
+      },
+      "business_address": {
+        "total_rows": 5034616,
+        "null_count": 168967,
+        "null_percentage": 3.356105,
+        "empty_string_count": 0,
+        "empty_string_percentage": 0.0,
+        "whitespace_only_count": 0,
+        "whitespace_only_percentage": 0.0,
+        "non_empty_count": 4865649,
+        "non_empty_percentage": 96.643895,
+        "total_blank_missing_count": 168967,
+        "total_blank_missing_percentage": 3.356105,
+        "candidate_sentinel_count": 0,
+        "candidate_sentinel_percentage": 0.0,
+        "total_potential_missing_count": 168967,
+        "total_potential_missing_percentage": 3.356105,
+        "unique_values_count": 4337261,
+        "classification": "CONFIRMED MISSING (NULLS)"
+      },
+      "country": {
+        "total_rows": 5034616,
+        "null_count": 0,
+        "null_percentage": 0.0,
+        "empty_string_count": 0,
+        "empty_string_percentage": 0.0,
+        "whitespace_only_count": 0,
+        "whitespace_only_percentage": 0.0,
+        "non_empty_count": 5034616,
+        "non_empty_percentage": 100.0,
+        "total_blank_missing_count": 0,
+        "total_blank_missing_percentage": 0.0,
+        "candidate_sentinel_count": 0,
+        "candidate_sentinel_percentage": 0.0,
+        "total_potential_missing_count": 0,
+        "total_potential_missing_percentage": 0.0,
+        "unique_values_count": 2,
+        "classification": "NO MISSINGNESS"
+      }
+    },
+    "source3": {
+      "entity_id": {
+        "total_rows": 5285603,
+        "null_count": 0,
+        "null_percentage": 0.0,
+        "empty_string_count": 0,
+        "empty_string_percentage": 0.0,
+        "whitespace_only_count": 0,
+        "whitespace_only_percentage": 0.0,
+        "non_empty_count": 5285603,
+        "non_empty_percentage": 100.0,
+        "total_blank_missing_count": 0,
+        "total_blank_missing_percentage": 0.0,
+        "candidate_sentinel_count": 0,
+        "candidate_sentinel_percentage": 0.0,
+        "total_potential_missing_count": 0,
+        "total_potential_missing_percentage": 0.0,
+        "unique_values_count": 5285603,
+        "classification": "NO MISSINGNESS"
+      },
+      "business_name": {
+        "total_rows": 5285603,
+        "null_count": 0,
+        "null_percentage": 0.0,
+        "empty_string_count": 0,
+        "empty_string_percentage": 0.0,
+        "whitespace_only_count": 0,
+        "whitespace_only_percentage": 0.0,
+        "non_empty_count": 5285603,
+        "non_empty_percentage": 100.0,
+        "total_blank_missing_count": 0,
+        "total_blank_missing_percentage": 0.0,
+        "candidate_sentinel_count": 20,
+        "candidate_sentinel_percentage": 0.000378,
+        "total_potential_missing_count": 20,
+        "total_potential_missing_percentage": 0.000378,
+        "unique_values_count": 4651609,
+        "classification": "CONTAINS PLACEHOLDERS"
+      },
+      "business_address": {
+        "total_rows": 5285603,
+        "null_count": 175916,
+        "null_percentage": 3.328211,
+        "empty_string_count": 0,
+        "empty_string_percentage": 0.0,
+        "whitespace_only_count": 0,
+        "whitespace_only_percentage": 0.0,
+        "non_empty_count": 5109687,
+        "non_empty_percentage": 96.671789,
+        "total_blank_missing_count": 175916,
+        "total_blank_missing_percentage": 3.328211,
+        "candidate_sentinel_count": 0,
+        "candidate_sentinel_percentage": 0.0,
+        "total_potential_missing_count": 175916,
+        "total_potential_missing_percentage": 3.328211,
+        "unique_values_count": 4632764,
+        "classification": "CONFIRMED MISSING (NULLS)"
+      },
+      "country": {
+        "total_rows": 5285603,
+        "null_count": 0,
+        "null_percentage": 0.0,
+        "empty_string_count": 0,
+        "empty_string_percentage": 0.0,
+        "whitespace_only_count": 0,
+        "whitespace_only_percentage": 0.0,
+        "non_empty_count": 5285603,
+        "non_empty_percentage": 100.0,
+        "total_blank_missing_count": 0,
+        "total_blank_missing_percentage": 0.0,
+        "candidate_sentinel_count": 0,
+        "candidate_sentinel_percentage": 0.0,
+        "total_potential_missing_count": 0,
+        "total_potential_missing_percentage": 0.0,
+        "unique_values_count": 2,
+        "classification": "NO MISSINGNESS"
+      }
+    },
+    "ground_truth": {
+      "source1_entity_id": {
+        "total_rows": 2206821,
+        "null_count": 0,
+        "null_percentage": 0.0,
+        "empty_string_count": 0,
+        "empty_string_percentage": 0.0,
+        "whitespace_only_count": 0,
+        "whitespace_only_percentage": 0.0,
+        "non_empty_count": 2206821,
+        "non_empty_percentage": 100.0,
+        "total_blank_missing_count": 0,
+        "total_blank_missing_percentage": 0.0,
+        "candidate_sentinel_count": 0,
+        "candidate_sentinel_percentage": 0.0,
+        "total_potential_missing_count": 0,
+        "total_potential_missing_percentage": 0.0,
+        "unique_values_count": 2206821,
+        "classification": "NO MISSINGNESS"
+      },
+      "matched_entity_ids": {
+        "total_rows": 2206821,
+        "null_count": 123247,
+        "null_percentage": 5.584821,
+        "empty_string_count": 0,
+        "empty_string_percentage": 0.0,
+        "whitespace_only_count": 0,
+        "whitespace_only_percentage": 0.0,
+        "non_empty_count": 2083574,
+        "non_empty_percentage": 94.415179,
+        "total_blank_missing_count": 123247,
+        "total_blank_missing_percentage": 5.584821,
+        "candidate_sentinel_count": 0,
+        "candidate_sentinel_percentage": 0.0,
+        "total_potential_missing_count": 123247,
+        "total_potential_missing_percentage": 5.584821,
+        "unique_values_count": 2083574,
+        "classification": "UNMATCHED ENTITIES (0 MATCHES)"
+      }
+    }
+  },
+  "candidate_sentinel_inventory": [
+    {
+      "source": "source2",
+      "column": "business_name",
+      "candidate_value": "Na",
+      "count": 3,
+      "percentage": 6e-05,
+      "classification": "likely missing placeholder",
+      "rationale": "Standalone short string resembling placeholder token on a populated address record."
+    },
+    {
+      "source": "source2",
+      "column": "business_name",
+      "candidate_value": "NA",
+      "count": 2,
+      "percentage": 4e-05,
+      "classification": "likely missing placeholder",
+      "rationale": "Standalone short string resembling placeholder token on a populated address record."
+    },
+    {
+      "source": "source2",
+      "column": "business_name",
+      "candidate_value": "NAN",
+      "count": 1,
+      "percentage": 2e-05,
+      "classification": "likely missing placeholder",
+      "rationale": "Standalone short string resembling placeholder token on a populated address record."
+    },
+    {
+      "source": "source3",
+      "column": "business_name",
+      "candidate_value": "NA",
+      "count": 13,
+      "percentage": 0.000246,
+      "classification": "likely missing placeholder",
+      "rationale": "Standalone short string resembling placeholder token on a populated address record."
+    },
+    {
+      "source": "source3",
+      "column": "business_name",
+      "candidate_value": "Na",
+      "count": 5,
+      "percentage": 9.5e-05,
+      "classification": "likely missing placeholder",
+      "rationale": "Standalone short string resembling placeholder token on a populated address record."
+    },
+    {
+      "source": "source3",
+      "column": "business_name",
+      "candidate_value": "TBD",
+      "count": 2,
+      "percentage": 3.8e-05,
+      "classification": "likely missing placeholder",
+      "rationale": "Standalone short string resembling placeholder token on a populated address record."
+    }
+  ],
+  "sentinel_summary": {
+    "source1": {
+      "total_sentinels": 0,
+      "breakdown": {}
+    },
+    "source2": {
+      "total_sentinels": 6,
+      "breakdown": {
+        "Na": 3,
+        "NA": 2,
+        "NAN": 1
+      }
+    },
+    "source3": {
+      "total_sentinels": 20,
+      "breakdown": {
+        "NA": 13,
+        "Na": 5,
+        "TBD": 2
+      }
+    }
+  },
+  "source_comparison": {
+    "source1": {
+      "total_rows": 2206821,
+      "entity_id_missing_pct": 0.0,
+      "business_name_missing_pct": 0.0,
+      "business_address_missing_pct": 0.0,
+      "country_missing_pct": 0.0,
+      "summary": "100% complete across all columns. Reference standard dataset."
+    },
+    "source2": {
+      "total_rows": 5034616,
+      "entity_id_missing_pct": 0.0,
+      "business_name_missing_pct": 0.0,
+      "business_address_missing_pct": 3.356105,
+      "country_missing_pct": 0.0,
+      "summary": "168,967 addresses missing (3.3561% all NULLs). Names and countries 100% populated."
+    },
+    "source3": {
+      "total_rows": 5285603,
+      "entity_id_missing_pct": 0.0,
+      "business_name_missing_pct": 0.0,
+      "business_address_missing_pct": 3.328211,
+      "country_missing_pct": 0.0,
+      "summary": "175,916 addresses missing (3.3282% all NULLs). Names and countries 100% populated."
+    }
+  },
+  "country_missingness": {
+    "source1": {
+      "US": {
+        "total_records": 1323633,
+        "country_share_pct": 59.979174,
+        "name_missing_count": 0,
+        "address_null_count": 0,
+        "address_empty_count": 0,
+        "address_whitespace_count": 0,
+        "address_total_missing_count": 0,
+        "address_missing_percentage": 0.0
+      },
+      "India": {
+        "total_records": 883188,
+        "country_share_pct": 40.020826,
+        "name_missing_count": 0,
+        "address_null_count": 0,
+        "address_empty_count": 0,
+        "address_whitespace_count": 0,
+        "address_total_missing_count": 0,
+        "address_missing_percentage": 0.0
+      }
+    },
+    "source2": {
+      "US": {
+        "total_records": 3016817,
+        "country_share_pct": 59.921492,
+        "name_missing_count": 0,
+        "address_null_count": 111121,
+        "address_empty_count": 0,
+        "address_whitespace_count": 0,
+        "address_total_missing_count": 111121,
+        "address_missing_percentage": 3.683386
+      },
+      "India": {
+        "total_records": 2017799,
+        "country_share_pct": 40.078508,
+        "name_missing_count": 0,
+        "address_null_count": 57846,
+        "address_empty_count": 0,
+        "address_whitespace_count": 0,
+        "address_total_missing_count": 57846,
+        "address_missing_percentage": 2.866787
+      }
+    },
+    "source3": {
+      "US": {
+        "total_records": 3170056,
+        "country_share_pct": 59.975295,
+        "name_missing_count": 0,
+        "address_null_count": 110968,
+        "address_empty_count": 0,
+        "address_whitespace_count": 0,
+        "address_total_missing_count": 110968,
+        "address_missing_percentage": 3.500506
+      },
+      "India": {
+        "total_records": 2115547,
+        "country_share_pct": 40.024705,
+        "name_missing_count": 0,
+        "address_null_count": 64948,
+        "address_empty_count": 0,
+        "address_whitespace_count": 0,
+        "address_total_missing_count": 64948,
+        "address_missing_percentage": 3.070033
+      }
+    }
+  },
+  "combinations_audit": {
+    "source1": [
+      {
+        "name_missing": false,
+        "address_missing": false,
+        "country_missing": false,
+        "pattern_label": "All Fields Present",
+        "record_count": 2206821,
+        "percentage": 100.0
+      }
+    ],
+    "source2": [
+      {
+        "name_missing": false,
+        "address_missing": false,
+        "country_missing": false,
+        "pattern_label": "All Fields Present",
+        "record_count": 4865649,
+        "percentage": 96.643895
+      },
+      {
+        "name_missing": false,
+        "address_missing": true,
+        "country_missing": false,
+        "pattern_label": "Address Missing Only",
+        "record_count": 168967,
+        "percentage": 3.356105
+      }
+    ],
+    "source3": [
+      {
+        "name_missing": false,
+        "address_missing": false,
+        "country_missing": false,
+        "pattern_label": "All Fields Present",
+        "record_count": 5109687,
+        "percentage": 96.671789
+      },
+      {
+        "name_missing": false,
+        "address_missing": true,
+        "country_missing": false,
+        "pattern_label": "Address Missing Only",
+        "record_count": 175916,
+        "percentage": 3.328211
+      }
+    ]
+  },
+  "ground_truth_audit": {
+    "total_source1_entities": 2206821,
+    "source1_entity_id_null_count": 0,
+    "source1_entity_id_empty_count": 0,
+    "matched_entity_ids_null_count": 123247,
+    "matched_entity_ids_null_percentage": 5.584821,
+    "matched_entity_ids_empty_string_count": 0,
+    "matched_entity_ids_whitespace_only_count": 0,
+    "matched_entity_ids_populated_count": 2083574,
+    "matched_entity_ids_populated_percentage": 94.415179,
+    "malformed_comma_separated_entries": 0,
+    "semantic_interpretation": "A NULL value in matched_entity_ids indicates an unmatched reference entity (0 matches in S2/S3). Exactly 123,247 entities (5.5848%) are unmatched reference singletons."
+  },
+  "representative_samples": {
+    "source2_missing_address": [
+      {
+        "entity_id": "S2-980534505",
+        "business_name": "CARL ACE ÉVOLUTION LLC",
+        "business_address": null,
+        "country": "US"
+      },
+      {
+        "entity_id": "S2-715327535",
+        "business_name": "ENTERPRISES EXPERTO TRADERS PRIVATE LIMITED",
+        "business_address": null,
+        "country": "India"
+      },
+      {
+        "entity_id": "S2-594727500",
+        "business_name": "Cardinal-Telephone",
+        "business_address": null,
+        "country": "US"
+      },
+      {
+        "entity_id": "S2-598588474",
+        "business_name": "Vashu Institute Partners Corporation",
+        "business_address": null,
+        "country": "India"
+      },
+      {
+        "entity_id": "S2-610215730",
+        "business_name": "AP & CÓ",
+        "business_address": null,
+        "country": "India"
+      }
+    ],
+    "source3_missing_address": [
+      {
+        "entity_id": "S3-79390013",
+        "business_name": "Orbyx Bsda, LLC",
+        "business_address": null,
+        "country": "US"
+      },
+      {
+        "entity_id": "S3-596914385",
+        "business_name": "Shri Surya Pvt Ltd Services",
+        "business_address": null,
+        "country": "India"
+      },
+      {
+        "entity_id": "S3-298087912",
+        "business_name": "Hari Enterprises Privnate Límited",
+        "business_address": null,
+        "country": "India"
+      },
+      {
+        "entity_id": "S3-350551067",
+        "business_name": "Ambarnath Services Private Ltd",
+        "business_address": null,
+        "country": "India"
+      },
+      {
+        "entity_id": "S3-828529196",
+        "business_name": "Animal Welfare Lnitiative",
+        "business_address": null,
+        "country": "US"
+      }
+    ],
+    "sentinel_name_records": [
+      {
+        "source": "Source 2",
+        "entity_id": "S2-876292278",
+        "business_name": "NAN",
+        "business_address": "1305 3610, SPANISH FORK, UT",
+        "country": "US"
+      },
+      {
+        "source": "Source 2",
+        "entity_id": "S2-982925237",
+        "business_name": "NA",
+        "business_address": "11 OX YOKE CIRCLE, EAST HAMPTON, CT",
+        "country": "US"
+      },
+      {
+        "source": "Source 2",
+        "entity_id": "S2-776053769",
+        "business_name": "Na",
+        "business_address": "WEBB CITY, 114 MSIN ST, MO",
+        "country": "US"
+      },
+      {
+        "source": "Source 2",
+        "entity_id": "S2-102598836",
+        "business_name": "Na",
+        "business_address": "9-B CLINTON ST, EASTHAMPTON, MA",
+        "country": "US"
+      },
+      {
+        "source": "Source 2",
+        "entity_id": "S2-391540425",
+        "business_name": "Na",
+        "business_address": "3 VILLAGE VIEW, FREEPORT, ME",
+        "country": "US"
+      },
+      {
+        "source": "Source 2",
+        "entity_id": "S2-599473918",
+        "business_name": "NA",
+        "business_address": "BROOKHAVEN, 7 LILAC LANE, NY",
+        "country": "US"
+      },
+      {
+        "source": "Source 3",
+        "entity_id": "S3-391601813",
+        "business_name": "NA",
+        "business_address": "209 3rd Street, KY, Hardinsburg",
+        "country": "US"
+      },
+      {
+        "source": "Source 3",
+        "entity_id": "S3-203011842",
+        "business_name": "Na",
+        "business_address": "Blue Ridge Pl, # Unit 215, Altoona, Iowa",
+        "country": "US"
+      },
+      {
+        "source": "Source 3",
+        "entity_id": "S3-323821074",
+        "business_name": "TBD",
+        "business_address": "Sco 72, Phase Ix, Mohali, Punjab",
+        "country": "India"
+      },
+      {
+        "source": "Source 3",
+        "entity_id": "S3-42389827",
+        "business_name": "NA",
+        "business_address": "137 - R, Industrial Area B, Near Pahwa Hospital, Matharoo Street, Ludhiana, Punjab",
+        "country": "India"
+      }
+    ],
+    "ground_truth_unmatched_entities": [
+      {
+        "source1_entity_id": "S1-695476194",
+        "matched_entity_ids": null
+      },
+      {
+        "source1_entity_id": "S1-401515681",
+        "matched_entity_ids": null
+      },
+      {
+        "source1_entity_id": "S1-308183753",
+        "matched_entity_ids": null
+      },
+      {
+        "source1_entity_id": "S1-378733399",
+        "matched_entity_ids": null
+      },
+      {
+        "source1_entity_id": "S1-141986422",
+        "matched_entity_ids": null
+      }
+    ]
+  }
+}
