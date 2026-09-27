@@ -1,0 +1,14 @@
+{
+  "sample_size": 20000,
+  "total_union_candidates": 1575742,
+  "captured_gt": 49212,
+  "total_gt": 69061,
+  "union_recall": 0.7125874227132535,
+  "mean_candidates_per_s1": 78.7871,
+  "median_candidates_per_s1": 20.0,
+  "p95_candidates_per_s1": 334.0,
+  "p99_candidates_per_s1": 458.0099999999984,
+  "max_candidates_per_s1": 1556,
+  "pct_any_s1_covered": 91.93522697106451,
+  "pct_full_s1_covered": 42.867002920095565
+}

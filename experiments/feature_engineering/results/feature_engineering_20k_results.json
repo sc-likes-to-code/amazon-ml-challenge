@@ -1,0 +1,22 @@
+{
+  "sample_s1_size": 20000,
+  "config_name": "config_b_balanced",
+  "total_candidate_pairs": 1565253,
+  "positive_pairs": 52315,
+  "negative_pairs": 1512938,
+  "positive_rate_pct": 3.342271185552751,
+  "num_features": 36,
+  "candidate_generation_time_s": 65.67,
+  "feature_extraction_time_s": 39.93,
+  "total_runtime_s": 105.61,
+  "feature_throughput_pairs_per_sec": 39230.0,
+  "estimated_time_per_million_pairs_s": 25.49,
+  "memory_rss_mb": 5017.8,
+  "gt_pairwise_recall_pct": 75.07,
+  "s1_at_least_one_coverage_pct": 94.26,
+  "s1_full_match_coverage_pct": 46.92,
+  "train_candidate_pairs": 1239725,
+  "val_candidate_pairs": 325528,
+  "train_positives": 41649,
+  "val_positives": 10666
+}
