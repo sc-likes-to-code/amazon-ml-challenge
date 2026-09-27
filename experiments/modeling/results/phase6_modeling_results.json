@@ -1,0 +1,77 @@
+{
+  "selected_model": "LightGBM",
+  "num_features": 36,
+  "train_candidate_pairs": 1303624,
+  "val_candidate_pairs": 318024,
+  "train_positives": 41857,
+  "val_positives": 10277,
+  "best_global_threshold": 0.65,
+  "best_macro_f05": 0.83312,
+  "best_macro_precision": 0.90971,
+  "best_macro_recall": 0.69844,
+  "zero_f05": 0.89035,
+  "model_comparison": [
+    {
+      "model_name": "HistGBDT",
+      "roc_auc": 0.99939,
+      "pr_auc": 0.98555,
+      "best_threshold": 0.55,
+      "macro_f05": 0.82944,
+      "macro_precision": 0.90262,
+      "macro_recall": 0.70243
+    },
+    {
+      "model_name": "LightGBM",
+      "roc_auc": 0.9993,
+      "pr_auc": 0.98549,
+      "best_threshold": 0.55,
+      "macro_f05": 0.83312,
+      "macro_precision": 0.90575,
+      "macro_recall": 0.70632
+    },
+    {
+      "model_name": "XGBoost",
+      "roc_auc": 0.99935,
+      "pr_auc": 0.98515,
+      "best_threshold": 0.5,
+      "macro_f05": 0.82759,
+      "macro_precision": 0.89942,
+      "macro_recall": 0.7032
+    },
+    {
+      "model_name": "RandomForest",
+      "roc_auc": 0.99891,
+      "pr_auc": 0.98011,
+      "best_threshold": 0.6,
+      "macro_f05": 0.81909,
+      "macro_precision": 0.90341,
+      "macro_recall": 0.6715
+    },
+    {
+      "model_name": "LogisticRegression",
+      "roc_auc": 0.99693,
+      "pr_auc": 0.9495,
+      "best_threshold": 0.4,
+      "macro_f05": 0.76578,
+      "macro_precision": 0.83965,
+      "macro_recall": 0.64885
+    },
+    {
+      "model_name": "RuleBasedBaseline",
+      "roc_auc": 0.0,
+      "pr_auc": 0.0,
+      "best_threshold": 0.0,
+      "macro_f05": 0.12782,
+      "macro_precision": 0.16051,
+      "macro_recall": 0.0923
+    }
+  ],
+  "error_summary": {
+    "total_false_positives": 288,
+    "total_false_negatives": 939,
+    "fp_high_name_low_addr_count": 21,
+    "fp_single_rule_provenance_count": 225,
+    "fn_lexically_divergent_name_count": 174,
+    "fn_missing_address_count": 366
+  }
+}

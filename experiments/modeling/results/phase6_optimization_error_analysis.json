@@ -1,0 +1,8 @@
+{
+  "total_false_positives": 227,
+  "total_false_negatives": 652,
+  "fp_high_name_low_addr_count": 9,
+  "fp_single_rule_provenance_count": 171,
+  "fn_lexically_divergent_name_count": 125,
+  "fn_missing_address_count": 253
+}

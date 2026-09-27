@@ -1,0 +1,176 @@
+{
+  "candidate_coverage_metrics": {
+    "total_gt_s2": 33425,
+    "captured_gt_s2": 25047,
+    "recall_ceiling_s2_pct": 74.93,
+    "total_gt_s3": 36053,
+    "captured_gt_s3": 27087,
+    "recall_ceiling_s3_pct": 75.13,
+    "total_gt_overall": 69478,
+    "captured_gt_overall": 52134,
+    "recall_ceiling_overall_pct": 75.04,
+    "unrecoverable_false_negatives": 17344
+  },
+  "split_summary": {
+    "total_train_s1": 14043,
+    "total_dev_s1": 2981,
+    "total_holdout_s1": 2976
+  },
+  "hyperparameter_search": [
+    {
+      "config_id": 1,
+      "params": {
+        "n_estimators": 200,
+        "learning_rate": 0.08,
+        "num_leaves": 31,
+        "min_child_samples": 50,
+        "colsample_bytree": 1.0,
+        "reg_alpha": 0.0,
+        "reg_lambda": 0.0
+      },
+      "fit_time_s": 10.41,
+      "dev_roc_auc": 0.99921,
+      "dev_pr_auc": 0.97641,
+      "best_dev_threshold": 0.55,
+      "dev_macro_f05": 0.8259,
+      "dev_macro_precision": 0.90139,
+      "dev_macro_recall": 0.69711
+    },
+    {
+      "config_id": 2,
+      "params": {
+        "n_estimators": 250,
+        "learning_rate": 0.05,
+        "num_leaves": 45,
+        "min_child_samples": 30,
+        "colsample_bytree": 0.8,
+        "reg_alpha": 0.1,
+        "reg_lambda": 0.1
+      },
+      "fit_time_s": 14.21,
+      "dev_roc_auc": 0.99944,
+      "dev_pr_auc": 0.98634,
+      "best_dev_threshold": 0.65,
+      "dev_macro_f05": 0.82907,
+      "dev_macro_precision": 0.9086,
+      "dev_macro_recall": 0.69079
+    },
+    {
+      "config_id": 3,
+      "params": {
+        "n_estimators": 300,
+        "learning_rate": 0.04,
+        "num_leaves": 63,
+        "min_child_samples": 20,
+        "colsample_bytree": 0.8,
+        "reg_alpha": 0.2,
+        "reg_lambda": 0.5
+      },
+      "fit_time_s": 18.52,
+      "dev_roc_auc": 0.99948,
+      "dev_pr_auc": 0.98706,
+      "best_dev_threshold": 0.65,
+      "dev_macro_f05": 0.83017,
+      "dev_macro_precision": 0.90911,
+      "dev_macro_recall": 0.69218
+    },
+    {
+      "config_id": 4,
+      "params": {
+        "n_estimators": 200,
+        "learning_rate": 0.06,
+        "num_leaves": 31,
+        "min_child_samples": 40,
+        "colsample_bytree": 0.9,
+        "reg_alpha": 0.05,
+        "reg_lambda": 0.1
+      },
+      "fit_time_s": 10.78,
+      "dev_roc_auc": 0.9994,
+      "dev_pr_auc": 0.98553,
+      "best_dev_threshold": 0.6,
+      "dev_macro_f05": 0.82752,
+      "dev_macro_precision": 0.90616,
+      "dev_macro_recall": 0.69187
+    },
+    {
+      "config_id": 5,
+      "params": {
+        "n_estimators": 250,
+        "learning_rate": 0.05,
+        "num_leaves": 31,
+        "min_child_samples": 50,
+        "colsample_bytree": 1.0,
+        "scale_pos_weight": 1.2,
+        "reg_alpha": 0.1,
+        "reg_lambda": 0.1
+      },
+      "fit_time_s": 13.22,
+      "dev_roc_auc": 0.99941,
+      "dev_pr_auc": 0.98543,
+      "best_dev_threshold": 0.65,
+      "dev_macro_f05": 0.8274,
+      "dev_macro_precision": 0.90573,
+      "dev_macro_recall": 0.69257
+    }
+  ],
+  "best_hyperparameters": {
+    "n_estimators": 300,
+    "learning_rate": 0.04,
+    "num_leaves": 63,
+    "min_child_samples": 20,
+    "colsample_bytree": 0.8,
+    "reg_alpha": 0.2,
+    "reg_lambda": 0.5
+  },
+  "optimal_global_threshold": 0.61,
+  "optimal_s2_threshold": 0.65,
+  "optimal_s3_threshold": 0.6,
+  "holdout_results": [
+    {
+      "candidate_name": "Baseline LightGBM (Default theta=0.55)",
+      "decision_rule": "Global theta = 0.55",
+      "macro_f05": 0.82953,
+      "macro_precision": 0.9,
+      "macro_recall": 0.7069,
+      "total_predicted_matches": 7452,
+      "zero_f05": 0.9027
+    },
+    {
+      "candidate_name": "Baseline LightGBM (Source-Tuned S2=0.65, S3=0.55)",
+      "decision_rule": "S2=0.65, S3=0.55",
+      "macro_f05": 0.82808,
+      "macro_precision": 0.89974,
+      "macro_recall": 0.70238,
+      "total_predicted_matches": 7377,
+      "zero_f05": 0.90811
+    },
+    {
+      "candidate_name": "Optimized LightGBM Challenger (Global Tuned)",
+      "decision_rule": "Global theta = 0.61",
+      "macro_f05": 0.83263,
+      "macro_precision": 0.90556,
+      "macro_recall": 0.70465,
+      "total_predicted_matches": 7353,
+      "zero_f05": 0.90811
+    },
+    {
+      "candidate_name": "Optimized LightGBM Challenger (Source-Tuned)",
+      "decision_rule": "S2=0.65, S3=0.60",
+      "macro_f05": 0.83184,
+      "macro_precision": 0.90527,
+      "macro_recall": 0.70286,
+      "total_predicted_matches": 7331,
+      "zero_f05": 0.9027
+    }
+  ],
+  "improved_over_baseline": true,
+  "error_summary_dev": {
+    "total_false_positives": 227,
+    "total_false_negatives": 652,
+    "fp_high_name_low_addr_count": 9,
+    "fp_single_rule_provenance_count": 171,
+    "fn_lexically_divergent_name_count": 125,
+    "fn_missing_address_count": 253
+  }
+}
