@@ -3,7 +3,7 @@
 - **Project**: Amazon ML Challenge 2026 — Business Entity Resolution
 - **Phase**: Phase 4 — Candidate-Set Evaluation & Pairwise Feature Engineering
 - **Date of Execution**: September 27, 2026
-- **Environment**: Python 3.12+ (Anaconda), DuckDB 1.5.5, PyArrow, Scipy, Scikit-Learn, Windows OS (AMD64)
+- **Environment**: Python 3.12+, DuckDB 1.5.5, PyArrow, Scipy, Scikit-Learn, Windows OS (AMD64)
 - **Status**: Completed, Verified & Documented
 
 ---
@@ -290,29 +290,29 @@ All **36 features** are retained:
 
 ```powershell
 # 1. Run Feature Pipeline Unit Verification (1,000 Sample)
-python code/business_entity_resolution/experiments/test_feature_checkpoint.py
+# test_feature_checkpoint.py was a local checkpoint script and is not included in this repository
 
 # 2. Run 20k S1 Feature Engineering Benchmark & Distribution Extraction
-python code/business_entity_resolution/experiments/run_phase4_benchmark_20k.py
+python scripts/blocking/run_phase4_benchmark_20k.py
 
 # 3. Run Programmatic Quality Control Audit
-python code/business_entity_resolution/experiments/test_feature_qc_checkpoint4.py
+# test_feature_qc_checkpoint4.py was a local checkpoint script and is not included in this repository
 ```
 
 ---
 
 ## 20. Exact Files Created / Modified
 
-- [`src/features/feature_schema.py`](file:///c:/Users/aishi/OneDrive/Desktop/BeyondBinary/code/business_entity_resolution/src/features/feature_schema.py) — 36 feature definitions & metadata.
-- [`src/features/feature_pipeline.py`](file:///c:/Users/aishi/OneDrive/Desktop/BeyondBinary/code/business_entity_resolution/src/features/feature_pipeline.py) — High-throughput DuckDB vectorized feature extraction engine.
-- [`src/features/validation_split.py`](file:///c:/Users/aishi/OneDrive/Desktop/BeyondBinary/code/business_entity_resolution/src/features/validation_split.py) — Deterministic S1-entity-level 80/20 train/val splitter.
-- [`src/features/__init__.py`](file:///c:/Users/aishi/OneDrive/Desktop/BeyondBinary/code/business_entity_resolution/src/features/__init__.py).
-- [`experiments/test_feature_checkpoint.py`](file:///c:/Users/aishi/OneDrive/Desktop/BeyondBinary/code/business_entity_resolution/experiments/test_feature_checkpoint.py) — Checkpoint 2 test runner.
-- [`experiments/run_phase4_benchmark_20k.py`](file:///c:/Users/aishi/OneDrive/Desktop/BeyondBinary/code/business_entity_resolution/experiments/run_phase4_benchmark_20k.py) — Checkpoint 3 benchmark runner.
-- [`experiments/test_feature_qc_checkpoint4.py`](file:///c:/Users/aishi/OneDrive/Desktop/BeyondBinary/code/business_entity_resolution/experiments/test_feature_qc_checkpoint4.py) — Checkpoint 4 QC test suite.
-- [`experiments/results/feature_statistics_20k.csv`](file:///c:/Users/aishi/OneDrive/Desktop/BeyondBinary/code/business_entity_resolution/experiments/results/feature_statistics_20k.csv) — Empirical feature distribution table.
-- [`experiments/results/feature_engineering_20k_results.json`](file:///c:/Users/aishi/OneDrive/Desktop/BeyondBinary/code/business_entity_resolution/experiments/results/feature_engineering_20k_results.json) — Full summary metrics.
-- [`docs/phase4_feature_engineering_inferences.md`](file:///c:/Users/aishi/OneDrive/Desktop/BeyondBinary/docs/phase4_feature_engineering_inferences.md) — 21-section engineering record.
+- [`src/features/feature_schema.py`](../../src/features/feature_schema.py) — 36 feature definitions & metadata.
+- [`src/features/feature_pipeline.py`](../../src/features/feature_pipeline.py) — High-throughput DuckDB vectorized feature extraction engine.
+- [`src/features/validation_split.py`](../../src/features/validation_split.py) — Deterministic S1-entity-level 80/20 train/val splitter.
+- [`src/features/__init__.py`](../../src/features/__init__.py).
+- `experiments/test_feature_checkpoint.py` (not part of this repository) — Checkpoint 2 test runner.
+- [`scripts/blocking/run_phase4_benchmark_20k.py`](../../scripts/blocking/run_phase4_benchmark_20k.py) — Checkpoint 3 benchmark runner.
+- `experiments/test_feature_qc_checkpoint4.py` (not part of this repository) — Checkpoint 4 QC test suite.
+- `experiments/results/feature_statistics_20k.csv` (written by the pipeline; not committed) — Empirical feature distribution table.
+- [`experiments/feature_engineering/results/feature_engineering_20k_results.json`](../../experiments/feature_engineering/results/feature_engineering_20k_results.json) — Full summary metrics.
+- [`docs/feature_engineering/phase4_feature_engineering_inferences.md`](../../docs/feature_engineering/phase4_feature_engineering_inferences.md) — 21-section engineering record.
 
 ---
 

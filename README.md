@@ -16,7 +16,8 @@
   <a href="#how-it-works">How it works</a> ·
   <a href="#what-we-learned">What we learned</a> ·
   <a href="#repository-map">Repository map</a> ·
-  <a href="#reproduce">Reproduce</a>
+  <a href="#reproduce">Reproduce</a> ·
+  <a href="#team">Team</a>
 </p>
 
 <br>
@@ -125,13 +126,14 @@ The test run streams 1.73M entities in 50k chunks against about 10M candidate re
 
 ```
 src/
+├── config.py              every path and threshold, relative to the repo
 ├── data/                  loading and text normalisation (normalised and compact forms)
 ├── blocking/              key generators and the DuckDB candidate indexer
 ├── candidate_generation/  multi-key union, caps, provenance tracking
-├── features/phase6/       the 36-feature registry, written as SQL expressions
-├── modeling/phase6_7/     trainers, decision rules, error analysis
-└── evaluation/            the competition's macro F0.5, singletons included
-scripts/                   one runnable script per audit and experiment
+├── features/              the 36-feature registry, written as SQL expressions
+├── modeling/              trainers, the competition's macro F0.5, decision rules, error analysis
+└── evaluation/            blocking quality: recall, reduction ratio, block skew
+scripts/                   one runnable script per audit, data-prep step and experiment
 experiments/*/results/     raw JSON behind every number in this README
 reports/data_quality/      the eight data audits
 docs/                      a write-up for each phase: blocking → candidates → features → models → inference
@@ -143,20 +145,33 @@ tests/                     metric edge cases, singleton handling, inference sche
 ## Reproduce
 
 ```powershell
-pip install duckdb==1.5.5 lightgbm==4.7.0 xgboost==3.4.1 scikit-learn==1.6.1 pandas numpy pytest
+pip install -r requirements.txt
 
-# Point src/config.py at the challenge's train/test TSV files, then:
-python scripts/derived_data_prep.py                       # checks the raw files, writes normalised parquet
-python -m pytest tests -v                                  # metric and pipeline checks
-python scripts/modeling/run_phase6_pipeline.py --smoke-test  # quick run on 2k entities
-python scripts/modeling/run_phase6_pipeline.py             # full 20k-entity benchmark
-python scripts/modeling/run_phase7_inference.py            # writes output/*.tsv for submission
+# Put the challenge files in data/train/ and data/test/ (or set BER_DATA_DIR), then:
+python scripts/derived_data_prep.py                   # normalised parquet copy of each source
+python scripts/build_ground_truth_pairs.py            # one row per true link, used for training and scoring
+python -m pytest                                      # metric, singleton and submission-format checks
+python scripts/modeling/run_phase6_pipeline.py --smoke-test   # quick run on 2k entities
+python scripts/modeling/run_phase6_pipeline.py        # full 20k-entity benchmark; saves models/*.pkl
+python scripts/modeling/run_phase7_inference.py       # writes output/matching_results.tsv and candidate_pairs.tsv
 ```
 
-The challenge data isn't redistributed here, so `data/` is empty in the repository.
+All paths live in [`src/config.py`](src/config.py) and are relative to the repository. The challenge data, trained models and the challenge's own submission validator aren't redistributed here. To run the validator checks, copy it to `utils/validate_submission.py`.
+
+<br>
+
+## Team
+
+**Team BeyondBinary**
+
+| | |
+|---|---|
+| **Anwesha Banerjee** | |
+| **Shourjya Chakraborty** | [@sc-likes-to-code](https://github.com/sc-likes-to-code) |
+| **Aishi Mukhopadhyay** | |
 
 <br>
 
 <p align="center">
-  <sub>Built by <b>Team BeyondBinary</b> for the Amazon ML Challenge 2026 · Python · DuckDB · LightGBM · scikit-learn · XGBoost</sub>
+  <sub>Built by <b>Team BeyondBinary</b> (Anwesha Banerjee, Shourjya Chakraborty and Aishi Mukhopadhyay) for the Amazon ML Challenge 2026 · Python · DuckDB · LightGBM · scikit-learn · XGBoost</sub>
 </p>

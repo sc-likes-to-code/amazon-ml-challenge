@@ -3,7 +3,7 @@
 - **Project**: Amazon ML Challenge 2026 — Business Entity Resolution
 - **Phase**: Phase 5 — Matching Model Training, Evaluation & Decision Rules
 - **Date of Execution**: September 27, 2026
-- **Environment**: Python 3.12+ (Anaconda), Scikit-Learn 1.9.0, DuckDB 1.5.5, PyArrow, Windows OS (AMD64)
+- **Environment**: Python 3.12+, Scikit-Learn 1.9.0, DuckDB 1.5.5, PyArrow, Windows OS (AMD64)
 - **Status**: Completed, Verified & Documented
 
 ---
@@ -204,24 +204,24 @@ We evaluated a cost-sensitive class-weighted variant with $1:5$ positive weighti
 
 ```powershell
 # Run the complete Phase 5 model training, validation, threshold calibration, and error analysis
-python code/business_entity_resolution/experiments/run_phase5_experiments.py
+python scripts/modeling/run_phase5_experiments.py
 ```
 
 ---
 
 ## 15. Exact Files Created
 
-- [`src/modeling/metrics.py`](file:///c:/Users/aishi/OneDrive/Desktop/BeyondBinary/code/business_entity_resolution/src/modeling/metrics.py) — Macro entity-level F0.5 metric engine.
-- [`src/modeling/trainer.py`](file:///c:/Users/aishi/OneDrive/Desktop/BeyondBinary/code/business_entity_resolution/src/modeling/trainer.py) — GBDT model trainer & serializer.
-- [`src/modeling/decision_rules.py`](file:///c:/Users/aishi/OneDrive/Desktop/BeyondBinary/code/business_entity_resolution/src/modeling/decision_rules.py) — Threshold optimizer & calibration engine.
-- [`src/modeling/error_analysis.py`](file:///c:/Users/aishi/OneDrive/Desktop/BeyondBinary/code/business_entity_resolution/src/modeling/error_analysis.py) — Error analyzer.
-- [`src/modeling/__init__.py`](file:///c:/Users/aishi/OneDrive/Desktop/BeyondBinary/code/business_entity_resolution/src/modeling/__init__.py).
-- [`experiments/run_phase5_experiments.py`](file:///c:/Users/aishi/OneDrive/Desktop/BeyondBinary/code/business_entity_resolution/experiments/run_phase5_experiments.py) — Complete experiment runner.
-- [`models/matching_model_gbdt_baseline.pkl`](file:///c:/Users/aishi/OneDrive/Desktop/BeyondBinary/code/business_entity_resolution/models/matching_model_gbdt_baseline.pkl) — Saved trained GBDT model artifact.
-- [`experiments/results/phase5_modeling_results.json`](file:///c:/Users/aishi/OneDrive/Desktop/BeyondBinary/code/business_entity_resolution/experiments/results/phase5_modeling_results.json).
-- [`experiments/results/threshold_global_sweep.csv`](file:///c:/Users/aishi/OneDrive/Desktop/BeyondBinary/code/business_entity_resolution/experiments/results/threshold_global_sweep.csv).
-- [`experiments/results/threshold_source_sweep.csv`](file:///c:/Users/aishi/OneDrive/Desktop/BeyondBinary/code/business_entity_resolution/experiments/results/threshold_source_sweep.csv).
-- [`docs/phase5_modeling_inferences.md`](file:///c:/Users/aishi/OneDrive/Desktop/BeyondBinary/docs/phase5_modeling_inferences.md) — Comprehensive 15-section record.
+- [`src/modeling/metrics.py`](../../src/modeling/metrics.py) — Macro entity-level F0.5 metric engine.
+- [`src/modeling/trainer.py`](../../src/modeling/trainer.py) — GBDT model trainer & serializer.
+- [`src/modeling/decision_rules.py`](../../src/modeling/decision_rules.py) — Threshold optimizer & calibration engine.
+- [`src/modeling/error_analysis.py`](../../src/modeling/error_analysis.py) — Error analyzer.
+- [`src/modeling/__init__.py`](../../src/modeling/__init__.py).
+- [`scripts/modeling/run_phase5_experiments.py`](../../scripts/modeling/run_phase5_experiments.py) — Complete experiment runner.
+- `models/matching_model_gbdt_baseline.pkl` (trained model, written by the pipeline; not committed) — Saved trained GBDT model artifact.
+- [`experiments/modeling/results/phase5_modeling_results.json`](../../experiments/modeling/results/phase5_modeling_results.json).
+- `experiments/results/threshold_global_sweep.csv` (written by the pipeline; not committed).
+- `experiments/results/threshold_source_sweep.csv` (written by the pipeline; not committed).
+- [`docs/modeling/phase5_modeling_inferences.md`](../../docs/modeling/phase5_modeling_inferences.md) — Comprehensive 15-section record.
 
 ---
 

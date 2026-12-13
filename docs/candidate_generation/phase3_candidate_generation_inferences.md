@@ -3,7 +3,7 @@
 - **Project**: Amazon ML Challenge 2026 — Business Entity Resolution
 - **Phase**: Phase 3 — Multi-Block Candidate Generation
 - **Date of Execution**: September 27, 2026
-- **Environment**: Python 3.12+ (Anaconda), DuckDB 1.5.5, PyArrow, Pandas, Windows OS (AMD64)
+- **Environment**: Python 3.12+, DuckDB 1.5.5, PyArrow, Pandas, Windows OS (AMD64)
 - **Status**: Completed, Verified & Documented
 
 ---
@@ -30,7 +30,7 @@ Phase 2 established the empirical boundaries of individual blocking keys on both
 
 ## 3. Existing Experiments Discovered & Audit Summary
 
-Upon auditing the workspace before executing new runs, the following completed experiment artifacts were discovered and verified in `code/business_entity_resolution/experiments/results/`:
+Upon auditing the workspace before executing new runs, the following completed experiment artifacts were discovered and verified in `experiments/blocking/results/`:
 1. `incremental_union_results.csv` & `incremental_union_results.json`: Full 7-step incremental union progression tracking candidate count, incremental recall, marginal efficiency, and per-$S_1$ distributions.
 2. `unique_gt_contributions.csv`: Quantified exclusive true-link contributions per individual rule.
 3. `rule_jaccard_overlap_matrix.csv`: $6 \times 6$ pairwise Jaccard candidate similarity matrix demonstrating rule orthogonality.
@@ -254,11 +254,11 @@ To reproduce all Phase 3 candidate generation experiments and verify results:
 
 ```powershell
 # 1. Run the 7-Step Incremental Union Analysis
-python code/business_entity_resolution/experiments/run_incremental_union.py
+python scripts/blocking/run_incremental_union.py
 
 # 2. Run the Rule Jaccard Overlap and Exclusive Ground Truth Analysis
-python code/business_entity_resolution/experiments/run_block_overlap.py
+python scripts/blocking/run_block_overlap.py
 
 # 3. Run the Automated 10-Point Quality Control & Smoke Test Suite
-python code/business_entity_resolution/experiments/test_smoke_test.py
+# test_smoke_test.py was a local checkpoint script and is not included in this repository
 ```

@@ -128,15 +128,15 @@ Out of $318,024$ candidate pairs in the validation set:
 
 ## 7. Artifacts Created & File Locations
 
-- [`src/config.py`](file:///c:/Users/ANWESHA%20BANERJEE/Desktop/project/amazon%20ML%20challenge/src/config.py) — Centralized path and configuration definitions.
-- [`tests/test_phase6.py`](file:///c:/Users/ANWESHA%20BANERJEE/Desktop/project/amazon%20ML%20challenge/tests/test_phase6.py) — Pytest suite for metric edge cases, singletons, multi-matches, and schema alignment.
-- [`experiments/run_phase6_pipeline.py`](file:///c:/Users/ANWESHA%20BANERJEE/Desktop/project/amazon%20ML%20challenge/experiments/run_phase6_pipeline.py) — End-to-end reproducible experiment runner.
-- [`models/matching_model_phase6_selected.pkl`](file:///c:/Users/ANWESHA%20BANERJEE/Desktop/project/amazon%20ML%20challenge/models/matching_model_phase6_selected.pkl) — Saved LightGBM champion model artifact (0.64 MB).
-- [`models/matching_model_gbdt_baseline.pkl`](file:///c:/Users/ANWESHA%20BANERJEE/Desktop/project/amazon%20ML%20challenge/models/matching_model_gbdt_baseline.pkl) — Preserved Phase 5 baseline model artifact.
-- [`experiments/results/phase6_modeling_results.json`](file:///c:/Users/ANWESHA%20BANERJEE/Desktop/project/amazon%20ML%20challenge/experiments/results/phase6_modeling_results.json).
-- [`experiments/results/phase6_threshold_global_sweep.csv`](file:///c:/Users/ANWESHA%20BANERJEE/Desktop/project/amazon%20ML%20challenge/experiments/results/phase6_threshold_global_sweep.csv).
-- [`experiments/results/phase6_threshold_source_sweep.csv`](file:///c:/Users/ANWESHA%20BANERJEE/Desktop/project/amazon%20ML%20challenge/experiments/results/phase6_threshold_source_sweep.csv).
-- [`experiments/results/phase6_error_analysis.json`](file:///c:/Users/ANWESHA%20BANERJEE/Desktop/project/amazon%20ML%20challenge/experiments/results/phase6_error_analysis.json).
+- [`src/config.py`](../../src/config.py) — Centralized path and configuration definitions.
+- [`tests/test_phase6.py`](../../tests/test_phase6.py) — Pytest suite for metric edge cases, singletons, multi-matches, and schema alignment.
+- [`scripts/modeling/run_phase6_pipeline.py`](../../scripts/modeling/run_phase6_pipeline.py) — End-to-end reproducible experiment runner.
+- `models/matching_model_phase6_selected.pkl` (trained model, written by the pipeline; not committed) — Saved LightGBM champion model artifact (0.64 MB).
+- `models/matching_model_gbdt_baseline.pkl` (trained model, written by the pipeline; not committed) — Preserved Phase 5 baseline model artifact.
+- [`experiments/modeling/results/phase6_modeling_results.json`](../../experiments/modeling/results/phase6_modeling_results.json).
+- `experiments/results/phase6_threshold_global_sweep.csv` (written by the pipeline; not committed).
+- `experiments/results/phase6_threshold_source_sweep.csv` (written by the pipeline; not committed).
+- [`experiments/modeling/results/phase6_error_analysis.json`](../../experiments/modeling/results/phase6_error_analysis.json).
 
 ---
 
@@ -144,13 +144,13 @@ Out of $318,024$ candidate pairs in the validation set:
 
 ```powershell
 # Run Unit Tests
-& "C:\Users\ANWESHA BANERJEE\anaconda3\python.exe" -m pytest tests/test_phase6.py -v
+python -m pytest tests/test_phase6.py -v
 
 # Run Fast Smoke Test Pipeline
-& "C:\Users\ANWESHA BANERJEE\anaconda3\python.exe" -u experiments/run_phase6_pipeline.py --smoke-test
+python -u scripts/modeling/run_phase6_pipeline.py --smoke-test
 
 # Run Full 20k S1 Validation & Benchmark Pipeline
-& "C:\Users\ANWESHA BANERJEE\anaconda3\python.exe" -u experiments/run_phase6_pipeline.py
+python -u scripts/modeling/run_phase6_pipeline.py
 ```
 
 ---

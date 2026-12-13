@@ -3,7 +3,7 @@
 - **Project**: Amazon ML Challenge 2026 — Business Entity Resolution
 - **Phase**: Phase 2 — Blocking and Indexing
 - **Date of Execution**: September 27, 2026
-- **Environment**: Python 3.12+ (Anaconda), DuckDB 1.5.5, PyArrow, Pandas, Windows OS (AMD64)
+- **Environment**: Python 3.12+, DuckDB 1.5.5, PyArrow, Pandas, Windows OS (AMD64)
 - **Status**: Completed & Verified
 
 ---
@@ -425,16 +425,17 @@ To reproduce all Phase 2 data derivations, benchmark experiments, capping curves
 
 ```powershell
 # 1. Generate Derived Parquet Datasets and Normalized Ground Truth Pairs
-python code/business_entity_resolution/prepare_data.py
+python scripts/derived_data_prep.py
+python scripts/build_ground_truth_pairs.py
 
 # 2. Run Comprehensive Blocking Strategy Benchmark & Capping Analysis (20,000 Sample)
-python -u code/business_entity_resolution/experiments/run_blocking_experiments.py --sample-size 20000 --suffix sample_20k
+python -u scripts/blocking/run_blocking_experiments.py --sample-size 20000 --suffix sample_20k
 
 # 3. Run Multi-Block Union Complementarity Benchmark
-python -u code/business_entity_resolution/experiments/run_multiblock_union.py
+python -u scripts/blocking/run_multiblock_union.py
 
 # 4. Run Full-Scale Benchmark on Entire 2,206,821 S1 Dataset
-python -u code/business_entity_resolution/experiments/run_full_scale_experiments.py
+python -u scripts/blocking/run_full_scale_experiments.py
 ```
 
 ---

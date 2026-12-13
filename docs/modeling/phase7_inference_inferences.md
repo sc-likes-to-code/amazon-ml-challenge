@@ -82,7 +82,7 @@ PASS — no blocking issues found. Safe to submit.
 
 ## 5. Artifact Directory & Files
 
-- **Inference Script**: `experiments/run_phase7_inference.py`
+- **Inference Script**: `scripts/modeling/run_phase7_inference.py`
 - **Unit Tests**: `tests/test_phase7.py` (5/5 PASSED)
 - **Model Artifact**: `models/matching_model_phase6_selected.pkl`
 - **Submission Matching Output**: `output/matching_results.tsv`
