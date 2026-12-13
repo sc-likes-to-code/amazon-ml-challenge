@@ -1,263 +1,162 @@
-# ML Challenge 2026 Problem Statement
+<p align="center">
+  <img src="assets/hero.svg" width="100%" alt="Business Entity Resolution for the Amazon ML Challenge 2026: 0.834 macro F0.5, 90.8% precision, 99.999% search-space reduction, 6.5 times better than a rule baseline">
+</p>
 
-## Business Entity Resolution Challenge
+<p align="center">
+  <img src="https://img.shields.io/badge/Macro%20F0.5-0.834-ff9900?style=flat-square&labelColor=0b0b0c" alt="Macro F0.5 0.834">
+  <img src="https://img.shields.io/badge/Precision-90.8%25-ff9900?style=flat-square&labelColor=0b0b0c" alt="Precision 90.8%">
+  <img src="https://img.shields.io/badge/PR--AUC-0.985-26252a?style=flat-square&labelColor=0b0b0c" alt="PR-AUC 0.985">
+  <img src="https://img.shields.io/badge/LightGBM-4.7-26252a?style=flat-square&labelColor=0b0b0c" alt="LightGBM 4.7">
+  <img src="https://img.shields.io/badge/DuckDB-1.5-26252a?style=flat-square&labelColor=0b0b0c&logo=duckdb&logoColor=fff" alt="DuckDB 1.5">
+  <img src="https://img.shields.io/badge/Python-3.13-26252a?style=flat-square&labelColor=0b0b0c&logo=python&logoColor=fff" alt="Python 3.13">
+</p>
 
-In large-scale commercial platforms, business identity data arrives from multiple independent sources — each contributing partial, noisy fragments of information about the same real-world entities. These fragments share no common identifiers, and the challenge of determining which records refer to the same business is known as Entity Resolution (ER). Your challenge is to build an ML solution that, given business records from 3 independent data sources with noisy and inconsistent fields, determines which records across sources refer to the same real-world business entity.
+<p align="center">
+  <a href="#results">Results</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#what-we-learned">What we learned</a> ·
+  <a href="#repository-map">Repository map</a> ·
+  <a href="#reproduce">Reproduce</a>
+</p>
 
-Source 1 is the deduplicated reference source. Your task is to find all matching records from Source 2 and Source 3 for each Source 1 entity. A Source 1 entity may match zero, one, or many records from Source 2 and Source 3.
+<br>
 
-### File Format
+## The problem
 
-**All files in this challenge are tab-separated (`.tsv`), and your submissions must be tab-separated too.** Tabs are used because business addresses and the ID list columns both contain commas. Read them with an explicit tab separator, for example:
+Three sources describe the same businesses, but they don't share an ID and they rarely agree on spelling. *"Sharma Traders Pvt Ltd, Near SBI ATM, MG Rd"* in one source might be *"SHARMA TRADERS PRIVATE LIMITED, M.G. Road"* in another. For each record in the clean reference source (S1), the task is to find every matching record in the two noisy sources (S2 and S3), or to say confidently that there are none.
 
-```python
-import pandas as pd
-df = pd.read_csv("dataset/train/train_source1.tsv", sep="\t")
-```
+| | Training | Test |
+|---|--:|--:|
+| Reference entities (S1) | **2,206,821** | **1,732,544** |
+| Candidate records (S2 + S3) | **10,320,219** | **9,969,589** |
+| Known true links | **7,638,365** | hidden |
+| Countries | US, India | US, India, **France (unseen)** |
 
-Reading a `.tsv` without `sep="\t"` will silently produce a single column containing the whole line.
+Scoring is **macro F0.5**: an F-score per S1 entity, averaged, with precision weighted twice as heavily as recall. Merging two different businesses costs more than missing a link, and an entity with no matches only scores if you predict an empty list. The full brief is in [docs/PROBLEM_STATEMENT.md](docs/PROBLEM_STATEMENT.md).
 
-### Data Description:
+<br>
 
-Each source file (`*_source1.tsv`, `*_source2.tsv`, `*_source3.tsv`) has the following columns:
+## Results
 
-1. **entity_id:** Unique identifier for the record. The prefix indicates the source — `S1-`, `S2-`, or `S3-`.
-2. **business_name:** Name of the business entity (may contain abbreviations, legal suffixes, typos, transliterations)
-3. **business_address:** Address of the business (may contain partial addresses, format variations, missing components, landmark-based references)
-4. **country:** Country label for the record. The **training** data covers `US` and `India`. The **test** set additionally contains a third country, `France`, that does **not** appear in the training data. Treat `country` as an open set of string labels: do **not** hard-code, filter, or one-hot your pipeline to only `{US, India}`, and remember that every test entity — `France` included — must appear in your submission.
+> [!IMPORTANT]
+> **0.834 macro F0.5** on 3,950 held-out entities, with **90.8% precision** and **70.3% recall**. On a second, untouched 2,976-entity holdout the shipped model scored **0.828** and a tuned challenger **0.833**, so the result holds up on data it never saw.
 
-There is no separate *source* column — a record's source is given by its `entity_id` prefix (`S1-`/`S2-`/`S3-`) and by which file it appears in.
+<p align="center">
+  <img src="assets/models.svg" width="100%" alt="Model comparison by macro F0.5: LightGBM 0.833, HistGBDT 0.829, XGBoost 0.828, Random Forest 0.819, Logistic Regression 0.766, rule baseline 0.128">
+</p>
 
-The ground truth file (`train_ground_truth.tsv`) has two columns:
+| Metric | Value |
+|---|--:|
+| Macro F0.5 (source-specific thresholds) | **0.8339** |
+| Macro precision / recall | **90.84%** / 70.29% |
+| ROC-AUC / PR-AUC | 0.9993 / **0.9855** |
+| F0.5 on entities with no match (singletons) | 0.882 |
+| False merges in validation | **288** of 318,024 candidate pairs (0.09%) |
+| Gain over a similarity-rule baseline (F0.5 0.128) | **6.5×** |
+| LightGBM training time | 12.4 s |
 
-1. **source1_entity_id:** The `entity_id` of a Source 1 record
-2. **matched_entity_ids:** Comma-separated list of matching `entity_id`s from Source 2 and/or Source 3 (empty when the entity has no matches)
+<br>
 
-**Noise Patterns to Expect:**
+## How it works
 
-- **Name variations:** Abbreviations (Corp vs. Corporation, Pvt vs. Private, Ltd vs. Limited), legal suffix inconsistencies, DBA/trade names, punctuation differences (& vs. "and"), word-order transpositions, typos
-- **Address variations:** Abbreviations (Rd vs. Road, St vs. Street), transliteration variants, missing components (no PIN code, no state), landmark-based references (Near SBI ATM), municipal numbering formats, component reordering
+<p align="center">
+  <img src="assets/pipeline.svg" width="100%" alt="Pipeline: data audits, DuckDB blocking, 36 pairwise features, LightGBM matching, source-specific thresholds">
+</p>
 
-### Dataset Details:
+### 1 · Audit the data before modelling it
 
-- **Training Dataset:** Business records across 3 sources with ground truth matching labels
-- **Test Set:** Business records across 3 sources without matching labels
+Eight audits over all 12.5M training rows came first: missing values, duplicate collisions, Unicode and encoding damage, name and address representation, ground-truth integrity and cross-source consistency ([reports/data_quality](reports/data_quality)). They turned up the facts the design rests on:
 
-### File Descriptions:
+- **5.58%** of reference entities have no match at all, so predicting an empty list has to be a deliberate, scored decision.
+- **3.33%** of S3 addresses are empty, so name features must carry those pairs on their own.
+- Names and addresses vary mostly by punctuation, spacing, abbreviations and word order, which suggested *compact* keys (lowercase, alphanumerics only) over raw strings.
 
-*Training files*
+### 2 · Blocking: search 0.001% of the pairs, keep 75% of the matches
 
-1. **dataset/train/train_source1.tsv:** Source 1 training records (the deduplicated reference source)
-2. **dataset/train/train_source2.tsv:** Source 2 training records
-3. **dataset/train/train_source3.tsv:** Source 3 training records
-4. **dataset/train/train_ground_truth.tsv:** Ground truth matching labels for the training set
+Comparing every S1 entity with every S2/S3 record would mean about **2.3 × 10¹³** comparisons. Instead, each entity is paired only with records sharing at least one blocking key, built in DuckDB:
 
-*Test files*
+| Key | Built from | Why it's there |
+|---|---|---|
+| Compact name | `country + alphanumeric name` | High-precision anchor |
+| Name prefix 6 + address digits | `name[:6] + street/PIN numbers` | Catches renamed businesses at the same number |
+| Name prefix 4 + address prefix 6 | `name[:4] + addr[:6]` | Catches abbreviations and suffix changes |
+| Address prefix 10 *(capped at 100)* | `addr[:10]` | Recovers matches whose names disagree |
+| Name prefix 6 *(capped at 250)* | `name[:6]` | Broad recall net |
 
-1. **dataset/test/test_source1.tsv:** Source 1 test records. Generate matches for every entity in this file.
-2. **dataset/test/test_source2.tsv:** Source 2 test records
-3. **dataset/test/test_source3.tsv:** Source 3 test records
+Each key is capped so that very common prefixes ("private", "main street") can't explode the candidate set. Together the keys reach a **75.0% recall ceiling** at about **81 candidates per entity**, a **99.999%** cut in the search space.
 
-No ground truth is provided for the test set. To measure your own performance, hold out a validation split from the training data and score it yourself using the F_0.5 formula given below.
+<p align="center">
+  <img src="assets/blocking.svg" width="100%" alt="Blocking recall rises from 23% with one rule to 75% with the final rule set, at about 81 candidates per entity">
+</p>
 
-### Output Format:
+### 3 · 36 features per candidate pair
 
-Your solution produces **two** tab-separated files, both placed in the `output/`
-folder of your final submission package (see *Final Submission Package* below):
+All features are computed as vectorised SQL in DuckDB, at about **39,000 pairs per second**:
 
-1. **`matching_results.tsv`** — your final entity matches. **This is the only file
-   scored on the leaderboard** — it is what you upload to the Portal during the challenge.
-2. **`candidate_pairs.tsv`** — the candidate set your blocking / candidate-generation
-   stage produced, before your final matching model narrowed it down.
+- **Name (13):** exact matches on raw, normalised and compact forms; Jaro-Winkler; Levenshtein distance and ratio; prefix agreement; token Jaccard and containment; length difference and ratio
+- **Address (11):** missing-value flags, exact and compact matches, Jaro-Winkler, prefix agreement, token Jaccard, and agreement of the digits (street numbers, ZIP and PIN codes)
+- **Metadata (6):** source flag and field lengths
+- **Provenance (6):** which blocking keys produced the pair, and how many of them agree
 
-#### matching_results.tsv
+### 4 · Model selection on an entity-level split
 
-Your final entity matches:
+The 1.62M labelled candidate pairs (3.2% positive) were split **by S1 entity** using a deterministic hash: 80% for training, 20% for validation. Every candidate of an entity stays on one side, so no entity leaks into both. Five classifiers and a rule baseline were trained on identical features, and each was scored with the competition metric, not with accuracy. **LightGBM** won, with the best F0.5, precision and recall. A five-configuration hyperparameter search was then checked against a separate holdout.
 
-| Column | Description |
-| --- | --- |
-| source1_entity_id | The `entity_id` of a Source 1 record |
-| matched_entity_ids | Comma-separated list of matching `entity_id`s from Source 2 and/or Source 3 |
+### 5 · Decision rules tuned for F0.5
 
-**Example** (columns separated by a single tab, ID lists separated by commas with no quoting):
+Because the metric punishes false merges, the decision threshold sits well above 0.5. A grid search over per-source thresholds settled on **θ = 0.65 for S2** and **θ = 0.55 for S3**: S2 needs stricter evidence, while S3 rewards a little more recall. If no candidate clears its threshold, the entity gets an empty prediction, so singletons are handled by the model rather than by a special case.
 
-```
-source1_entity_id	matched_entity_ids
-S1-00001	S2-00047,S2-00193,S3-00812
-S1-00002	S3-00004
-S1-00003	
-```
+### 6 · Inference at full scale
 
-**Important:**
+The test run streams 1.73M entities in 50k chunks against about 10M candidate records held in DuckDB (under 1.5 GB of RAM to load). It scores pairs in batches and writes `matching_results.tsv` and `candidate_pairs.tsv` line by line. Both files pass the official submission validator.
 
-- Every Source 1 entity in the test set must have exactly one row
-- Leave `matched_entity_ids` empty for entities with no matches (singletons)
-- No duplicate entity IDs within a single ID list
-- ID lists must only contain Source 2 or Source 3 IDs that exist in the test set
+<br>
 
-#### candidate_pairs.tsv
+## What we learned
 
-The candidate set from your blocking stage — every Source 2 / Source 3 record you
-considered a plausible match for each Source 1 entity, *before* your final matching
-model narrowed it down. This is the **exact set of records you feed into your matching model
-for inference** — the final candidate list *just before* the ML model scores them, not
-the raw output of an early blocking pass you later filter further. If your pipeline has
-several blocking/filtering stages, `candidate_pairs.tsv` is the *last* one: whatever
-your model actually runs inference over. Every ID in `matching_results.tsv` should
-therefore appear here.
+- **The real ceiling is in blocking, not the model.** The classifier's ROC-AUC is 0.9993, but 25% of true links never reach it. The next gains are in candidate generation: phonetic keys, and embedding neighbours for names that share no prefix.
+- **Most false merges come from chains and branches.** 78% of the 288 false positives were the same brand at a different address in the same city, found by a single blocking key.
+- **Most misses come from missing addresses.** 39% of false negatives had an empty S2/S3 address, and 19% were heavy acronyms (Jaro-Winkler below 0.70).
+- **Calibrate for the metric you're scored on.** Moving from a 0.5 threshold to per-source thresholds raised precision without changing the model.
 
-It is **not scored on the leaderboard**; we use it to analyse blocking quality (recall
-ceiling, reduction ratio) and to verify your pipeline.
+<br>
 
-| Column | Description |
-| --- | --- |
-| source1_entity_id | The `entity_id` of a Source 1 record |
-| candidate_entity_ids | Comma-separated list of candidate `entity_id`s from Source 2 and/or Source 3 |
-
-**Example:**
-
-```
-source1_entity_id	candidate_entity_ids
-S1-00001	S2-00047,S2-00193,S3-00812,S3-00999
-S1-00002	S3-00004
-S1-00003	
-```
-
-Same rules as `matching_results.tsv`: one row per Source 1 entity, `candidate_entity_ids`
-empty when blocking found no candidates, S2-/S3- IDs only, no duplicates within a list.
-Your final matches should be a **subset** of your candidates (a matched ID that never
-appeared as a candidate signals a pipeline bug — the validator warns about it).
-
-**Validate before submitting:** a helper script `utils/validate_submission.py` (stdlib
-only, no dependencies) checks both files against every rule above so you can catch a
-rejection locally instead of spending a submission on it. Run it from this
-`student_resource/` directory:
-
-```bash
-python3 utils/validate_submission.py \
-    --matching output/matching_results.tsv \
-    --candidate output/candidate_pairs.tsv \
-    --test-dir dataset/test
-```
-
-It prints `PASS` (exit 0) when the files are safe to submit, or a numbered list of issues
-to fix (exit 1). It only reads your output files and the test source files; it does not
-compute your score.
-
-### Final Submission Package:
-
-In addition to your live leaderboard uploads, **every team submits a single zip
-archive** with your code and outputs. We use it to reproduce your results, audit your
-blocking, and check the fair-play and model-license rules — the top teams' packages are
-reviewed in detail before the final rankings are confirmed.
-
-Structure:
+## Repository map
 
 ```
-<team_name>_submission.zip
-├── output/
-│   ├── matching_results.tsv        # final matches (same file you upload to the leaderboard)
-│   └── candidate_pairs.tsv         # your blocking candidate set
-├── code/
-│   └── business_entity_resolution/
-│       ├── src/                    # all your source code
-│       ├── README.md               # how to reproduce end-to-end (data → blocking → matching → output)
-│       └── requirements.txt        # pinned dependencies / environment
-└── Documentation_template.md       # your methodology write-up (this filled-in template)
+src/
+├── data/                  loading and text normalisation (normalised and compact forms)
+├── blocking/              key generators and the DuckDB candidate indexer
+├── candidate_generation/  multi-key union, caps, provenance tracking
+├── features/phase6/       the 36-feature registry, written as SQL expressions
+├── modeling/phase6_7/     trainers, decision rules, error analysis
+└── evaluation/            the competition's macro F0.5, singletons included
+scripts/                   one runnable script per audit and experiment
+experiments/*/results/     raw JSON behind every number in this README
+reports/data_quality/      the eight data audits
+docs/                      a write-up for each phase: blocking → candidates → features → models → inference
+tests/                     metric edge cases, singleton handling, inference schema
 ```
 
-- **`output/`** — the two TSV files described above: `matching_results.tsv` and
-  `candidate_pairs.tsv`.
-- **`code/business_entity_resolution/`** — a self-contained, runnable copy of your
-  pipeline. Put all source under `src/`, and include a `README.md` with exact run
-  instructions plus a `requirements.txt` (or equivalent environment file) pinning
-  versions. Anyone should be able to regenerate both output files from the
-  training/test data using only what is in this folder.
-- **Methodology document** — fill in the provided `Documentation_template.md` and drop
-  it straight into the zip (the filled-in `.md` is fine; a `.pdf` export works too). No
-  need to rename it.
+<br>
 
-### Constraints:
+## Reproduce
 
-1. Format your output exactly as described above. Submissions that fail validation will not be evaluated. You should see a `SCORED` status with your F_0.5 score if the output is correctly formatted.
-2. `matched_entity_ids` must only reference entities from Source 2 or Source 3. Self-matches to Source 1, and IDs that do not exist in the test set, will be rejected.
-3. Every Source 1 entity must appear in your submission. Missing entities will cause rejection.
-4. Duplicate entity IDs in any ID list will cause rejection, as will duplicate `source1_entity_id` rows.
-5. Final model should be a MIT/Apache 2.0 License model and up to 8 Billion parameters.
+```powershell
+pip install duckdb==1.5.5 lightgbm==4.7.0 xgboost==3.4.1 scikit-learn==1.6.1 pandas numpy pytest
 
-### Evaluation Criteria:
-
-Submissions are evaluated using **F_β Score (β = 0.5)** — a precision-heavy metric that penalizes false merges (matching two different businesses) more than missed matches.
-
-**Formula:**
-
-```
-F_0.5 = (1.25 × Precision × Recall) / (0.25 × Precision + Recall)
+# Point src/config.py at the challenge's train/test TSV files, then:
+python scripts/derived_data_prep.py                       # checks the raw files, writes normalised parquet
+python -m pytest tests -v                                  # metric and pipeline checks
+python scripts/modeling/run_phase6_pipeline.py --smoke-test  # quick run on 2k entities
+python scripts/modeling/run_phase6_pipeline.py             # full 20k-entity benchmark
+python scripts/modeling/run_phase7_inference.py            # writes output/*.tsv for submission
 ```
 
-Computed as a **macro-average**: F_0.5 is calculated per Source 1 entity, then averaged across **all** Source 1 entities in the evaluation set.
+The challenge data isn't redistributed here, so `data/` is empty in the repository.
 
-Singletons are included in that average. A Source 1 entity with no true matches scores 1.0 when you correctly predict an empty list, and 0.0 when you predict any match for it. Correctly identifying singletons therefore earns credit, and false merges on them are penalised.
+<br>
 
-**Why precision-heavy?** In real-world entity resolution, merging two distinct businesses (false positive) is more damaging than missing a link (false negative). F_0.5 weights precision 2× over recall.
-
-**Example:**
-
-- Your model predicts S1-00001 matches [S2-00047, S2-00193, S3-00812]
-- Ground truth says S1-00001 matches [S2-00047, S3-00812]
-- Precision = 2/3, Recall = 2/2 = 1.0
-- F_0.5 = (1.25 × 0.667 × 1.0) / (0.25 × 0.667 + 1.0) = **0.714**
-
-### Leaderboard Information:
-
-- **Public Leaderboard:** During the challenge, rankings will be based on a subset of the test set to provide real-time feedback on your model's performance.
-- **Private Leaderboard:** After the challenge ends, the private leaderboard will be revealed, which uses the remaining portion of the test set for evaluation.
-- **Final Rankings:** The final decision will be based on the private leaderboard.
-
-You submit predictions for the full test set in both cases; the split is applied during scoring.
-
-### Submission Requirements:
-
-1. **Leaderboard (during the challenge):** upload `matching_results.tsv` in the Portal —
-   tab-separated, with the exact column names described above. This is what drives the
-   public and private leaderboards.
-2. **Final submission package:** submit the single zip described in *Final Submission
-   Package* above — `output/` with **both** `matching_results.tsv` (final matches) and
-   `candidate_pairs.tsv` (your candidate-generation / blocking set fed to the model),
-   `code/business_entity_resolution/` (runnable pipeline), and your methodology document.
-   All teams must submit it; the top teams' packages are reviewed before the final
-   rankings are confirmed.
-3. Your methodology document must describe:
-   - Methodology used
-   - Candidate generation / blocking strategy
-   - Model architecture and feature engineering
-   - Any other relevant information about the approach
-
-   A template for this documentation is provided in `Documentation_template.md`. There is no page limit — prioritise clarity and technical depth over brevity.
-
-### **Academic Integrity and Fair Play:**
-
-**⚠️ STRICTLY PROHIBITED: External Data Lookup**
-
-Participants are **STRICTLY NOT ALLOWED** to use external databases, APIs, or services to look up business identities or resolve entities. This includes but is not limited to:
-
-- Using commercial entity resolution APIs or services
-- Looking up business registrations from government databases
-- Using geocoding APIs to normalize addresses
-- Any external data augmentation from internet sources
-
-**Enforcement:**
-
-- All submitted approaches, methodologies, and code pipelines will be thoroughly reviewed and verified
-- Any evidence of external data lookup will result in **immediate disqualification**
-
-**Fair Play:** This challenge is designed to test your machine learning and data science skills using only the provided training data.
-
-### Tips for Success:
-
-- Invest in a strong blocking/candidate generation strategy — it determines the upper bound of your recall
-- Explore string similarity features (Jaccard, Levenshtein, TF-IDF cosine) for name and address matching
-- Pay attention to country specific address patterns
-- Consider the precision-recall trade-off carefully — F_0.5 rewards precision more than recall
-- Do not neglect singletons — correctly predicting "no match" is worth a full 1.0 on that entity
-- Validate your own output format against the rules above before submitting
+<p align="center">
+  <sub>Built by <b>Team BeyondBinary</b> for the Amazon ML Challenge 2026 · Python · DuckDB · LightGBM · scikit-learn · XGBoost</sub>
+</p>
