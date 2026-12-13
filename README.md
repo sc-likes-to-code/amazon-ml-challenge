@@ -166,9 +166,9 @@ All paths live in [`src/config.py`](src/config.py) and are relative to the repos
 
 | | |
 |---|---|
-| **Anwesha Banerjee** | |
+| **Anwesha Banerjee** | [@Anwesha003](https://github.com/Anwesha003) |
 | **Shourjya Chakraborty** | [@sc-likes-to-code](https://github.com/sc-likes-to-code) |
-| **Aishi Mukhopadhyay** | |
+| **Aishi Mukhopadhyay** | [@AM-Coder51](https://github.com/AM-Coder51) |
 
 <br>
 
