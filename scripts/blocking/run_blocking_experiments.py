@@ -7,9 +7,9 @@ from pathlib import Path
 import pandas as pd
 
 # Add project root to sys.path
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from config import RESULTS_DIR
+from src.config import BLOCKING_RESULTS_DIR as RESULTS_DIR
 from src.data.loader import get_duckdb_connection, register_views
 from src.blocking.key_generators import BLOCKING_STRATEGIES, BlockingStrategy
 from src.blocking.indexer import BlockingEngine

@@ -1,7 +1,5 @@
 {
   "pythonVersion": "3.10",
-  "pythonPlatform": "Windows",
-  "extraPaths": [
-    "C:/Users/SHOURJYA/AppData/Roaming/Python/Python310/site-packages"
-  ]
+  "include": ["src", "scripts", "tests"],
+  "extraPaths": ["."]
 }

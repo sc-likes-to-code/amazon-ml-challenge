@@ -5,9 +5,9 @@ from pathlib import Path
 import pandas as pd
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from config import RESULTS_DIR
+from src.config import BLOCKING_RESULTS_DIR as RESULTS_DIR
 from src.data.loader import get_duckdb_connection, register_views
 from src.candidate_generation.registry import (
     RULE_COMPACT_NAME,

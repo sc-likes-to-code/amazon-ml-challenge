@@ -37,12 +37,16 @@ if getattr(sys.stdout, 'encoding', '') != 'utf-8':
         pass
 
 # File paths
-S1_PATH = "train_source1.tsv"
-S2_PATH = "train_source2.tsv"
-S3_PATH = "train_source3.tsv"
-GT_PATH = "train_ground_truth.tsv"
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from src.config import BASE_DIR, TRAIN_DIR, DERIVED_DATA_DIR, RAW_S1_PATH, RAW_S2_PATH, RAW_S3_PATH, RAW_GT_PATH  # noqa: E402
 
-REPORTS_DIR = "reports"
+S1_PATH = str(RAW_S1_PATH)
+S2_PATH = str(RAW_S2_PATH)
+S3_PATH = str(RAW_S3_PATH)
+GT_PATH = str(RAW_GT_PATH)
+
+REPORTS_DIR = str(BASE_DIR / "reports")
 DQ_DIR = os.path.join(REPORTS_DIR, "data_quality")
 FIGURES_DIR = os.path.join(DQ_DIR, "figures")
 JSON_OUT_PATH = os.path.join(DQ_DIR, "duplicate_collision_audit.json")

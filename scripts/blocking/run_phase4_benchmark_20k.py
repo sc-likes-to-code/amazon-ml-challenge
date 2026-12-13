@@ -8,8 +8,9 @@ from pathlib import Path
 import duckdb
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
+from src.config import FEATURE_RESULTS_DIR
 from src.data.loader import get_duckdb_connection, register_views
 from src.candidate_generation.registry import CONFIG_B_BALANCED
 from src.candidate_generation.generator import MultiBlockCandidateGenerator
@@ -91,7 +92,7 @@ def run_benchmark_20k():
     stats_df = pipeline.compute_feature_statistics("feature_matrix_20k")
     
     # Export CSV and JSON results
-    out_dir = Path(__file__).resolve().parent / "results"
+    out_dir = FEATURE_RESULTS_DIR
     out_dir.mkdir(parents=True, exist_ok=True)
     
     csv_path = out_dir / "feature_statistics_20k.csv"

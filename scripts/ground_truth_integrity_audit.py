@@ -25,13 +25,17 @@ import duckdb
 # ------------------------------------------------------------
 # Constants & Configuration
 # ------------------------------------------------------------
-DATA_DIR = "."
-S1_PATH = os.path.join(DATA_DIR, "train_source1.tsv")
-S2_PATH = os.path.join(DATA_DIR, "train_source2.tsv")
-S3_PATH = os.path.join(DATA_DIR, "train_source3.tsv")
-GT_PATH = os.path.join(DATA_DIR, "train_ground_truth.tsv")
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from src.config import BASE_DIR, TRAIN_DIR, DERIVED_DATA_DIR, RAW_S1_PATH, RAW_S2_PATH, RAW_S3_PATH, RAW_GT_PATH  # noqa: E402
 
-REPORTS_DIR = os.path.join("reports", "data_quality")
+DATA_DIR = str(TRAIN_DIR)
+S1_PATH = str(RAW_S1_PATH)
+S2_PATH = str(RAW_S2_PATH)
+S3_PATH = str(RAW_S3_PATH)
+GT_PATH = str(RAW_GT_PATH)
+
+REPORTS_DIR = str(BASE_DIR / "reports" / "data_quality")
 JSON_OUT_PATH = os.path.join(REPORTS_DIR, "ground_truth_integrity_audit.json")
 MD_OUT_PATH = os.path.join(REPORTS_DIR, "ground_truth_integrity_audit.md")
 

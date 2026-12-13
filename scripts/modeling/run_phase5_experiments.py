@@ -7,8 +7,9 @@ import duckdb
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
+from src.config import BASELINE_MODEL_PATH, MODELING_RESULTS_DIR
 from src.data.loader import get_duckdb_connection, register_views
 from src.candidate_generation.registry import CONFIG_B_BALANCED
 from src.candidate_generation.generator import MultiBlockCandidateGenerator
@@ -174,13 +175,13 @@ def run_phase5_pipeline():
     # -------------------------------------------------------------
     # 6. Save Artifacts & Summary Results
     # -------------------------------------------------------------
-    models_dir = Path(__file__).resolve().parent.parent / "models"
+    models_dir = BASELINE_MODEL_PATH.parent
     models_dir.mkdir(parents=True, exist_ok=True)
-    model_path = models_dir / "matching_model_gbdt_baseline.pkl"
+    model_path = BASELINE_MODEL_PATH
     baseline_trainer.save(model_path)
     print(f"\nSaved Best Model Artifact to: {model_path}")
 
-    results_dir = Path(__file__).resolve().parent / "results"
+    results_dir = MODELING_RESULTS_DIR
     results_dir.mkdir(parents=True, exist_ok=True)
 
     summary_results = {

@@ -4,7 +4,7 @@ import duckdb
 import pandas as pd
 from typing import Optional
 
-from config import (
+from src.config import (
     DERIVED_S1_PATH,
     DERIVED_S2_PATH,
     DERIVED_S3_PATH,

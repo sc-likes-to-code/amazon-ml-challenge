@@ -33,14 +33,18 @@ import duckdb
 # ------------------------------------------------------------
 # Constants & Configuration
 # ------------------------------------------------------------
-DATA_DIR = "."
-DERIVED_DIR = os.path.join("data", "derived")
-REPORTS_DIR = os.path.join("reports", "data_quality")
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from src.config import BASE_DIR, TRAIN_DIR, DERIVED_DATA_DIR, RAW_S1_PATH, RAW_S2_PATH, RAW_S3_PATH, RAW_GT_PATH  # noqa: E402
 
-S1_RAW_PATH = os.path.join(DATA_DIR, "train_source1.tsv")
-S2_RAW_PATH = os.path.join(DATA_DIR, "train_source2.tsv")
-S3_RAW_PATH = os.path.join(DATA_DIR, "train_source3.tsv")
-GT_RAW_PATH = os.path.join(DATA_DIR, "train_ground_truth.tsv")
+DATA_DIR = str(TRAIN_DIR)
+DERIVED_DIR = str(DERIVED_DATA_DIR)
+REPORTS_DIR = str(BASE_DIR / "reports" / "data_quality")
+
+S1_RAW_PATH = str(RAW_S1_PATH)
+S2_RAW_PATH = str(RAW_S2_PATH)
+S3_RAW_PATH = str(RAW_S3_PATH)
+GT_RAW_PATH = str(RAW_GT_PATH)
 
 S1_PARQUET_PATH = os.path.join(DERIVED_DIR, "source1_derived.parquet")
 S2_PARQUET_PATH = os.path.join(DERIVED_DIR, "source2_derived.parquet")

@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Dict, Any, List, Tuple, Optional
 
 # Ensure project root is in sys.path
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
@@ -32,7 +32,7 @@ from src.config import (
     DERIVED_S3_PATH,
     GT_PAIRS_PARQUET,
     MODELS_DIR,
-    RESULTS_DIR,
+    MODELING_RESULTS_DIR as RESULTS_DIR,
     BASELINE_MODEL_PATH,
     PHASE6_MODEL_PATH
 )

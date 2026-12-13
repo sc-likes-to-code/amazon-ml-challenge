@@ -1,0 +1,14 @@
+[project]
+name = "business-entity-resolution"
+version = "1.0.0"
+description = "Amazon ML Challenge 2026: business entity resolution with DuckDB blocking and LightGBM matching"
+requires-python = ">=3.10"
+authors = [
+    { name = "Anwesha Banerjee" },
+    { name = "Shourjya Chakraborty" },
+    { name = "Aishi Mukhopadhyay" },
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

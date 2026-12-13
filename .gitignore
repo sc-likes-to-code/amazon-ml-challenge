@@ -81,11 +81,7 @@ $RECYCLE.BIN/
 # ==============================================================================
 .idea/
 *.iml
-.vscode/*
-!.vscode/settings.json
-!.vscode/extensions.json
-!.vscode/launch.json
-!.vscode/tasks.json
+.vscode/
 
 # ==============================================================================
 # Raw Competition Datasets & Data Artifacts
@@ -112,3 +108,7 @@ output/
 *.joblib
 *.zip
 *.tar.gz
+
+# Trained model artifacts and the challenge's own validator
+models/
+utils/validate_submission.py

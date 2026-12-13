@@ -1,0 +1,12 @@
+# Versions used for the Phase 6-7 results (Python 3.10+; developed on 3.13)
+duckdb==1.5.5
+lightgbm==4.7.0
+xgboost==3.4.1
+scikit-learn==1.6.1
+pandas>=2.2
+numpy>=1.26
+pyarrow>=15
+psutil>=5.9
+tqdm>=4.66
+matplotlib>=3.8
+pytest>=8
